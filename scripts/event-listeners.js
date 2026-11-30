@@ -43,8 +43,9 @@ document.addEventListener("DOMContentLoaded", () => {
             // the player selector for the craft screen
             case "crafting-player":
                 // reset craft screen
+                clearDiv(".craft-screen > .inventory");
+
                 if (value === "N/A") {
-                    clearDiv(".craft-screen > .inventory");
                     return;
                 }
 
