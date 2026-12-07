@@ -453,6 +453,10 @@ function getIcon(icon, materialOveride) {
 
             for (let x = 0; x < craftedModule.materials.length; x++) {
                 // for materials that have no accosiated item
+                if (!materials[x].item) {
+                    continue;
+                }
+
                 if (!items[materials[x].item]) {
                     materials[x] = materials[x].item;
                     continue;
