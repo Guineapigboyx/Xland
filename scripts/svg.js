@@ -448,10 +448,29 @@ function getIcon(icon, materialOveride) {
             // prettier-ignore
             const moduleName = Object.keys(modules).find((module) => modules[module].name === craftedModule.module.name,);
 
+            // convert craftedmodule.material from item tags to valid materials
+            let materials = craftedModule.materials;
+
+            for (let x = 0; x < craftedModule.materials.length; x++) {
+                // for materials that have no accosiated item
+                if (!items[materials[x].item]) {
+                    materials[x] = materials[x].item;
+                    continue;
+                }
+
+                // converts item tags to a valid data-material
+                const item = items[craftedModule.materials[x].item];
+                if (item.material) {
+                    materials[x] = item.material;
+                } else {
+                    materials[x] = item.name.toLowerCase();
+                }
+            }
+
             let currentIcon = {
                 class: `item-${moduleName}`,
-                material: craftedModule.materials[0].item,
-                material2: craftedModule.materials[materialOffset],
+                material: materials[0],
+                material2: materials[materialOffset],
                 layer: craftedModule.part.layer,
             };
 

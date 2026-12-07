@@ -247,8 +247,8 @@ function fillInventory(selector, inventory) {
 
     clearDiv(selector);
 
-    for (let invenItems = 0; invenItems < inventory.length; invenItems++) {
-        iconData = getIcon(inventory[invenItems]);
+    for (let i = 0; i < inventory.length; i++) {
+        const iconData = getIcon(inventory[i]);
         if (!iconData) {
             console.warn("Failed to get icon Data");
             continue;
@@ -260,17 +260,17 @@ function fillInventory(selector, inventory) {
             continue;
         }
 
-        icon.dataset.inslot = inventory[invenItems].item;
+        icon.dataset.inslot = inventory[i].item;
         modifyClass(icon, "border-extra-thin context-pointer fit-svg inventory-item", "add");
 
         // item count number
         let countIndicator = document.createElement("span");
-        countIndicator.textContent = inventory[invenItems].count;
+        countIndicator.textContent = inventory[i].count;
         countIndicator.className = "bubble square-bubble small-text count-indictor";
         icon.appendChild(countIndicator);
 
         // put data in attributes
-        icon.dataset.slot = invenItems;
+        icon.dataset.slot = i;
 
         inventoryEl.appendChild(icon);
     }
