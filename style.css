@@ -38,18 +38,6 @@
     --border-extra-thin-width: calc(var(--scale) / 4);
     --border-super-thin-width: calc(var(--scale) / 5);
 
-    /* Equipment icons */
-    --head-icon: url("Assets/inventory/BG3/equipment icons/BG3-Helmets_Icon.webp");
-    --feet-icon: url("Assets/inventory/BG3/equipment icons/BG3-Boots_Icon.webp");
-    --body-icon: url("Assets/inventory/BG3/equipment icons/BG3-Clothing.webp");
-    --pants-icon: url("Assets/inventory/BG3/equipment icons/BG3-Underwear_Icon.webp");
-    --hand-icon: url("Assets/inventory/BG3/equipment icons/BG3-Gloves_Icon.webp");
-    --necklace-icon: url("Assets/inventory/BG3/equipment icons/BG3-Amulets.webp");
-    --belt-icon: url("Assets/inventory/BG3/equipment icons/BG3_Belts_Icon.webp");
-    --storage-icon: url("Assets/inventory/BG3/equipment icons/BG3-Backpack.webp");
-    --main-hand-icon: url("Assets/inventory/BG3/equipment icons/BG3-Weapon_Icon.webp");
-    --off-hand-icon: url("Assets/inventory/BG3/equipment icons/BG3-Shields_Icon.webp");
-
     /* damage type colors */
     --fire-color: IndianRed;
     --poison-color: RebeccaPurple;
@@ -61,6 +49,12 @@
     --heal-color: MediumSpringGreen;
     --instant-death-color: Fuchsia;
     --pushing-color: DarkKhaki;
+    --blunt-color: Peru;
+    --sharp-color: Silver;
+    --crushing-color: SaddleBrown;
+    --electric-color: Gold;
+    --magic-color: Orchid;
+    --wind-color: LightSkyBlue;
 
     /* Rarity colors */
     --basic-color: SaddleBrown;

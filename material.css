@@ -447,7 +447,7 @@ item-icon[data-material="flint"] {
     --material-gradient: linear;
 }
 
-item-icon[data-material="radier scrap"] {
+item-icon[data-material="raider scrap"] {
     --color1: #fff;
     --color2: #ccccccff;
     --color3: #666666ff;
@@ -455,7 +455,7 @@ item-icon[data-material="radier scrap"] {
     --material-gradient: linear;
 }
 
-item-icon[data-material="super radier scrap"] {
+item-icon[data-material="super raider scrap"] {
     --color1: rgb(181, 0, 0);
     --color2: rgb(228, 78, 78);
     --color3: color-mix(in srgb, var(--color2) 22%, var(--color4));

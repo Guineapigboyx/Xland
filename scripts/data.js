@@ -29,7 +29,7 @@ function makeInventoryItem(item, craftingId, materialCss1, materialCss2) {
             item: itemKey,
             craftedItemID: craftingId,
             material1: materialCss1,
-            material2: materialCss1,
+            material2: materialCss2,
             inventory: [],
             timesUsed: 0,
             count: 1,
@@ -54,7 +54,11 @@ function addItemToInventory(item, inventory, noCombine) {
         return;
     }
 
-    if (typeof item !== "object" && isArray(item)) {
+    if (
+        Array.isArray(item) ||
+        item === null ||
+        (typeof item !== "object" && typeof item !== "string")
+    ) {
         console.warn("invalid item", item);
         return;
     }
@@ -220,33 +224,6 @@ function getCraftedStats(modules, materialData) {
     }
 
     return weaponData;
-}
-
-/**
- * Get all of the modules that you have unlocked for a specific schematic.
- *
- * @param {schematics.schematic|string} schematic - The schematic object or its .name
- */
-function getUnlockedModules(schematic) {
-    if (typeof schematic === "object" && schematic !== null) {
-        schematic = schematic.name;
-    }
-
-    if (!schematics[schematic]) {
-        console.log("Could not find schematic:", schematic);
-        return [];
-    }
-
-    let validParts = gameState.unlocked.module;
-
-    if (!validParts.length) {
-        console.log("Malformed schematic:", schematic);
-        return [];
-    }
-
-    return Object.values(modules).filter((module) =>
-        mapObject(module.part, "name").some((part) => validParts.includes(part)),
-    );
 }
 
 /**

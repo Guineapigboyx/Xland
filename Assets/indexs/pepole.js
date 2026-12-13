@@ -49,7 +49,7 @@ const basePepole = {
                 slot: equipSlots.pants,
                 item: {
                     item: "pants",
-                    craftedItemId: 1,
+                    craftedItemID: 1,
                 },
             },
             {
@@ -57,7 +57,7 @@ const basePepole = {
                 slot: equipSlots.body,
                 item: {
                     item: "shirt",
-                    craftedItemId: 2,
+                    craftedItemID: 2,
                     blocked: true,
                 },
             },
@@ -87,7 +87,7 @@ const basePepole = {
                 slot: equipSlots.pants,
                 item: {
                     item: "pants",
-                    craftedItemId: 3,
+                    craftedItemID: 3,
                 },
             },
         ],
@@ -115,7 +115,7 @@ const basePepole = {
                 slot: equipSlots.pants,
                 item: {
                     item: "pants",
-                    craftedItemId: 4,
+                    craftedItemID: 4,
                 },
             },
             {
@@ -123,7 +123,7 @@ const basePepole = {
                 slot: equipSlots.body,
                 item: {
                     item: "shirt",
-                    craftedItemId: 7,
+                    craftedItemID: 7,
                 },
             },
             {
@@ -131,7 +131,7 @@ const basePepole = {
                 slot: equipSlots.feet,
                 item: {
                     item: "boots",
-                    craftedItemId: 5,
+                    craftedItemID: 5,
                 },
             },
         ],
@@ -160,7 +160,7 @@ const basePepole = {
                 slot: equipSlots.pants,
                 item: {
                     item: "pants",
-                    craftedItemId: 4,
+                    craftedItemID: 4,
                 },
             },
             {
@@ -168,7 +168,7 @@ const basePepole = {
                 slot: equipSlots.body,
                 item: {
                     item: "shirt",
-                    craftedItemId: 6,
+                    craftedItemID: 6,
                 },
             },
             {
@@ -176,7 +176,7 @@ const basePepole = {
                 slot: equipSlots.feet,
                 item: {
                     item: "boots",
-                    craftedItemId: 5,
+                    craftedItemID: 5,
                 },
             },
         ],
@@ -205,7 +205,7 @@ const basePepole = {
                 slot: equipSlots.pants,
                 item: {
                     item: "pants",
-                    craftedItemId: 3,
+                    craftedItemID: 3,
                 },
             },
         ],
@@ -251,7 +251,7 @@ const basePepole = {
                 slot: equipSlots.pants,
                 item: {
                     item: "pants",
-                    craftedItemId: 8,
+                    craftedItemID: 8,
                 },
             },
             {
@@ -259,7 +259,7 @@ const basePepole = {
                 slot: equipSlots.body,
                 item: {
                     item: "shirt",
-                    craftedItemId: 9,
+                    craftedItemID: 9,
                 },
             },
         ],
@@ -304,7 +304,7 @@ const basePepole = {
                 slot: equipSlots.pants,
                 item: {
                     item: "pants",
-                    craftedItemId: 8,
+                    craftedItemID: 8,
                 },
             },
             {
@@ -312,7 +312,7 @@ const basePepole = {
                 slot: equipSlots.body,
                 item: {
                     item: "shirt",
-                    craftedItemId: 9,
+                    craftedItemID: 9,
                 },
             },
         ],

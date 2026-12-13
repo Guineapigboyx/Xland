@@ -105,7 +105,7 @@ function addToTeam(person) {
         console.warn("person not unlocked", person);
         return;
     }
-    if (!Object.keys(gameState.activeTeam).length >= 3) {
+    if (gameState.activeTeam.length >= 3) {
         console.warn("full team can't add person to team");
         return;
     }

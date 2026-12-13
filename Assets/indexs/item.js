@@ -3150,13 +3150,6 @@ let items = {
         weaponData: { weaponType: weaponTypes.slapstick },
         equipSlot: equipSlots.mainHand,
     },
-    gloves: {
-        name: "gloves",
-        raritys: raritys.basic,
-        weight: 1,
-        weaponData: { weaponType: weaponTypes.gloves },
-        equipSlot: equipSlots.mainHand,
-    },
     gunFast: {
         name: "gunFast",
         raritys: raritys.basic,
@@ -3225,14 +3218,14 @@ let items = {
         raritys: raritys.basic,
         weight: 1,
         weaponData: { weaponType: weaponTypes.shield },
-        equipSlot: equipSlots.hands,
+        equipSlot: equipSlots.body,
     },
     gloves: {
         name: "gloves",
         raritys: raritys.basic,
         weight: 1,
         weaponData: { weaponType: weaponTypes.gloves },
-        equipSlot: equipSlots.body,
+        equipSlot: equipSlots.hands,
     },
     boots: {
         name: "boots",
