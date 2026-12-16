@@ -85,6 +85,38 @@ const materialTypes = {
     other: "other",
 };
 
+// weight categories
+const weightNames = [
+    { name: "giga light", max: 0.1 },
+    { name: "very light", max: 0.4 },
+    { name: "light", max: 1 },
+    { name: "light+", max: 2 },
+    { name: "mild", max: 4.5 },
+    { name: "mild+", max: 7 },
+    { name: "heavy", max: 13 },
+    { name: "very heavy", max: 18 },
+    { name: "massive", max: 25 },
+    { name: "colossal", max: 40 },
+    { name: "goliath", max: Infinity },
+];
+
+// durablity categories
+const durablityNames = [
+    { name: "giga brittle", max: 20 },
+    { name: "mega brittle", max: 40 },
+    { name: "brittle", max: 50 },
+    { name: "very flimsy", max: 60 },
+    { name: "flimsy", max: 70 },
+    { name: "tough", max: 85 },
+    { name: "strong", max: 120 },
+    { name: "very strong", max: 140 },
+    { name: "sturdy", max: 180 },
+    { name: "mega sturdy", max: 300 },
+    { name: "ultra sturdy", max: 500 },
+    { name: "giga sturdy", max: 1000 },
+    { name: "omega sturdy", max: Infinity },
+];
+
 /**
  * All the material colors found in material.css
  *
