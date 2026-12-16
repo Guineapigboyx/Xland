@@ -4,6 +4,7 @@
     --svg-scale: calc(var(--scale) * 2);
 
     --font: "Fragment Mono"; /* Helvetica monospace */
+    --bold-font: "Courier Prime";
 
     --background-primary: dimgrey;
     --background-secondary: rgb(62, 76, 76); /* modifed version of darkslate grey */
@@ -11,8 +12,7 @@
 
     --primary-button-color: DarkSlateBlue;
     --secondary-button-color: darkGoldenRod;
-    --tertiary-button-color: DarkOliveGreen;
-
+    --tertiary-button-color: darkOliveGreen;
     --primary-button-selected: SlateBlue;
     --secondary-button-selected: rgb(174, 86, 54); /* darker version of coral */
 
@@ -21,6 +21,7 @@
     --bubble-color: darkgrey; /* Used in the background of rouned containers */
     --dark-bubble-color: rgb(57, 50, 43);
     --blue-bubble-color: MidnightBlue;
+    --green-bubble-color: rgb(71, 77, 60); /* darker version of DarkOliveGreen */
     --dark-bubble-text: PapayaWhip;
     --secondary-text-color: white; /* Nav button text */
     --out-of-bounds-color: slategray;
@@ -60,11 +61,11 @@
     --basic-color: SaddleBrown;
     --common-color: silver;
     --uncommon-color: MediumSpringGreen;
-    --rare-color: MediumBlue;
+    --rare-color: rgb(24, 63, 162);
     --master-color: DarkMagenta;
     --legendary-color: DarkOrange;
     --mythic-color: PaleGoldenRod;
-    --ultra-rank-color: MediumTurquoise;
+    --ultra-color: MediumTurquoise;
 
     /* Food colors */
     --mushroom-color: SaddleBrown;
@@ -176,23 +177,23 @@ item-icon::part(path) {
 
 /* border types ------------------------------------------------------------------------------------------------------------ */
 .border-super-thin {
-    border: var(--border-super-thin-width) solid var(--border-Colors);
+    border: var(--border-super-thin-width) solid var(--border-Colors) !important;
 }
 
 .border-extra-thin {
-    border: var(--border-extra-thin-width) solid var(--border-Colors);
+    border: var(--border-extra-thin-width) solid var(--border-Colors) !important;
 }
 
 .border-thin {
-    border: var(--border-thin-width) solid var(--border-Colors);
+    border: var(--border-thin-width) solid var(--border-Colors) !important;
 }
 
 .border-normal {
-    border: var(--border-normal-width) solid var(--border-Colors);
+    border: var(--border-normal-width) solid var(--border-Colors) !important;
 }
 
 .border-thick {
-    border: var(--border-thick-width) solid var(--border-Colors);
+    border: var(--border-thick-width) solid var(--border-Colors) !important;
 }
 
 .flex /* made this a class since its used a lot */ {
@@ -280,6 +281,13 @@ item-icon::part(path) {
     color: var(--dark-bubble-text);
 }
 
+.green-bubble {
+    background-color: var(--green-bubble-color);
+    border: calc(var(--scale) / 5) solid var(--border-Colors);
+    border-radius: calc(var(--scale) * 1);
+    color: var(--dark-bubble-text);
+}
+
 .square-bubble {
     border: calc(var(--scale) / 4) solid var(--border-Colors);
     border-radius: 0% !important;
@@ -333,6 +341,12 @@ item-icon::part(path) {
 
 .header-text /* bolded text */ {
     font-weight: bold;
+    font-family: var(--bold-font);
+}
+
+.super-header-text /* bolded text */ {
+    font-weight: bolder;
+    font-family: var(--bold-font);
 }
 
 .center-text /* needs to have flex most of the time to work */ {
@@ -844,4 +858,25 @@ item-group {
 
 .textbox.bottom.right::after {
     transform: scale(-100%) !important;
+}
+
+/* Inspect items ------------------------------------------------------------------------------------------------------------ */
+
+.hover-inspector {
+    position: absolute;
+    padding: 0;
+    width: calc(var(--scale) * 12);
+    top: 25%;
+}
+
+.drag-bar {
+    cursor: grab;
+}
+
+.hover-inspector > .drag-bar {
+    border-bottom: var(--border-thin-width) solid var(--border-Colors);
+}
+
+.inspector-name {
+    display: grid;
 }
