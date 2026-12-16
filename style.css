@@ -40,49 +40,49 @@
     --border-super-thin-width: calc(var(--scale) / 5);
     --border-ultra-thin-width: calc(var(--scale) / 7);
 
-    /* damage type colors */
-    --fire-color: IndianRed;
-    --poison-color: RebeccaPurple;
-    --shock-color: Olive;
-    --blood-color: Brown;
-    --death-color: MediumVioletRed;
-    --cold-color: MediumTurquoise;
-    --water-color: royalblue;
-    --heal-color: MediumSpringGreen;
-    --instant-death-color: Fuchsia;
-    --pushing-color: DarkKhaki;
-    --blunt-color: Peru;
-    --sharp-color: Silver;
-    --crushing-color: SaddleBrown;
-    --electric-color: Gold;
-    --magic-color: Orchid;
-    --wind-color: LightSkyBlue;
+    /* Damage type colors */
+    --fire-color: hsl(0, 53.1%, 68%);
+    --poison-color: hsl(270, 50%, 68%);
+    --shock-color: hsl(60, 100%, 68%);
+    --blood-color: hsl(0, 59.4%, 68%);
+    --death-color: hsl(322.2, 80.9%, 68%);
+    --cold-color: hsl(177.8, 59.8%, 68%);
+    --water-color: hsl(225, 72.7%, 68%);
+    --heal-color: hsl(157, 100%, 68%);
+    --instant-death-color: hsl(300, 100%, 68%);
+    --pushing-color: hsl(55.6, 38.3%, 68%);
+    --blunt-color: hsl(29.6, 58.7%, 68%);
+    --sharp-color: hsl(0, 0%, 75.3%);
+    --crushing-color: hsl(25, 75.9%, 68%);
+    --electric-color: hsl(50.6, 100%, 68%);
+    --magic-color: hsl(302.3, 58.9%, 68%);
+    --wind-color: hsl(203, 92%, 75.5%);
 
     /* Rarity colors */
-    --basic-color: SaddleBrown;
-    --common-color: silver;
-    --uncommon-color: MediumSpringGreen;
-    --rare-color: rgb(106, 138, 220);
-    --master-color: DarkMagenta;
-    --legendary-color: DarkOrange;
-    --mythic-color: PaleGoldenRod;
-    --ultra-color: MediumTurquoise;
+    --basic-color: hsl(25, 75.9%, 68%);
+    --common-color: hsl(0, 0%, 75.3%);
+    --uncommon-color: hsl(157, 100%, 68%);
+    --rare-color: hsl(223.2, 62%, 68%);
+    --master-color: hsl(300, 100%, 68%);
+    --legendary-color: hsl(32.9, 100%, 68%);
+    --mythic-color: hsl(54.7, 66.7%, 80%);
+    --ultra-color: hsl(177.8, 59.8%, 68%);
 
     /* Food colors */
-    --mushroom-color: SaddleBrown;
-    --pikmin-color: Brown;
-    --berries-color: SteelBlue;
-    --pepper-color: IndianRed;
-    --herb-color: ForestGreen;
-    --grain-color: BurlyWood;
-    --mystic-color: MediumAquaMarine;
-    --fruit-color: MediumSlateBlue;
-    --flower-color: PaleVioletRed;
-    --crystal-color: Cyan;
-    --energizing-color: DeepSkyBlue;
-    --toxic-color: RebeccaPurple;
-    --lquid-color: Gainsboro;
-    --meat-color: FireBrick;
+    --mushroom-color: hsl(25, 75.9%, 68%);
+    --pikmin-color: hsl(0, 59.4%, 68%);
+    --berries-color: hsl(207.3, 44%, 68%);
+    --pepper-color: hsl(0, 53.1%, 68%);
+    --herb-color: hsl(120, 60.7%, 68%);
+    --grain-color: hsl(33.8, 56.9%, 70%);
+    --mystic-color: hsl(159.6, 50.7%, 68%);
+    --fruit-color: hsl(248.5, 79.8%, 68%);
+    --flower-color: hsl(340.4, 59.8%, 68%);
+    --crystal-color: hsl(180, 100%, 68%);
+    --energizing-color: hsl(195.1, 100%, 68%);
+    --toxic-color: hsl(270, 50%, 68%);
+    --lquid-color: hsl(0, 0%, 86.3%);
+    --meat-color: hsl(0, 67.9%, 68%);
 }
 
 /* chromium browsers */
