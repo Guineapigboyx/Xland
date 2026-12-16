@@ -87,17 +87,17 @@ const materialTypes = {
 
 // weight categories
 const weightNames = [
-    { name: "giga light", max: 0.1 },
-    { name: "very light", max: 0.4 },
-    { name: "light", max: 1 },
-    { name: "light+", max: 2 },
-    { name: "mild", max: 4.5 },
-    { name: "mild+", max: 7 },
-    { name: "heavy", max: 13 },
-    { name: "very heavy", max: 18 },
-    { name: "massive", max: 25 },
-    { name: "colossal", max: 40 },
-    { name: "goliath", max: Infinity },
+    { name: "giga light", max: 0.1, color: "var(--basic-color)" },
+    { name: "very light", max: 0.4, color: "var(--basic-color)" },
+    { name: "light", max: 1, color: "var(--common-color)" },
+    { name: "light+", max: 2, color: "var(--common-color)" },
+    { name: "mild", max: 4.5, color: "var(--uncommon-color)" },
+    { name: "mild+", max: 7, color: "var(--uncommon-color)" },
+    { name: "heavy", max: 13, color: "var(--rare-color)" },
+    { name: "very heavy", max: 18, color: "var(--rare-color)" },
+    { name: "massive", max: 25, color: "var(--master-color)" },
+    { name: "colossal", max: 40, color: "var(--master-color)" },
+    { name: "goliath", max: Infinity, color: "var(--master-color)" },
 ];
 
 // durablity categories

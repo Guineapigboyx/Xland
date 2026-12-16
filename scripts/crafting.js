@@ -312,7 +312,7 @@ function updateMaterialSelectors() {
 
             // Semi-auto scale text for material name
             if (materialName.textContent.length > 30) {
-                materialName.className = "tiny-text";
+                materialName.className = "micro-text";
             } else if (materialName.textContent.length > 20) {
                 materialName.className = "small-text";
             } else {

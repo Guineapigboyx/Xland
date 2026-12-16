@@ -53,6 +53,7 @@
  * @property {attacks.attack[]|undefined} speicalAttack - special attack that is added to this item
  * @property {Function|undefined} onHit - when you hit something this function runs
  * @property {String|undefined} onHitName - If you give a name it will add it as a property of the item
+ * @property {effects[]} effects - effects that this has when held
  *
  * ---------------------------------------
  * @typedef {Object} foodData

@@ -29,7 +29,7 @@
     --good: lawngreen;
     --mid: Gold;
     --bad: Brown;
-    --bad-text: crimson; /* brown is too dark for text */
+    --bad-text: rgb(224, 50, 84); /* brown is too dark for text, softer version of crimson */
 
     /* borders */
     --border-Colors: black; /* also primary text color */
@@ -38,6 +38,7 @@
     --border-thin-width: calc(var(--scale) / 3);
     --border-extra-thin-width: calc(var(--scale) / 4);
     --border-super-thin-width: calc(var(--scale) / 5);
+    --border-ultra-thin-width: calc(var(--scale) / 7);
 
     /* damage type colors */
     --fire-color: IndianRed;
@@ -61,7 +62,7 @@
     --basic-color: SaddleBrown;
     --common-color: silver;
     --uncommon-color: MediumSpringGreen;
-    --rare-color: rgb(24, 63, 162);
+    --rare-color: rgb(106, 138, 220);
     --master-color: DarkMagenta;
     --legendary-color: DarkOrange;
     --mythic-color: PaleGoldenRod;
@@ -176,6 +177,14 @@ item-icon::part(path) {
 }
 
 /* border types ------------------------------------------------------------------------------------------------------------ */
+.no-border {
+    border: none !important;
+}
+
+.border-ultra-thin {
+    border: var(--border-ultra-thin-width) solid var(--border-Colors) !important;
+}
+
 .border-super-thin {
     border: var(--border-super-thin-width) solid var(--border-Colors) !important;
 }
@@ -302,9 +311,14 @@ item-icon::part(path) {
     align-items: last baseline;
 }
 
-.tiny-text {
+.micro-text {
     margin: 0px;
     font-size: calc(var(--font-scale) * 0.65);
+}
+
+.tiny-text {
+    margin: 0px;
+    font-size: calc(var(--font-scale) * 0.75);
 }
 
 .small-text {
@@ -628,16 +642,22 @@ body {
 /* dividers ------------------------------------------------------------------------------------------------------------ */
 .divide /* base scrollable container divier */ {
     width: 100%;
-    border-bottom: var(--border-super-thin-width) solid var(--border-Colors);
+    border: none;
+    border-top: var(--border-super-thin-width) solid var(--border-Colors);
     height: min-content;
-    margin: calc(var(--scale) / 2);
+    margin-bottom: 0.5%;
 }
 
 .person-overview > .divide {
     grid-column: 1/4;
     margin-top: 0.5%;
-    margin-left: -1%;
-    width: 102.1%;
+    margin-left: -1.5%;
+    width: 103%;
+}
+
+.hover-inspector > details > .divide {
+    border-top: var(--border-ultra-thin-width) dashed var(--dark-bubble-text);
+    margin-left: 0%;
 }
 
 /* Crafting Screen ------------------------------------------------------------------------------------------------------------ */
@@ -865,7 +885,7 @@ item-group {
 .hover-inspector {
     position: absolute;
     padding: 0;
-    width: calc(var(--scale) * 12);
+    width: calc(var(--scale) * 16);
     top: 25%;
 }
 
@@ -879,4 +899,25 @@ item-group {
 
 .inspector-name {
     display: grid;
+    grid-template-columns: 18% auto;
+    column-gap: 2%;
+    grid-template-rows: auto auto;
+    height: calc(var(--scale) * 3.23);
+    padding-bottom: 2%;
+}
+
+.inspector-name > p[data-slot="description"] {
+    overflow-y: scroll;
+    overflow-x: hidden;
+}
+
+.border-table {
+    text-align: center;
+    padding: 0;
+    border-spacing: 0;
+    margin-left: calc(var(--border-ultra-thin-width) * -1);
+}
+
+.border-table > tbody > tr > * {
+    border: var(--border-ultra-thin-width) solid var(--border-Colors);
 }
