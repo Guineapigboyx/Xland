@@ -117,6 +117,19 @@ const durablityNames = [
     { name: "omega sturdy", max: Infinity },
 ];
 
+// range names
+const rangeNames = [
+    "giga short",
+    "very short",
+    "short",
+    "mild",
+    "longish",
+    "long",
+    "very long",
+    "towering",
+    "expansive",
+];
+
 /**
  * All the material colors found in material.css
  *
