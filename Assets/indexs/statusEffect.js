@@ -43,8 +43,8 @@ const statusEffects = {
     prone: { name: "Prone" }, // knocked down to the ground
     blind: { name: "Blind" },
     flash: { name: "Flash" }, // the one with the effect glows
-    glassGear: { name: "Glass Gear" }, // duribility damage gets 2x per stack
-    sturdyGear: { name: "Sturdy Gear" }, // duribility damage gets 1/2 per stack
+    glassGear: { name: "Glass Gear" }, // durability damage gets 2x per stack
+    sturdyGear: { name: "Sturdy Gear" }, // durability damage gets 1/2 per stack
     freeze: { name: "freeze" },
     // stat effects
     burstingVitality: { name: "Bursting Vitality" }, // max hp up

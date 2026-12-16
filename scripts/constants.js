@@ -62,7 +62,7 @@ const raritys = {
     },
     ultraRank: {
         name: "Ultra-rank",
-        CssColor: "--ultra-rank-color",
+        CssColor: "--ultra-color",
     },
 };
 

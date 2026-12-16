@@ -2,7 +2,7 @@
     --scale: 2.4vh; /* Main unit in xland */
     --font-scale: calc(var(--scale) * 0.9); /* Main text unit in xland */
     --svg-scale: calc(var(--scale) * 2);
-
+    --text-stroke-width: calc(var(--scale) / 40);
     --font: "Fragment Mono"; /* Helvetica monospace */
     --bold-font: "Courier Prime";
 
@@ -207,6 +207,15 @@ item-icon::part(path) {
 
 .flex /* made this a class since its used a lot */ {
     display: flex;
+}
+
+/* text stoke ------------------------------------------------------------------------------------------------------------ */
+.text-stroke {
+    -webkit-text-stroke: var(--text-stroke-width) var(--border-Colors);
+}
+
+.text-dark-stroke {
+    -webkit-text-stroke: var(--text-stroke-width) var(--dark-bubble-text);
 }
 
 /* flex but for vertical flex boxes */
@@ -655,7 +664,7 @@ body {
     width: 103%;
 }
 
-.hover-inspector > details > .divide {
+.hover-inspector details > .divide {
     border-top: var(--border-ultra-thin-width) dashed var(--dark-bubble-text);
     margin-left: 0%;
 }
@@ -920,4 +929,39 @@ item-group {
 
 .border-table > tbody > tr > * {
     border: var(--border-ultra-thin-width) solid var(--border-Colors);
+}
+
+.hover-inspector {
+    z-index: 900; /* below the context menu (1000) */
+}
+
+/* scrolls when there are lots of open sections */
+.inspector-sections {
+    max-height: 55vh;
+    overflow-y: auto;
+}
+
+.drag-bar {
+    user-select: none;
+    touch-action: none;
+}
+
+.drag-bar:active {
+    cursor: grabbing;
+}
+
+.inspector-component {
+    padding-left: 5%;
+}
+
+.inspector-material {
+    display: flex;
+    align-items: center;
+    column-gap: 3%;
+    padding-left: 5%;
+}
+
+.inspector-material > item-group {
+    width: calc(var(--scale) * 1.5);
+    height: calc(var(--scale) * 1.5);
 }

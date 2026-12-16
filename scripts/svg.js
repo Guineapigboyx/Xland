@@ -449,7 +449,8 @@ function getIcon(icon, materialOveride) {
             const moduleName = Object.keys(modules).find((module) => modules[module].name === craftedModule.module.name,);
 
             // convert craftedmodule.material from item tags to valid materials
-            let materials = craftedModule.materials;
+            // copy it, so drawing an icon doesn't overwrite craftedItemData
+            let materials = [...craftedModule.materials];
 
             for (let x = 0; x < craftedModule.materials.length; x++) {
                 // for materials that have no accosiated item

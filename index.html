@@ -35,6 +35,7 @@
         <script src="scripts/misc.js"></script>
         <script src="scripts/event-listeners.js"></script>
         <script src="scripts/data.js"></script>
+        <script src="scripts/inspector.js"></script>
         <script src="scripts/update-loop.js"></script>
         <!-- CSS stylesheet -->
         <link rel="stylesheet" href="style.css" />
@@ -170,7 +171,7 @@
                         </div>
                         <!-- prettier-ignore -->
                         <section id="craft-values" class="small-text">
-                            <div> <span>Duribility:</span> <span data-slot="durablity">N/A</span> </div>
+                            <div> <span>durability:</span> <span data-slot="durablity">N/A</span> </div>
                             <div> <span>Attack:</span> <span data-slot="attack">N/A</span></div>
                             <div> <span>Defense:</span> <span data-slot="defense">N/A</span> </div>
                             <div> <span>Accuracy bonus:</span> <span data-slot="accuracy">N/A</span> </div>
@@ -286,105 +287,92 @@
                     </div>
                 </section>
             </div>
-            <dialog
-                open
-                class="hover-inspector green-bubble square-bubble border-thin flex-down"
-                data-inslot="lead"
-            >
-                <header class="drag-bar button center-text">
-                    <!-- cursed to use option but it makes it so you can't highlight this text while draging without a custom class-->
-                    <option class="bad-text large-text super-header-text pointer">-x-</option>
-                </header>
-                <div class="inspector-name">
-                    <item-group class="fit-svg-w" style="grid-row: 1/3; grid-column: 1">
-                        <item-icon class="item-lead"> </item-icon>
-                    </item-group>
-                    <p
-                        data-slot="name"
-                        class="super-header-text huge-text"
-                        style="color: var(--rare-color)"
-                    >
-                        Lead
-                    </p>
-                    <p data-slot="description" class="micro-text">
-                        A extremely heavy material that is great for crushing things.
-                    </p>
-                </div>
-                <details open data-slot="other" class="tiny-text">
-                    <summary class="medium-text">Basic Data</summary>
-                    <div data-slot="weight" class="flex">Weight:<span>12</span></div>
-                    <span
-                        data-slot="weight name"
-                        class="header-text"
-                        style="color: var(--rare-color)"
-                    >
-                        Heavy
-                    </span>
-                    <span data-slot="dye" class="hide"></span>
-                    <div data-slot="duribility" class="bad-text header-text">
-                        Duribility:<span data-slot="current">0</span>/<span data-slot="max">0</span>
-                    </div>
-
-                    <hr class="divide" />
-                </details>
-                <details data-slot="material" class="tiny-text">
-                    <summary class="medium-text">Material Data</summary>
-
-                    <table class="border-table border-super-thin">
-                        <tr>
-                            <th title="density">dens</th>
-                            <th title="toughness">toug</th>
-                            <th title="hardness">hard</th>
-                            <th title="flexiblity">flex</th>
-                            <th title="sharpness">shar</th>
-                        </tr>
-                        <tr data-slot="amounts">
-                            <td title="density">16</td>
-                            <td title="toughness">3</td>
-                            <td title="hardness">1</td>
-                            <td title="flexiblity">1</td>
-                            <td title="sharpness">1</td>
-                        </tr>
-                    </table>
-
-                    <div data-slot="materialType">Material Type:<span>metal</span></div>
-                    <div data-slot="damageType" style="color: var(--blunt-color)">
-                        Damage Type:<span>blunt</span>
-                    </div>
-                    <br />
-
-                    <div class="inspector-effectlist tiny-text">
-                        <span class="header-text small-text">Crafting Effects:</span>
-                        <div data-slot="1" class="border-super-thin">
-                            Give Effect <span class="mid-text header-text">Blunt Power Up</span> for
-                            <span class="mid-text header-text">1</span> turn when
-                            <span class="mid-text header-text">onDamage</span>
-                        </div>
-                    </div>
-
-                    <hr class="divide" />
-                </details>
-                <details data-slot="equip">
-                    <summary>Equipment Data</summary>
-
-                    <hr class="divide" />
-                </details>
-                <details data-slot="food">
-                    <summary>Food Data</summary>
-
-                    <hr class="divide" />
-                </details>
-                <details data-slot="place">
-                    <summary>Placement Data</summary>
-
-                    <hr class="divide" />
-                </details>
-                <details data-slot="components">
-                    <summary>Component Items</summary>
-
-                    <hr class="divide" />
-                </details>
-            </dialog>
         </main>
     </body>
 </html>
+
+<!-- item inspector layout, filled in by scripts/inspector.js -->
+<template id="inspector-template">
+    <dialog open class="hover-inspector green-bubble square-bubble border-thin flex-down">
+        <header class="drag-bar button center-text">
+            <!-- cursed to use option but it makes it so you can't highlight this text while draging without a custom class-->
+            <option class="bad-text large-text super-header-text pointer">-x-</option>
+        </header>
+        <div class="inspector-name">
+            <item-group class="fit-svg-w" style="grid-row: 1/3; grid-column: 1"></item-group>
+            <p data-slot="name" class="super-header-text huge-text"></p>
+            <p data-slot="description" class="micro-text">No description yet.</p>
+        </div>
+        <div class="inspector-sections">
+            <details open data-slot="other" class="tiny-text">
+                <summary class="medium-text">Basic Data</summary>
+                <div data-slot="weight" class="flex">Weight:<span></span></div>
+                <span data-slot="weight name" class="header-text"></span>
+                <span data-slot="dye" class="hide"></span>
+                <div data-slot="durability" class="bad-text header-text">
+                    durability:<span data-slot="current"></span>/<span data-slot="max"></span>
+                    (<span data-slot="durability name"></span>)
+                </div>
+                <hr class="divide" />
+            </details>
+            <details data-slot="material" class="tiny-text">
+                <summary class="medium-text">Material Data</summary>
+                <table class="border-table border-super-thin">
+                    <tr>
+                        <th title="density">dens</th>
+                        <th title="toughness">toug</th>
+                        <th title="hardness">hard</th>
+                        <th title="flexiblity">flex</th>
+                        <th title="sharpness">shar</th>
+                    </tr>
+                    <tr data-slot="amounts"></tr>
+                </table>
+                <div data-slot="materialType">Material Type:<span></span></div>
+                <div data-slot="damageType">Damage Type:<span></span></div>
+                <br />
+                <div class="inspector-effectlist tiny-text">
+                    <span class="header-text small-text">Crafting Effects:</span>
+                </div>
+                <hr class="divide" />
+            </details>
+            <details data-slot="weapon" class="tiny-text">
+                <summary class="medium-text">Weapon Data</summary>
+                <table class="border-table border-super-thin">
+                    <tr>
+                        <th title="attack">atk</th>
+                        <th title="defense">def</th>
+                        <th title="accuracy">acc</th>
+                        <th title="crit">crit</th>
+                        <th title="actionSurge">surge</th>
+                        <th title="range">range</th>
+                        <th title="speed">spd</th>
+                    </tr>
+                    <tr data-slot="amounts"></tr>
+                </table>
+                <div data-slot="weaponType">Weapon Type:<span></span></div>
+                <div data-slot="damageType">Damage Type:<span></span></div>
+                <br />
+                <div class="inspector-effectlist tiny-text">
+                    <span class="header-text small-text">Weapon Effects:</span>
+                </div>
+                <hr class="divide" />
+            </details>
+            <details data-slot="equip" class="tiny-text">
+                <summary class="medium-text">Equipment Data</summary>
+                <hr class="divide" />
+            </details>
+            <details data-slot="food" class="tiny-text">
+                <summary class="medium-text">Food Data</summary>
+                <hr class="divide" />
+            </details>
+            <details data-slot="place" class="tiny-text">
+                <summary class="medium-text">Placement Data</summary>
+                <hr class="divide" />
+            </details>
+            <details data-slot="components" class="tiny-text">
+                <summary class="medium-text">Component Items</summary>
+                <hr class="divide" />
+            </details>
+        </div>
+    </dialog>
+</template>

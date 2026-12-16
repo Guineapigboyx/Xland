@@ -125,7 +125,8 @@ function getCraftedItem(inventoryItem) {
         return;
     }
 
-    craftedItem = { ...baseItem, ...craftedData };
+    // inventoryItem is included so getIcon() works on the result
+    craftedItem = { ...baseItem, ...craftedData, ...inventoryItem };
     return craftedItem;
 }
 
@@ -210,6 +211,9 @@ function getCraftedStats(modules, materialData) {
 
     // round the number to make it look nice
     const weaponKeys = Object.keys(weaponData);
+
+    // nothing set a range, so leave it out and don't overwrite the base item's
+    if (!weaponData.range) delete weaponData.range;
 
     // todo add effects
 

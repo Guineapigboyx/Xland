@@ -181,3 +181,46 @@ function round(num, places) {
     var multiplier = Math.pow(10, places);
     return Math.round(num * multiplier) / multiplier;
 }
+
+/** Lets `handle` drag `windowEl` around, without leaving the screen */
+function makeDraggable(windowEl, handle) {
+    handle.addEventListener("pointerdown", (event) => {
+        // don't start a drag from the close button
+        if (event.button !== 0 || event.target.closest("option")) return;
+        event.preventDefault();
+
+        const rect = windowEl.getBoundingClientRect();
+        const offsetX = event.clientX - rect.left;
+        const offsetY = event.clientY - rect.top;
+
+        const move = (e) => {
+            const maxX = window.innerWidth - windowEl.offsetWidth;
+            const maxY = window.innerHeight - handle.offsetHeight;
+            windowEl.style.margin = "0"; // <dialog> centers itself with auto margins
+            windowEl.style.right = "auto";
+            windowEl.style.left = Math.min(Math.max(0, e.clientX - offsetX), maxX) + "px";
+            windowEl.style.top = Math.min(Math.max(0, e.clientY - offsetY), maxY) + "px";
+        };
+
+        // capture keeps the events coming even if the mouse outruns the bar
+        handle.setPointerCapture(event.pointerId);
+        handle.addEventListener("pointermove", move);
+        handle.addEventListener(
+            "lostpointercapture",
+            () => handle.removeEventListener("pointermove", move),
+            { once: true },
+        );
+    });
+}
+
+/** createElement + className + textContent in one go */
+function makeElement(tag, className, text) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (text !== undefined) element.textContent = text;
+    return element;
+}
+
+function makeHighlight(text) {
+    return makeElement("span", "mid-text header-text", text);
+}
