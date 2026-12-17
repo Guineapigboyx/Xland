@@ -287,7 +287,13 @@ function getInspectData(inventoryItem) {
 // Inventory actions --------------------------------------------------------------------------------------------------
 
 function unEquip(person, item) {
-    console.log("gameing", person, item);
+    const slot = person.equiped.find((x) => x.item.item === item.item);
+    const satusSection = gameState.activeTeam.findIndex();
+
+    if (item.blocked) {
+        playSound(sounds.basic_sounds.error.invalidSelect);
+        spawnTextBox(clickedSlot, "Can't remove item", 2000);
+    }
 }
 
 function equip(person, item) {}

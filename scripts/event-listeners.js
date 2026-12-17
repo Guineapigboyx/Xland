@@ -22,12 +22,11 @@ document.addEventListener("DOMContentLoaded", () => {
             const item = person.equiped.find((x) => x.slot.htmlSlot === slot).item;
 
             // Define context menu options
-            const options = createCtxtOptions("eqipmentSlot", item);
+            const options = createCtxtOptions("eqipmentSlot", item, person);
 
             // Show the context menu at cursor position
             if (options.length > 0) {
-                createCtxtOptions();
-                (showContextMenu(event.pageX, event.pageY, options), person);
+                showContextMenu(event.pageX, event.pageY, options);
             }
         });
     });
