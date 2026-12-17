@@ -144,6 +144,14 @@ button {
     color: var(--bad-text) !important;
 }
 
+.deselect {
+    filter: brightness(0.75);
+}
+
+.top {
+    z-index: 1000 !important;
+}
+
 /* hover effects ------------------------------------------------------------------------------------------------------------ */
 .hover:hover {
     background-image: linear-gradient(rgb(0 0 0 / 10%), rgb(0 0 0 / 10%));

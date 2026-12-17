@@ -184,10 +184,21 @@ function round(num, places) {
 
 /** Lets `handle` drag `windowEl` around, without leaving the screen */
 function makeDraggable(windowEl, handle) {
+    modifyClass(windowEl, "grab", "add");
     handle.addEventListener("pointerdown", (event) => {
         // don't start a drag from the close button
         if (event.button !== 0 || event.target.closest("option")) return;
         event.preventDefault();
+
+        // darken and move the old ones to the bottom
+
+        // darken
+        modifyClass(".grab", "deselect", "add");
+        modifyClass(windowEl, "deselect", "remove");
+
+        // move slected to top and old to bottom
+        modifyClass(".grab", "top", "remove");
+        modifyClass(windowEl, "top", "add");
 
         const rect = windowEl.getBoundingClientRect();
         const offsetX = event.clientX - rect.left;
