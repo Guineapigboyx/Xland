@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
             // Show the context menu at cursor position
             if (options.length > 0) {
                 createCtxtOptions();
-                showContextMenu(event.pageX, event.pageY, options);
+                (showContextMenu(event.pageX, event.pageY, options), person);
             }
         });
     });

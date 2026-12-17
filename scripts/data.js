@@ -268,3 +268,26 @@ function getUnlockedModules(schematic, giveFull, parts) {
         return validModules;
     } else return mapObject(validModules, "name");
 }
+
+/**
+ * Item data for any inventoryItem, crafted or not.
+ *
+ * @param {iventoryItem} inventoryItem
+ * @returns {items.item|undefined}
+ */
+function getInspectData(inventoryItem) {
+    if (inventoryItem?.craftedItemID) return getCraftedItem(inventoryItem);
+
+    const baseItem = items[inventoryItem?.item];
+    if (!baseItem) return console.warn("Can't inspect", inventoryItem);
+
+    return { ...baseItem, ...inventoryItem };
+}
+
+// Inventory actions --------------------------------------------------------------------------------------------------
+
+function unEquip(person, item) {
+    console.log("gameing", person, item);
+}
+
+function equip(person, item) {}

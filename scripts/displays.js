@@ -1,10 +1,10 @@
-function createCtxtOptions(optionsFor, type) {
+function createCtxtOptions(optionsFor, type, type2) {
     switch (optionsFor) {
         case "eqipmentSlot":
             return [
                 {
                     label: `uneqip ${getInspectData(type).name}`,
-                    action: () => unEquip(type),
+                    action: () => unEquip(type2, type),
                 },
                 {
                     label: `inspect ${getInspectData(type).name}`,
@@ -13,22 +13,18 @@ function createCtxtOptions(optionsFor, type) {
             ];
         case "inventorySlot":
             // get the item
-            if (!type.dataset) return;
-            if (!gameState.persons[type.dataset.owner])
-                return console.log("invalid owner", type.dataset.owner);
+            const item = gameState.persons[type2.personData.id].inventory[type.dataset.slot];
 
-            let item = gameState.persons[type.dataset.owner].inventory[type.dataset.slot];
-
-            if (item.craftedItemID) {
-                item = getCraftedItem(item);
-            } else if (items[item.item]) {
-                item = items[item.item];
-            }
+            console.log(item);
 
             return [
                 {
-                    label: `inspect ${item.name}`,
-                    action: () => inspectItem(item),
+                    label: `inspect ${getInspectData(item).name}`,
+                    action: () => inspectItem(getInspectData(item)),
+                },
+                {
+                    label: `equip ${getInspectData(item).name}`,
+                    action: () => equip(type2, item),
                 },
             ];
         default:
@@ -304,7 +300,7 @@ function fillInventory(selector, inventory, owner) {
             showContextMenu(
                 e.pageX,
                 e.pageY,
-                createCtxtOptions("inventorySlot", e.target.closest(".inventory-item")),
+                createCtxtOptions("inventorySlot", e.target.closest(".inventory-item"), owner),
             );
         };
     }

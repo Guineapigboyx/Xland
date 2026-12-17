@@ -7,21 +7,6 @@ const weaponStats = ["attack", "defense", "accuracy", "crit", "actionSurge", "ra
 const placementNames = { 1: "small", 2: "normal", 3: "large", 4: "huge", 5: "colossal" };
 
 /**
- * Item data for any inventoryItem, crafted or not.
- *
- * @param {iventoryItem} inventoryItem
- * @returns {items.item|undefined}
- */
-function getInspectData(inventoryItem) {
-    if (inventoryItem?.craftedItemID) return getCraftedItem(inventoryItem);
-
-    const baseItem = items[inventoryItem?.item];
-    if (!baseItem) return console.warn("Can't inspect", inventoryItem);
-
-    return { ...baseItem, ...inventoryItem };
-}
-
-/**
  * Opens the inspector window (replaces one that is already open)
  *
  * @param {items.item} itemData - from getCraftedItem() or getInspectData()
