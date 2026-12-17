@@ -59,7 +59,7 @@
     --wind-color: hsl(203, 92%, 75.5%);
 
     /* Rarity colors */
-    --basic-color: hsl(25, 75.9%, 68%);
+    --basic-color: hsl(25, 59%, 55%);
     --common-color: hsl(0, 0%, 75.3%);
     --uncommon-color: hsl(157, 100%, 68%);
     --rare-color: hsl(223.2, 62%, 68%);
@@ -913,6 +913,8 @@ item-group {
     grid-template-rows: auto auto;
     height: calc(var(--scale) * 3.23);
     padding-bottom: 2%;
+    text-wrap: nowrap;
+    margin-right: calc(var(--scale) * 3);
 }
 
 .inspector-name > p[data-slot="description"] {

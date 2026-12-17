@@ -482,13 +482,37 @@ function updateCraftValues() {
         }
     }
 
-    // Should the craft button be enabled
+    // Gets all mandatory parts and optional parts that have a module selected
     const mandotoryParts = Object.keys(craftingTempData.schematic.parts).filter(
-        (part) => !craftingTempData.schematic.parts[part].optional,
+        (part) =>
+            !craftingTempData.schematic.parts[part].optional ||
+            (craftingTempData.parts[part] && craftingTempData.parts[part].module),
     );
 
+    // Check every required material slot
+    const allPartsValid = mandotoryParts.every((part) => {
+        const selectedPart = craftingTempData.parts[part];
+
+        if (!selectedPart || !selectedPart.module) return false;
+
+        const module = modules[selectedPart.module];
+
+        if (!module) return false;
+
+        // Every material requirement needs an inventory slot assigned
+        for (let i = 0; i < module.materials.length; i++) {
+            if (selectedPart.materials[i] === undefined || selectedPart.materials[i] === null) {
+                return false;
+            }
+        }
+
+        return true;
+    });
+
+    // Update craft button
     modifyClass("#craft-button", "good bad pointer disabled-click", "remove");
-    if (mandotoryParts.every((part) => partMap.includes(part))) {
+
+    if (allPartsValid) {
         modifyClass("#craft-button", "good pointer", "add");
     } else {
         modifyClass("#craft-button", "bad disabled-click", "add");
