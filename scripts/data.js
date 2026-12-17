@@ -288,14 +288,20 @@ function getInspectData(inventoryItem) {
 
 function unEquip(person, item) {
     const slot = person.equiped.find((x) => x.item.item === item.item);
-
-    const statusSection = gameState.activeTeam.findIndex((x) => x === person.personData.id);
-    if (statusSection < 0) return console.warn("Invalid person:", person);
+    const slotIndex = person.equiped.findIndex((x) => x.item.item === item.item);
+    if (slotIndex < 0 || !slot) return console.warn("Invalid person:", person);
 
     if (item.blocked) {
         playSound(sounds.basic_sounds.error.invalidSelect);
         spawnTextBox([event.clientX, event.clientY], "Can't remove item", 2000);
+        return;
     }
+
+    // add item to inventory and remove the equiped item
+    addItemToInventory(person.equiped[slotIndex].item, person.inventory);
+    person.equiped.splice(slotIndex, 1);
+
+    updateStatusScreen();
 }
 
 function equip(person, item) {}

@@ -1,6 +1,8 @@
 function createCtxtOptions(optionsFor, type, type2) {
     switch (optionsFor) {
         case "eqipmentSlot":
+            if (!type) return;
+
             return [
                 {
                     label: `uneqip ${getInspectData(type).name}`,
@@ -12,6 +14,8 @@ function createCtxtOptions(optionsFor, type, type2) {
                 },
             ];
         case "inventorySlot":
+            if (!type) return;
+
             // get the item
             const item = gameState.persons[type2.personData.id].inventory[type.dataset.slot];
 
