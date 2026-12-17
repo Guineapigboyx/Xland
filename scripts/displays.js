@@ -370,11 +370,26 @@ function createPositionedContainer(targetSelector) {
     } else if (targetSelector instanceof Element) {
         target = targetSelector;
     }
+    // seting the target for is when targetRect is set
 
-    if (!target) return null;
+    let targetRect;
+    if (target) {
+        // Get position of the target element
+        targetRect = target.getBoundingClientRect();
+    } else if (Array.isArray(targetSelector)) {
+        targetRect = {
+            x: targetSelector[0],
+            y: targetSelector[1],
+        };
+        // if postioned just ignore the offsets
+        target = {
+            offsetHeight: 0,
+            offsetWidth: 0,
+        };
+    } else {
+        return console.warn("malformed target", targetSelector);
+    }
 
-    // Get position of the target element
-    const targetRect = target.getBoundingClientRect();
     const screenWidth = window.innerWidth;
     const screenHeight = window.innerHeight;
 

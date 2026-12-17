@@ -851,6 +851,19 @@ item-group {
 /* horizontal postioning of Speach bubble */
 .textbox.left {
     justify-self: right;
+    transform: translateX(-100%);
+}
+
+/* horizontal postioning of Speach bubble */
+.textbox.left.top {
+    justify-self: right;
+    transform: translateX(-100%) translateY(-150%);
+}
+
+/* horizontal postioning of Speach bubble */
+.textbox.right.top {
+    justify-self: right;
+    transform: translateY(-150%);
 }
 
 .textbox.right {
