@@ -169,13 +169,12 @@ function fillPlacementData(section, itemData) {
     fillRows(section, rows);
 }
 
-/** One <details> for every module the item was crafted from */
 function fillComponents(section, components) {
     if (!components?.craftedModules?.length) return section.remove();
 
     for (const { module, part, materials } of components.craftedModules) {
-        const details = makeElement("details", "inspector-component");
-        details.appendChild(
+        const componet = makeElement("div", "inspector-component");
+        componet.appendChild(
             makeElement("summary", "header-text pointer", `${part.partName} => ${module.name}`),
         );
 
@@ -197,10 +196,10 @@ function fillComponents(section, components) {
             if (iconData) createItemIcon(iconData, icons);
 
             row.append(icons, makeElement("span", "", `${count}x ${data?.name ?? entry.item}`));
-            details.appendChild(row);
+            componet.appendChild(row);
         }
 
-        section.querySelector(".divide").before(details);
+        section.querySelector(".divide").before(componet);
     }
 }
 

@@ -14,13 +14,19 @@ document.addEventListener("DOMContentLoaded", () => {
             event.preventDefault();
 
             const slot = el.dataset.equipment;
-            const itemname = getItemFromName(el.dataset.inslot);
+
+            let person = el.parentElement.dataset.slot - 1;
+            if (!gameState.activeTeam[person]) return;
+            person = gameState.persons[gameState.activeTeam[person]];
+
+            const item = person.equiped.find((x) => x.slot.htmlSlot === slot).item;
 
             // Define context menu options
-            const options = createItemCtxtOptions(slot, itemname);
+            const options = createCtxtOptions("eqipmentSlot", item);
 
             // Show the context menu at cursor position
             if (options.length > 0) {
+                createCtxtOptions();
                 showContextMenu(event.pageX, event.pageY, options);
             }
         });
@@ -67,7 +73,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (Object.keys(craftingTempData.parts).length > 0) updateMaterialSelectors();
 
                 // crafting screen with that persons data
-                fillInventory(".craft-screen > .inventory", gameState.persons[value].inventory);
+                fillInventory(
+                    ".craft-screen > .inventory",
+                    gameState.persons[value].inventory,
+                    gameState.persons[value],
+                );
                 break;
             // the module selectors
             case "crafting-module":

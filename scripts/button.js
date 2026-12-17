@@ -49,7 +49,7 @@ function updateStatusScreen() {
 
         // clear and fill person inventorys
         if (person) {
-            fillInventory(inventory, person.inventory);
+            fillInventory(inventory, person.inventory, person);
         } else {
             // if there is no person
             clearDiv(inventory);
@@ -274,6 +274,10 @@ function craftButton() {
     }
 
     // Refresh the crafting screen
-    fillInventory(".craft-screen > .inventory", inventory);
+    fillInventory(
+        ".craft-screen > .inventory",
+        inventory,
+        gameState.persons[craftingTempData.person],
+    );
     updateCraftScreen();
 }

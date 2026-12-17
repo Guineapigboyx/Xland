@@ -1,14 +1,34 @@
 function createCtxtOptions(optionsFor, type) {
     switch (optionsFor) {
-        case eqipmentSlot:
+        case "eqipmentSlot":
             return [
                 {
-                    label: `uneqip ${equipSlots[type]}`,
+                    label: `uneqip ${getInspectData(type).name}`,
                     action: () => unEquip(type),
                 },
                 {
-                    label: `inspect ${type}`,
-                    action: () => inspectItem(type),
+                    label: `inspect ${getInspectData(type).name}`,
+                    action: () => inspectItem(getInspectData(type)),
+                },
+            ];
+        case "inventorySlot":
+            // get the item
+            if (!type.dataset) return;
+            if (!gameState.persons[type.dataset.owner])
+                return console.log("invalid owner", type.dataset.owner);
+
+            let item = gameState.persons[type.dataset.owner].inventory[type.dataset.slot];
+
+            if (item.craftedItemID) {
+                item = getCraftedItem(item);
+            } else if (items[item.item]) {
+                item = items[item.item];
+            }
+
+            return [
+                {
+                    label: `inspect ${item.name}`,
+                    action: () => inspectItem(item),
                 },
             ];
         default:
@@ -231,7 +251,7 @@ function showContextMenu(x, y, options) {
  * @param {iventoryItem[]} inventory - should be a array of inventoryItems
  * @returns
  */
-function fillInventory(selector, inventory) {
+function fillInventory(selector, inventory, owner) {
     let inventoryEl;
     if (typeof selector === "string") {
         inventoryEl = document.querySelector(selector);
@@ -271,8 +291,22 @@ function fillInventory(selector, inventory) {
 
         // put data in attributes
         icon.dataset.slot = i;
+        if (!owner?.personData?.name) {
+            console.warn("could not get owner");
+        } else {
+            icon.dataset.owner = owner.personData.name.toLowerCase();
+        }
 
         inventoryEl.appendChild(icon);
+
+        inventoryEl.oncontextmenu = (e) => {
+            e.preventDefault();
+            showContextMenu(
+                e.pageX,
+                e.pageY,
+                createCtxtOptions("inventorySlot", e.target.closest(".inventory-item")),
+            );
+        };
     }
 }
 
