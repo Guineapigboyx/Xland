@@ -36,11 +36,6 @@ function inspectItem(itemData) {
     const inspector = template.content.firstElementChild.cloneNode(true);
     const slot = (name) => inspector.querySelector(`[data-slot="${name}"]`);
 
-    // remember where the old window was so it doesn't jump back
-    const old = document.querySelector(".hover-inspector");
-    if (old) inspector.style.cssText = old.style.cssText;
-    old?.remove();
-
     inspector.dataset.inslot = itemData.item ?? "";
     inspector.querySelector(".drag-bar > option").onclick = () => inspector.remove();
 
