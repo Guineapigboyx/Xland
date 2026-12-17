@@ -72,7 +72,7 @@ Tho for the most part battles are like DND just without bonus actions or spell s
  * @property {boolean|undefined} noConsume - don't consume ammo
  *
  * @property {Function|undefined} speicalFunction - special function for the attack (use only if you have to)
- * @property {itemUsageTypes.inBattle[]|undefined} attackUsageType - only run speicalFunction if this UsageType happens also
+ * @property {triggers[]|undefined} attackUsageType - only run speicalFunction if this UsageType happens also
  *
  * ----
  * @typedef {Object} effect
@@ -284,7 +284,7 @@ const attacks = {
         speicalFunction: () => {
             console.warn("parry function missing");
         },
-        attackUsageType: itemUsageTypes.inBattle.onRollAny,
+        attackUsageType: triggers.afterRoll,
         rollFor: statTypes.intelligence,
     },
     counter: {

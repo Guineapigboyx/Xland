@@ -233,15 +233,15 @@ function makeEffect(effect) {
     const box = makeElement("div", "border-super-thin", "Give Effect ");
     box.appendChild(makeHighlight(effect.effectGiven?.name ?? "???"));
 
-    const time = effect.effectTime ?? effect.effecttime;
+    const time = effect.effectTime;
     if (time !== undefined) {
         box.append(" for ", makeHighlight(time), time === 1 ? " turn" : " turns");
     }
 
-    // "onHitCombat" and "onHit" both read as "onHit"
+    // "dealDamage" reads as "deal damage"
     const conditions = (effect.effectCondition ?? [])
         .filter(Boolean)
-        .map((condition) => condition.replace(/Combat$/, ""));
+        .map((condition) => condition.replace(/([A-Z])/g, " $1").toLowerCase());
     if (conditions.length) {
         box.append(" when ", makeHighlight([...new Set(conditions)].join(", ")));
     }

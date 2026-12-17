@@ -6,7 +6,7 @@
  * @property {string} name - name of the effect
  * @property {string} description - decription of the effect
  *
- * @property {effectFunctions[]} effectFunctions - when the item usage type happens it will run corisponding function
+ * @property {effectFunctions[]} effectFunctions - when the trigger happens it will run corisponding function
  * @property {statTypes.statType[]|undefined} saveingThrow - stat the effect uses for saveing throws
  * @property {statChange[]|undefined} statchanges - Array of which stat and how much is changed in each stat
  * @property {attacks.attack} specialAttack - a special attack given by this effect
@@ -17,8 +17,8 @@
  * @property {Number} change - the amount it changes
  *
  * ----
- * @typedef {Object} effectFunctions - when the item usage type happens it will run corisponding function
- * @property {itemUsageTypes} usageType
+ * @typedef {Object} effectFunctions - when the trigger happens it will run corisponding function
+ * @property {triggers} usageType
  * @property {Function} effectFunction - the function for the when the corisponding usageType happens
  */
 const statusEffects = {

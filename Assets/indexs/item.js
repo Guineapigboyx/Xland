@@ -23,7 +23,7 @@
  * 1 small, 2 normal, 3 large, 4 huge, 5 colossal
  *
  * @property {equipSlots.slot|undefined} equipSlot - can items with this type be equiped
- * @property {itemUseageTypes|undefined} itemUsageType - the way(s) this item can be used (not includeing attacks)
+ * @property {useTargets[]|undefined} itemUsageType - the way(s) this item can be used (not includeing attacks)
  *
  * ---------------------------------------
  * @typedef {object} materialData - data about a material if
@@ -69,7 +69,7 @@
  * @property {statusEffects.effect} effectGiven - the effect given
  * @property {Number} effectChance - chance of getting the effect (does NOT apply for socketData)
  * @property {Number} effectTime - how long the effect lasts in turns/hours (does NOT apply for socketData)
- * @property {itemUsageTypes[]} effectCondition - the condition the effect happens (does NOT apply for foodData or socketData)
+ * @property {triggers[]} effectCondition - the condition the effect happens (does NOT apply for foodData or socketData)
  * @property {Boolean} onSelf - if the effect is given to your self or a target (does NOT apply for foodData)
  *
  * ---------------------------------------
@@ -85,7 +85,7 @@
  * ---------------------------------------
  * @typedef {Object} socketData
  * @property {string} prefix - the name that gets applied to the start of socketd items
- * @property {itemUsageTypes[]} socketUsageType - how to activate the socket
+ * @property {triggers[]} socketUsageType - how to activate the socket
  * @property {Number} socketUses - how many times you can use the item before it socket runs out
  * @property {Number} socketTime - how long a single usage of a socket lasts
  * @property {boolean|undefined} cancelable - can you cancel the imbule effects, this also allows a reaction to deny its effects
@@ -181,7 +181,7 @@ let items = {
                     effectGiven: statusEffects.bloodLust,
                     effectChance: 0.15,
                     effectTime: 1,
-                    effectCondition: [itemUsageTypes.inBattle.onDamage],
+                    effectCondition: [triggers.dealDamage],
                     onSelf: true,
                 },
             ],
@@ -246,12 +246,8 @@ let items = {
                 {
                     effectGiven: statusEffects.magicResitance,
                     effectChance: 0.1,
-                    effecttime: 2,
-                    effectCondition: [
-                        itemUsageTypes.inBattle.onDamage,
-                        itemUsageTypes.inBattle.onRollSuccess,
-                        itemUsageTypes.inBattle.onHit,
-                    ],
+                    effectTime: 2,
+                    effectCondition: [triggers.dealDamage, triggers.goodRoll, triggers.takeHit],
                     onSelf: true,
                 },
             ],
@@ -274,11 +270,7 @@ let items = {
                     effectGiven: statusEffects.flash,
                     effectChance: 0.25,
                     effectTime: 2,
-                    effectCondition: [
-                        itemUsageTypes.inBattle.onTurnChange,
-                        itemUsageTypes.outBattle.onCooking,
-                        itemUsageTypes.inBattle.onDamage,
-                    ],
+                    effectCondition: [triggers.beforeTurn, triggers.cooking, triggers.dealDamage],
                     onSelf: true,
                 },
             ],
@@ -302,30 +294,21 @@ let items = {
                     effectGiven: statusEffects.burning,
                     effectChance: 0.6,
                     effectTime: 1,
-                    effectCondition: [
-                        itemUsageTypes.inBattle.onFire,
-                        itemUsageTypes.outBattle.onFire,
-                    ],
+                    effectCondition: [triggers.onFire],
                     onSelf: true,
                 },
                 {
                     effectGiven: statusEffects.glassGear,
                     effectChance: 1.0,
                     effectTime: 1,
-                    effectCondition: [
-                        itemUsageTypes.inBattle.onFire,
-                        itemUsageTypes.outBattle.onFire,
-                    ],
+                    effectCondition: [triggers.onFire],
                     onSelf: true,
                 },
                 {
                     effectGiven: statusEffects.firePowerUp,
                     effectChance: 0.4,
                     effectTime: 1,
-                    effectCondition: [
-                        itemUsageTypes.inBattle.onFire,
-                        itemUsageTypes.outBattle.onFire,
-                    ],
+                    effectCondition: [triggers.onFire],
                     onSelf: true,
                 },
             ],
@@ -349,24 +332,21 @@ let items = {
                     effectGiven: statusEffects.bloodLust,
                     effectChance: 0.22,
                     effectTime: 1,
-                    effectCondition: [itemUsageTypes.inBattle.onDamage],
+                    effectCondition: [triggers.dealDamage],
                     onSelf: true,
                 },
                 {
                     effectGiven: statusEffects.glassGear,
                     effectChance: 0.25,
                     effectTime: 1,
-                    effectCondition: [itemUsageTypes.inBattle.onIncapable],
+                    effectCondition: [triggers.incapable],
                     onSelf: true,
                 },
                 {
                     effectGiven: statusEffects.glassGear,
                     effectChance: 0.25,
                     effectTime: 1,
-                    effectCondition: [
-                        itemUsageTypes.inBattle.onDeath,
-                        itemUsageTypes.outBattle.onDeath,
-                    ],
+                    effectCondition: [triggers.death],
                     onSelf: true,
                 },
             ],
@@ -418,21 +398,21 @@ let items = {
                     effectGiven: statusEffects.fireResitance,
                     effectChance: 0.1,
                     effectTime: 2,
-                    effectCondition: [itemUsageTypes.inBattle.onTurnChange],
+                    effectCondition: [triggers.beforeTurn],
                     onSelf: true,
                 },
                 {
                     effectGiven: statusEffects.electricResitance,
                     effectChance: 0.1,
                     effectTime: 2,
-                    effectCondition: [itemUsageTypes.inBattle.onTurnChange],
+                    effectCondition: [triggers.beforeTurn],
                     onSelf: true,
                 },
                 {
                     effectGiven: statusEffects.toxicResitance,
                     effectChance: 0.1,
                     effectTime: 2,
-                    effectCondition: [itemUsageTypes.inBattle.onTurnChange],
+                    effectCondition: [triggers.beforeTurn],
                     onSelf: true,
                 },
             ],
@@ -485,37 +465,27 @@ let items = {
                     effectGiven: statusEffects.shocked,
                     effectChance: 0.5,
                     effectTime: 2,
-                    effectCondition: [
-                        itemUsageTypes.inBattle.onDamage,
-                        itemUsageTypes.inBattle.onHit,
-                        itemUsageTypes.inBattle.onDeath,
-                        itemUsageTypes.outBattle.onDamage,
-                        itemUsageTypes.outBattle.onHit,
-                        itemUsageTypes.outBattle.onDeath,
-                    ],
+                    effectCondition: [triggers.dealDamage, triggers.takeHit, triggers.death],
                 },
                 {
                     effectGiven: statusEffects.shocked,
                     effectChance: 0.03,
                     effectTime: 3,
-                    effectCondition: [itemUsageTypes.outBattle.onHour],
+                    effectCondition: [triggers.hour],
                     onSelf: true,
                 },
                 {
                     effectGiven: statusEffects.shocked,
                     effectChance: 0.13,
                     effectTime: 2,
-                    effectCondition: [
-                        itemUsageTypes.outBattle.onRollFail,
-                        itemUsageTypes.inBattle.onRollFail,
-                    ],
+                    effectCondition: [triggers.badRoll],
                     onSelf: true,
                 },
                 {
                     effectGiven: statusEffects.shocked,
                     effectChance: 1,
                     effectTime: 2,
-                    effectCondition: [itemUsageTypes.outBattle.enterWater],
+                    effectCondition: [triggers.enterWater],
                     onSelf: true,
                 },
             ],
@@ -567,7 +537,7 @@ let items = {
                     effectGiven: statusEffects.superCharged,
                     effectChance: 0.25,
                     effectTime: 1,
-                    effectCondition: [itemUsageTypes.inBattle.onDamage],
+                    effectCondition: [triggers.dealDamage],
                     onSelf: true,
                 },
             ],
@@ -591,7 +561,7 @@ let items = {
                     effectGiven: statusEffects.bluntPowerUp,
                     effectChance: 1,
                     effectTime: 1,
-                    effectCondition: [itemUsageTypes.inBattle.onDamage],
+                    effectCondition: [triggers.dealDamage],
                     onSelf: true,
                 },
             ],
@@ -615,10 +585,7 @@ let items = {
                     effectGiven: statusEffects.bleed,
                     effectChance: 0.8,
                     effectTime: 2,
-                    effectCondition: [
-                        itemUsageTypes.inBattle.onDamage,
-                        itemUsageTypes.outBattle.onDamage,
-                    ],
+                    effectCondition: [triggers.dealDamage],
                 },
             ],
         },
@@ -642,14 +609,14 @@ let items = {
                     effectGiven: statusEffects.sharpShoot,
                     effectChance: 0.4,
                     effectTime: 1,
-                    effectCondition: [itemUsageTypes.inBattle.onTurnChange],
+                    effectCondition: [triggers.beforeTurn],
                     onSelf: true,
                 },
                 {
                     effectGiven: statusEffects.flash,
                     effectChance: 0.25,
                     effectTime: 3,
-                    effectCondition: [itemUsageTypes.outBattle.onRollAny],
+                    effectCondition: [triggers.afterRoll],
                     onSelf: true,
                 },
             ],
@@ -673,19 +640,13 @@ let items = {
                     effectGiven: statusEffects.burning,
                     effectChance: 1,
                     effectTime: 3,
-                    effectCondition: [
-                        itemUsageTypes.inBattle.onDamage,
-                        itemUsageTypes.outBattle.onDamage,
-                    ],
+                    effectCondition: [triggers.dealDamage],
                 },
                 {
                     effectGiven: statusEffects.firePowerUp,
                     effectChance: 1,
                     effectTime: 1,
-                    effectCondition: [
-                        itemUsageTypes.inBattle.onFire,
-                        itemUsageTypes.outBattle.onFire,
-                    ],
+                    effectCondition: [triggers.onFire],
                     onSelf: true,
                 },
             ],
@@ -738,23 +699,20 @@ let items = {
                     effectGiven: statusEffects.radiated,
                     effectChance: 1,
                     effectTime: 5,
-                    effectCondition: [
-                        itemUsageTypes.inBattle.onDamage,
-                        itemUsageTypes.outBattle.onDamage,
-                    ],
+                    effectCondition: [triggers.dealDamage],
                 },
                 {
                     effectGiven: statusEffects.radiated,
                     effectChance: 0.3,
                     effectTime: 5,
-                    effectCondition: [itemUsageTypes.inBattle.onTurnChange],
+                    effectCondition: [triggers.beforeTurn],
                     onSelf: true,
                 },
                 {
                     effectGiven: statusEffects.radiated,
                     effectChance: 0.05,
                     effectTime: 8,
-                    effectCondition: [itemUsageTypes.outBattle.onHour],
+                    effectCondition: [triggers.hour],
                     onSelf: true,
                 },
             ],
@@ -778,23 +736,20 @@ let items = {
                     effectGiven: statusEffects.radiated,
                     effectChance: 1,
                     effectTime: 8,
-                    effectCondition: [
-                        itemUsageTypes.inBattle.onDamage,
-                        itemUsageTypes.outBattle.onDamage,
-                    ],
+                    effectCondition: [triggers.dealDamage],
                 },
                 {
                     effectGiven: statusEffects.radiated,
                     effectChance: 0.3,
                     effectTime: 5,
-                    effectCondition: [itemUsageTypes.inBattle.onTurnChange],
+                    effectCondition: [triggers.beforeTurn],
                     onSelf: true,
                 },
                 {
                     effectGiven: statusEffects.radiated,
                     effectChance: 0.05,
                     effectTime: 12,
-                    effectCondition: [itemUsageTypes.outBattle.onHour],
+                    effectCondition: [triggers.hour],
                     onSelf: true,
                 },
             ],
@@ -845,7 +800,7 @@ let items = {
                     effectGiven: statusEffects.flash,
                     effectChance: 0.5,
                     effectTime: 1,
-                    effectCondition: [itemUsageTypes.inBattle.onTurnChange],
+                    effectCondition: [triggers.beforeTurn],
                     onSelf: true,
                 },
             ],
@@ -912,7 +867,8 @@ let items = {
         weaponData: { weaponType: weaponTypes.knife },
         socketData: {
             prefix: "vivid",
-            socketUsageType: [itemUsageTypes.inBattle.useSelf],
+            where: "battle",
+            socketUsageType: [useTargets.self],
             socketUses: 3,
             socketTime: 2,
             accuracy: 10,
@@ -934,7 +890,7 @@ let items = {
         weaponData: { weaponType: weaponTypes.knife },
         socketData: {
             prefix: "Rubinated",
-            socketUsageType: [itemUsageTypes.inBattle.useSelf, itemUsageTypes.outBattle.useSelf],
+            socketUsageType: [useTargets.self],
             socketUses: 12,
             socketTime: 4,
             damageType: damageTypes.electric,
@@ -966,10 +922,7 @@ let items = {
         weaponData: { weaponType: weaponTypes.knife },
         socketData: {
             prefix: "Ice Spiked",
-            socketUsageType: [
-                itemUsageTypes.inBattle.useAnyone,
-                itemUsageTypes.outBattle.useAnyone,
-            ],
+            socketUsageType: [useTargets.anyone],
             socketUses: 8,
             socketTime: 4,
             damageType: damageTypes.cold,
@@ -1004,7 +957,7 @@ let items = {
         weaponData: { weaponType: weaponTypes.knife },
         socketData: {
             prefix: "Peril",
-            socketUsageType: [itemUsageTypes.inBattle.onCritical],
+            socketUsageType: [triggers.lowHp],
             socketUses: 3,
             socketTime: 3,
             cancelable: true,
@@ -1036,7 +989,7 @@ let items = {
         weaponData: { weaponType: weaponTypes.knife },
         socketData: {
             prefix: "Sturdy",
-            socketUsageType: [itemUsageTypes.inBattle.onSelf, itemUsageTypes.outBattle.onSelf],
+            socketUsageType: [useTargets.self],
             socketUses: 8,
             socketTime: 12,
             effect: [
@@ -1070,12 +1023,7 @@ let items = {
         },
         socketData: {
             prefix: "Expolsive",
-            socketUsageType: [
-                itemUsageTypes.outBattle.onDamage,
-                itemUsageTypes.inBattle.onDamage,
-                itemUsageTypes.inBattle.onHit,
-                itemUsageTypes.outBattle.onHit,
-            ],
+            socketUsageType: [triggers.dealDamage, triggers.takeHit],
             socketUses: 1,
             socketTime: 1,
             statChange: { stat: statTypes.courage, amount: 3 },
@@ -1098,7 +1046,7 @@ let items = {
         weaponData: { weaponType: weaponTypes.knife },
         socketData: {
             prefix: "Divine",
-            socketUsageType: [itemUsageTypes.inBattle.onDamage, itemUsageTypes.outBattle.onDamage],
+            socketUsageType: [triggers.dealDamage],
             socketUses: 20,
             socketTime: 1,
             cancelable: true,
@@ -1334,10 +1282,7 @@ let items = {
                     effectGiven: statusEffects.bleed,
                     effectChance: 0.6,
                     effectTime: 2,
-                    effectCondition: [
-                        itemUsageTypes.inBattle.onDamage,
-                        itemUsageTypes.outBattle.onDamage,
-                    ],
+                    effectCondition: [triggers.dealDamage],
                 },
             ],
         },
@@ -1558,7 +1503,7 @@ let items = {
         weaponData: { weaponType: weaponTypes.gloves },
         socketData: {
             prefix: "Flameing",
-            socketUsageType: [itemUsageTypes.inBattle.onEnter],
+            socketUsageType: [triggers.enterBattle],
             socketUses: 20,
             socketTime: 8,
             damageType: damageTypes.fire,
@@ -1583,7 +1528,7 @@ let items = {
         weaponData: { weaponType: weaponTypes.gloves },
         socketData: {
             prefix: "coal pikmin",
-            socketUsageType: [itemUsageTypes.inBattle.onEnter],
+            socketUsageType: [triggers.enterBattle],
             socketUses: 20,
             socketTime: 8,
             damageType: damageTypes.blunt,
@@ -1613,7 +1558,7 @@ let items = {
         weaponData: { weaponType: weaponTypes.gloves },
         socketData: {
             prefix: "Wet",
-            socketUsageType: [itemUsageTypes.inBattle.onEnter],
+            socketUsageType: [triggers.enterBattle],
             socketUses: 20,
             socketTime: 8,
             damageType: damageTypes.water,
@@ -1978,7 +1923,7 @@ let items = {
         weaponData: { weaponType: weaponTypes.gloves },
         socketData: {
             prefix: "Crystal Spiked",
-            socketUsageType: [itemUsageTypes.inBattle.onEnter],
+            socketUsageType: [triggers.enterBattle],
             socketUses: 20,
             socketTime: 8,
             damageType: damageTypes.sharp,
@@ -2009,7 +1954,7 @@ let items = {
         weaponData: { weaponType: weaponTypes.gloves },
         socketData: {
             prefix: "Crushing",
-            socketUsageType: [itemUsageTypes.inBattle.onDamage],
+            socketUsageType: [triggers.dealDamage],
             socketUses: 20,
             socketTime: 8,
             effect: [
@@ -2054,7 +1999,7 @@ let items = {
         weaponData: { weaponType: weaponTypes.gloves },
         socketData: {
             prefix: "Molten",
-            socketUsageType: [itemUsageTypes.inBattle.onEnter],
+            socketUsageType: [triggers.enterBattle],
             socketUses: 20,
             socketTime: 8,
             damageType: damageTypes.fire,
@@ -2245,7 +2190,7 @@ let items = {
         weaponData: { weaponType: weaponTypes.gloves },
         socketData: {
             prefix: "Flumeing",
-            socketUsageType: [itemUsageTypes.inBattle.onDamage],
+            socketUsageType: [triggers.dealDamage],
             socketUses: 7,
             socketTime: 1,
             effect: [
@@ -2440,7 +2385,7 @@ let items = {
         weaponData: { weaponType: weaponTypes.gloves },
         socketData: {
             prefix: "Radiated",
-            socketUsageType: [itemUsageTypes.inBattle.onDamage],
+            socketUsageType: [triggers.dealDamage],
             socketUses: 20,
             socketTime: 8,
             damageType: damageTypes.toxic,
@@ -2576,7 +2521,7 @@ let items = {
             prefix: foodPrefixes.shocking,
             socketData: {
                 prefix: "Dragon Blood",
-                socketUsageType: [itemUsageTypes.inBattle.onEnter],
+                socketUsageType: [triggers.enterBattle],
                 socketUses: 20,
                 socketTime: 8,
                 statChange: { stat: statTypes.strength, amount: 3 },
@@ -2661,7 +2606,7 @@ let items = {
         weaponData: { weaponType: weaponTypes.gloves },
         socketData: {
             prefix: "Venom",
-            socketUsageType: [itemUsageTypes.inBattle.onEnter],
+            socketUsageType: [triggers.enterBattle],
             socketUses: 20,
             socketTime: 8,
             damageType: damageTypes.toxic,
