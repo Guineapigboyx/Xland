@@ -5,7 +5,7 @@
  * @typedef {object} item - data about this item
  * @property {String} name - name of the item
  * @property {Number} weight
- * @property {raritys.rarity} raritys - Hardcoded rarity of a item, if undifined it is determined from the materials
+ * @property {raritys.rarity} rarity - Hardcoded rarity of a item, if undifined it is determined from the materials
  * @property {Number|undefined} storageCapacity
  *
  * @property {materialData|undefined} materialData - Data about it as a crafting material
@@ -153,7 +153,7 @@ let items = {
     },
     shell: {
         name: "Shell",
-        raritys: raritys.common,
+        rarity: raritys.common,
         weight: 2.2,
         weaponData: { weaponType: weaponTypes.knife },
         materialData: {
@@ -1373,7 +1373,7 @@ let items = {
     // food -------------------------------------------------
     hyruleHerb: {
         name: "Hyrule Herbs",
-        raritys: raritys.common,
+        rarity: raritys.common,
         weight: 0.22,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -1386,7 +1386,7 @@ let items = {
     coffeeBean: {
         name: "Coffee Beans",
         SVG: "bean",
-        raritys: raritys.common,
+        rarity: raritys.common,
         weight: 0.11,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -1410,7 +1410,7 @@ let items = {
     hyruleMushroom: {
         name: "Hyrule Mushrooms",
         SVG: "mushroom",
-        raritys: raritys.common,
+        rarity: raritys.common,
         weight: 0.22,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -1430,7 +1430,7 @@ let items = {
     rushroom: {
         name: "Rushrooms",
         SVG: "mushroom",
-        raritys: raritys.common,
+        rarity: raritys.common,
         weight: 0.33,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -1448,7 +1448,7 @@ let items = {
     },
     pikmin: {
         name: "Pikmin",
-        raritys: raritys.common,
+        rarity: raritys.common,
         weight: 0.55,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -1467,7 +1467,7 @@ let items = {
     },
     rice: {
         name: "Rice",
-        raritys: raritys.common,
+        rarity: raritys.common,
         weight: 0.11,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -1491,14 +1491,14 @@ let items = {
     },
     wheat: {
         name: "Wheat",
-        raritys: raritys.common,
+        rarity: raritys.common,
         weight: 0.22,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: { foodType: foodTypes.grains, maxUses: 1, prefix: foodPrefixes.starchy },
     },
     firePikmin: {
         name: "Fire Pikmin",
-        raritys: raritys.uncommon,
+        rarity: raritys.uncommon,
         weight: 0.55,
         weaponData: { weaponType: weaponTypes.gloves },
         socketData: {
@@ -1523,7 +1523,7 @@ let items = {
     },
     coalPikmin: {
         name: "Coal Pikmin",
-        raritys: raritys.uncommon,
+        rarity: raritys.uncommon,
         weight: 1.42,
         weaponData: { weaponType: weaponTypes.gloves },
         socketData: {
@@ -1553,7 +1553,7 @@ let items = {
     },
     waterPikmin: {
         name: "Water Pikmin",
-        raritys: raritys.uncommon,
+        rarity: raritys.uncommon,
         weight: 0.55,
         weaponData: { weaponType: weaponTypes.gloves },
         socketData: {
@@ -1589,7 +1589,7 @@ let items = {
     },
     blueBerries: {
         name: "Blue Berries",
-        raritys: raritys.uncommon,
+        rarity: raritys.uncommon,
         weight: 0.22,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -1601,7 +1601,7 @@ let items = {
     },
     blackBerries: {
         name: "Black Berries",
-        raritys: raritys.uncommon,
+        rarity: raritys.uncommon,
         weight: 0.22,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -1613,7 +1613,7 @@ let items = {
     },
     orangeBerries: {
         name: "Orange Berries",
-        raritys: raritys.uncommon,
+        rarity: raritys.uncommon,
         weight: 0.22,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -1631,7 +1631,7 @@ let items = {
     },
     mysticFlowers: {
         name: "Mystic Flowers",
-        raritys: raritys.legendary,
+        rarity: raritys.legendary,
         weight: 0.38,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -1643,7 +1643,7 @@ let items = {
     },
     fireFlowers: {
         name: "Fire Flowers",
-        raritys: raritys.rare,
+        rarity: raritys.rare,
         weight: 0.38,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -1661,7 +1661,7 @@ let items = {
     },
     eurekaLeaves: {
         name: "Eureka Leaves",
-        raritys: raritys.rare,
+        rarity: raritys.rare,
         weight: 0.33,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -1673,7 +1673,7 @@ let items = {
     },
     metalshrooms: {
         name: "Metalshrooms",
-        raritys: raritys.rare,
+        rarity: raritys.rare,
         weight: 1.09,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -1701,14 +1701,14 @@ let items = {
     },
     pepper: {
         name: "Pepper",
-        raritys: raritys.common,
+        rarity: raritys.common,
         weight: 0.22,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: { foodType: foodTypes.peppers, maxUses: 1, prefix: foodPrefixes.spicy },
     },
     mint: {
         name: "Mint",
-        raritys: raritys.common,
+        rarity: raritys.common,
         weight: 0.11,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -1731,7 +1731,7 @@ let items = {
     },
     watermelon: {
         name: "Watermelon",
-        raritys: raritys.uncommon,
+        rarity: raritys.uncommon,
         weight: 0.76,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -1754,7 +1754,7 @@ let items = {
     },
     lifefruit: {
         name: "Lifefruit",
-        raritys: raritys.master,
+        rarity: raritys.master,
         weight: 0.38,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -1772,7 +1772,7 @@ let items = {
     },
     dewleaf: {
         name: "Dewleaf",
-        raritys: raritys.uncommon,
+        rarity: raritys.uncommon,
         weight: 0.22,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -1795,7 +1795,7 @@ let items = {
     },
     cacti: {
         name: "Cacti",
-        raritys: raritys.uncommon,
+        rarity: raritys.uncommon,
         weight: 0.22,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -1819,7 +1819,7 @@ let items = {
     },
     iceshroom: {
         name: "Iceshroom",
-        raritys: raritys.rare,
+        rarity: raritys.rare,
         weight: 0.38,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -1842,7 +1842,7 @@ let items = {
     },
     snowflower: {
         name: "Snowflower",
-        raritys: raritys.rare,
+        rarity: raritys.rare,
         weight: 0.11,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -1861,7 +1861,7 @@ let items = {
     },
     desertshroom: {
         name: "Desertshroom",
-        raritys: raritys.rare,
+        rarity: raritys.rare,
         weight: 0.38,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -1884,7 +1884,7 @@ let items = {
     },
     killerBerry: {
         name: "Killer Berry",
-        raritys: raritys.master,
+        rarity: raritys.master,
         weight: 0.11,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -1918,7 +1918,7 @@ let items = {
     },
     crystalFlower: {
         name: "Crystal Flower",
-        raritys: raritys.master,
+        rarity: raritys.master,
         weight: 1.64,
         weaponData: { weaponType: weaponTypes.gloves },
         socketData: {
@@ -1949,7 +1949,7 @@ let items = {
     },
     crystalFruit: {
         name: "Crystal Fruit",
-        raritys: raritys.master,
+        rarity: raritys.master,
         weight: 1.64,
         weaponData: { weaponType: weaponTypes.gloves },
         socketData: {
@@ -1994,7 +1994,7 @@ let items = {
     },
     volcanoFruit: {
         name: "Volcano Fruit",
-        raritys: raritys.master,
+        rarity: raritys.master,
         weight: 1.64,
         weaponData: { weaponType: weaponTypes.gloves },
         socketData: {
@@ -2040,7 +2040,7 @@ let items = {
     },
     dragonFruit: {
         name: "Dragon Fruit",
-        raritys: raritys.rare,
+        rarity: raritys.rare,
         weight: 0.27,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -2065,7 +2065,7 @@ let items = {
     },
     daybloom: {
         name: "Daybloom",
-        raritys: raritys.rare,
+        rarity: raritys.rare,
         weight: 0.11,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -2088,21 +2088,21 @@ let items = {
     },
     moonstalk: {
         name: "Moonstalk",
-        raritys: raritys.rare,
+        rarity: raritys.rare,
         weight: 0.11,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: { foodType: foodTypes.flowerrs, maxUses: 1, prefix: foodPrefixes.cold },
     },
     corn: {
         name: "Corn",
-        raritys: raritys.common,
+        rarity: raritys.common,
         weight: 0.22,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: { foodType: foodTypes.grains, maxUses: 1, prefix: foodPrefixes.starchy },
     },
     proteinBean: {
         name: "Protein Bean",
-        raritys: raritys.uncommon,
+        rarity: raritys.uncommon,
         weight: 0.11,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -2120,7 +2120,7 @@ let items = {
     },
     deathFruit: {
         name: "Death Fruit",
-        raritys: raritys.master,
+        rarity: raritys.master,
         weight: 0.38,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -2138,7 +2138,7 @@ let items = {
     },
     ghostPepper: {
         name: "Ghost Pepper",
-        raritys: raritys.rare,
+        rarity: raritys.rare,
         weight: 0.22,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -2162,7 +2162,7 @@ let items = {
     },
     fireHerb: {
         name: "Fire Herb",
-        raritys: raritys.rare,
+        rarity: raritys.rare,
         weight: 0.22,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -2185,7 +2185,7 @@ let items = {
     },
     fumingFlower: {
         name: "Fuming Flower",
-        raritys: raritys.master,
+        rarity: raritys.master,
         weight: 0.22,
         weaponData: { weaponType: weaponTypes.gloves },
         socketData: {
@@ -2220,7 +2220,7 @@ let items = {
     },
     nitroshroom: {
         name: "Nitroshroom",
-        raritys: raritys.rare,
+        rarity: raritys.rare,
         weight: 0.22,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -2264,7 +2264,7 @@ let items = {
     },
     slurpshroom: {
         name: "Slurpshroom",
-        raritys: raritys.rare,
+        rarity: raritys.rare,
         weight: 0.22,
         hpChange: -17,
         epAmount: 3,
@@ -2273,7 +2273,7 @@ let items = {
     },
     poisonShroom: {
         name: "Poison Shroom",
-        raritys: raritys.uncommon,
+        rarity: raritys.uncommon,
         weight: 0.22,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -2291,7 +2291,7 @@ let items = {
     },
     bulborb: {
         name: "Bulborb",
-        raritys: raritys.rare,
+        rarity: raritys.rare,
         weight: 1.31,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -2314,7 +2314,7 @@ let items = {
     },
     apple: {
         name: "Apple",
-        raritys: raritys.common,
+        rarity: raritys.common,
         weight: 0.22,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -2326,7 +2326,7 @@ let items = {
     },
     pineApple: {
         name: "Pine Apple",
-        raritys: raritys.common,
+        rarity: raritys.common,
         weight: 0.22,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -2344,7 +2344,7 @@ let items = {
     },
     water: {
         name: "Water",
-        raritys: raritys.basic,
+        rarity: raritys.basic,
         weight: 0.27,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -2355,7 +2355,7 @@ let items = {
     },
     milk: {
         name: "Milk",
-        raritys: raritys.common,
+        rarity: raritys.common,
         weight: 0.27,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -2373,14 +2373,14 @@ let items = {
     },
     salt: {
         name: "Salt",
-        raritys: raritys.basic,
+        rarity: raritys.basic,
         weight: 0.27,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: { foodType: foodTypes.crystal, maxUses: 1, prefix: foodPrefixes.salty },
     },
     chemicalSoup: {
         name: "Chemical Soup",
-        raritys: raritys.uncommon,
+        rarity: raritys.uncommon,
         weight: 0.27,
         weaponData: { weaponType: weaponTypes.gloves },
         socketData: {
@@ -2430,7 +2430,7 @@ let items = {
     },
     slurpJuice: {
         name: "Slurp Juice",
-        raritys: raritys.rare,
+        rarity: raritys.rare,
         weight: 0.27,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -2478,7 +2478,7 @@ let items = {
     },
     fireJuice: {
         name: "Fire Juice",
-        raritys: raritys.rare,
+        rarity: raritys.rare,
         weight: 0.27,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -2511,7 +2511,7 @@ let items = {
     },
     dragonJuice: {
         name: "Dragon Juice",
-        raritys: raritys.rare,
+        rarity: raritys.rare,
         weight: 0.27,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -2542,7 +2542,7 @@ let items = {
     },
     ionizedWater: {
         name: "Ionized Water",
-        raritys: raritys.basic,
+        rarity: raritys.basic,
         weight: 0.27,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -2560,7 +2560,7 @@ let items = {
     },
     cactusWater: {
         name: "Cactus Water",
-        raritys: raritys.uncommon,
+        rarity: raritys.uncommon,
         weight: 0.27,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -2578,7 +2578,7 @@ let items = {
     },
     crackleWater: {
         name: "Crackle Water",
-        raritys: raritys.uncommon,
+        rarity: raritys.uncommon,
         weight: 0.27,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -2601,7 +2601,7 @@ let items = {
     },
     venom: {
         name: "Venom",
-        raritys: raritys.rare,
+        rarity: raritys.rare,
         weight: 0.27,
         weaponData: { weaponType: weaponTypes.gloves },
         socketData: {
@@ -2632,7 +2632,7 @@ let items = {
     },
     rainWater: {
         name: "Rain Water",
-        raritys: raritys.common,
+        rarity: raritys.common,
         weight: 0.27,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -2651,7 +2651,7 @@ let items = {
     },
     mysteryMeat: {
         name: "Mystery Meat",
-        raritys: raritys.common,
+        rarity: raritys.common,
         weight: 0.55,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -2670,7 +2670,7 @@ let items = {
     },
     brownMeat: {
         name: "Brown Meat",
-        raritys: raritys.common,
+        rarity: raritys.common,
         weight: 0.55,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -2682,7 +2682,7 @@ let items = {
     },
     pikminMeat: {
         name: "Pikmin Meat",
-        raritys: raritys.common,
+        rarity: raritys.common,
         weight: 0.55,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -2701,7 +2701,7 @@ let items = {
     },
     pork: {
         name: "Pork",
-        raritys: raritys.common,
+        rarity: raritys.common,
         weight: 0.55,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -2725,7 +2725,7 @@ let items = {
     },
     primeMeat: {
         name: "Prime Meat",
-        raritys: raritys.rare,
+        rarity: raritys.rare,
         weight: 0.82,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -2737,7 +2737,7 @@ let items = {
     },
     fish: {
         name: "Fish",
-        raritys: raritys.uncommon,
+        rarity: raritys.uncommon,
         weight: 0.55,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -2761,7 +2761,7 @@ let items = {
     },
     snake: {
         name: "Snake",
-        raritys: raritys.uncommon,
+        rarity: raritys.uncommon,
         weight: 0.55,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -2785,7 +2785,7 @@ let items = {
     },
     rat: {
         name: "Rat",
-        raritys: raritys.common,
+        rarity: raritys.common,
         weight: 0.55,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -2804,7 +2804,7 @@ let items = {
     },
     raccoon: {
         name: "Raccoon",
-        raritys: raritys.common,
+        rarity: raritys.common,
         weight: 0.55,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -2823,7 +2823,7 @@ let items = {
     },
     thinMeat: {
         name: "Thin Meat",
-        raritys: raritys.uncommon,
+        rarity: raritys.uncommon,
         weight: 0.55,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -2835,7 +2835,7 @@ let items = {
     },
     cookedMeat: {
         name: "Cooked Meat",
-        raritys: raritys.common,
+        rarity: raritys.common,
         weight: 0.55,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -2854,7 +2854,7 @@ let items = {
     },
     saltedMeat: {
         name: "Salted Meat",
-        raritys: raritys.common,
+        rarity: raritys.common,
         weight: 0.55,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -2873,7 +2873,7 @@ let items = {
     },
     smokedMeat: {
         name: "Smoked Meat",
-        raritys: raritys.uncommon,
+        rarity: raritys.uncommon,
         weight: 0.55,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: {
@@ -2893,56 +2893,56 @@ let items = {
     // crafting stations
     campfire: {
         name: "Campfire",
-        raritys: raritys.basic,
+        rarity: raritys.basic,
         weight: 1.64,
         weaponData: { weaponType: weaponTypes.largeObject },
         placementSize: 2,
     },
     furnace: {
         name: "Furnace",
-        raritys: raritys.uncommon,
+        rarity: raritys.uncommon,
         weight: 3.27,
         weaponData: { weaponType: weaponTypes.largeObject },
         placementSize: 3,
     },
     workbench: {
         name: "Workbench",
-        raritys: raritys.basic,
+        rarity: raritys.basic,
         weight: 1.09,
         weaponData: { weaponType: weaponTypes.largeObject },
         placementSize: 2,
     },
     anvil: {
         name: "Anvil",
-        raritys: raritys.rare,
+        rarity: raritys.rare,
         weight: 5.45,
         weaponData: { weaponType: weaponTypes.largeObject },
         placementSize: 2,
     },
     morterPestal: {
         name: "Morter Pestal",
-        raritys: raritys.common,
+        rarity: raritys.common,
         weight: 0.92,
         weaponData: { weaponType: weaponTypes.bluntObject },
         placementSize: 1,
     },
     crusher: {
         name: "Crusher",
-        raritys: raritys.rare,
+        rarity: raritys.rare,
         weight: 6.55,
         weaponData: { weaponType: weaponTypes.largeObject },
         placementSize: 3,
     },
     brewerMixer: {
         name: "Brewer Mixer",
-        raritys: raritys.master,
+        rarity: raritys.master,
         weight: 4.73,
         weaponData: { weaponType: weaponTypes.largeObject },
         placementSize: 3,
     },
     godsForge: {
         name: "Gods Forge",
-        raritys: raritys.mythic,
+        rarity: raritys.mythic,
         weight: 32.73,
         weaponData: { weaponType: weaponTypes.largeObject },
         placementSize: 4,
@@ -2950,84 +2950,84 @@ let items = {
     // placeable items
     bed: {
         name: "bed",
-        raritys: raritys.uncommon,
+        rarity: raritys.uncommon,
         weight: 5.5,
         weaponData: { weaponType: weaponTypes.largeObject },
         placementSize: 3,
     },
     smallBox: {
         name: "small Box",
-        raritys: raritys.common,
+        rarity: raritys.common,
         weight: 2.4,
         weaponData: { weaponType: weaponTypes.shield },
         placementSize: 1,
     },
     bigBox: {
         name: "big Box",
-        raritys: raritys.uncommon,
+        rarity: raritys.uncommon,
         weight: 4.2,
         weaponData: { weaponType: weaponTypes.shield },
         placementSize: 2,
     },
     hugeBox: {
         name: "huge Box",
-        raritys: raritys.rare,
+        rarity: raritys.rare,
         weight: 7,
         weaponData: { weaponType: weaponTypes.shield },
         placementSize: 3,
     },
     smallTrap: {
         name: "small Trap",
-        raritys: raritys.uncommon,
+        rarity: raritys.uncommon,
         weight: 1.4,
         weaponData: { weaponType: weaponTypes.knife },
         placementSize: 1,
     },
     bigTrap: {
         name: "big Trap",
-        raritys: raritys.rare,
+        rarity: raritys.rare,
         weight: 3.2,
         weaponData: { weaponType: weaponTypes.pickaxe },
         placementSize: 2,
     },
     hugeTrap: {
         name: "huge Trap",
-        raritys: raritys.master,
+        rarity: raritys.master,
         weight: 6.8,
         weaponData: { weaponType: weaponTypes.largeObject },
         placementSize: 3,
     },
     floatingTrap: {
         name: "floating Trap",
-        raritys: raritys.uncommon,
+        rarity: raritys.uncommon,
         weight: 1.3,
         weaponData: { weaponType: weaponTypes.bluntObject },
         placementSize: 2,
     },
     largeCanister: {
         name: "large Canister",
-        raritys: raritys.rare,
+        rarity: raritys.rare,
         weight: 10.3,
         weaponData: { weaponType: weaponTypes.largeObject },
         placementSize: 3,
     },
     massiveCanister: {
         name: "massive Canister",
-        raritys: raritys.master,
+        rarity: raritys.master,
         weight: 22.8,
         weaponData: { weaponType: weaponTypes.largeObject },
         placementSize: 5,
     },
     table: {
         name: "table",
-        raritys: raritys.uncommon,
+        rarity: raritys.uncommon,
         weight: 3.1,
         weaponData: { weaponType: weaponTypes.largeObject },
         placementSize: 3,
     },
     chair: {
         name: "chair",
-        raritys: raritys.uncommon,
+        rarity: raritys.uncommon,
         weight: 3.4,
         weaponData: { weaponType: weaponTypes.club },
         placementSize: 2,
@@ -3035,168 +3035,168 @@ let items = {
     // equipment, fallback data --------------------------------------------------
     pickaxe: {
         name: "pickaxe",
-        raritys: raritys.basic,
+        rarity: raritys.basic,
         weight: 1,
         weaponData: { weaponType: weaponTypes.pickaxe },
         equipSlot: equipSlots.mainHand,
     },
     hammer: {
         name: "hammer",
-        raritys: raritys.basic,
+        rarity: raritys.basic,
         weight: 1,
         weaponData: { weaponType: weaponTypes.hammer },
         equipSlot: equipSlots.mainHand,
     },
     guardingHammer: {
         name: "guardingHammer",
-        raritys: raritys.basic,
+        rarity: raritys.basic,
         weight: 1,
         weaponData: { weaponType: weaponTypes.guardingHammer },
         equipSlot: equipSlots.mainHand,
     },
     drill: {
         name: "drill",
-        raritys: raritys.basic,
+        rarity: raritys.basic,
         weight: 1,
         weaponData: { weaponType: weaponTypes.drill },
         equipSlot: equipSlots.mainHand,
     },
     shield: {
         name: "shield",
-        raritys: raritys.basic,
+        rarity: raritys.basic,
         weight: 1,
         weaponData: { weaponType: weaponTypes.shield },
         equipSlot: equipSlots.mainHand,
     },
     knife: {
         name: "knife",
-        raritys: raritys.basic,
+        rarity: raritys.basic,
         weight: 1,
         weaponData: { weaponType: weaponTypes.knife },
         equipSlot: equipSlots.mainHand,
     },
     sword: {
         name: "sword",
-        raritys: raritys.basic,
+        rarity: raritys.basic,
         weight: 1,
         weaponData: { weaponType: weaponTypes.sword },
         equipSlot: equipSlots.mainHand,
     },
     guardingSword: {
         name: "guardingSword",
-        raritys: raritys.basic,
+        rarity: raritys.basic,
         weight: 1,
         weaponData: { weaponType: weaponTypes.guardingSword },
         equipSlot: equipSlots.mainHand,
     },
     slapstick: {
         name: "slapstick",
-        raritys: raritys.basic,
+        rarity: raritys.basic,
         weight: 1,
         weaponData: { weaponType: weaponTypes.slapstick },
         equipSlot: equipSlots.mainHand,
     },
     gunFast: {
         name: "gunFast",
-        raritys: raritys.basic,
+        rarity: raritys.basic,
         weight: 1,
         weaponData: { weaponType: weaponTypes.gunFast },
         equipSlot: equipSlots.mainHand,
     },
     gunSlow: {
         name: "gunSlow",
-        raritys: raritys.basic,
+        rarity: raritys.basic,
         weight: 1,
         weaponData: { weaponType: weaponTypes.gunSlow },
         equipSlot: equipSlots.mainHand,
     },
     bow: {
         name: "bow",
-        raritys: raritys.basic,
+        rarity: raritys.basic,
         weight: 1,
         weaponData: { weaponType: weaponTypes.bow },
         equipSlot: equipSlots.mainHand,
     },
     spear: {
         name: "spear",
-        raritys: raritys.basic,
+        rarity: raritys.basic,
         weight: 1,
         weaponData: { weaponType: weaponTypes.spear },
         equipSlot: equipSlots.mainHand,
     },
     club: {
         name: "club",
-        raritys: raritys.basic,
+        rarity: raritys.basic,
         weight: 1,
         weaponData: { weaponType: weaponTypes.club },
         equipSlot: equipSlots.mainHand,
     },
     whip: {
         name: "whip",
-        raritys: raritys.basic,
+        rarity: raritys.basic,
         weight: 1,
         weaponData: { weaponType: weaponTypes.whip },
         equipSlot: equipSlots.mainHand,
     },
     helmet: {
         name: "helmet",
-        raritys: raritys.basic,
+        rarity: raritys.basic,
         weight: 1,
         weaponData: { weaponType: weaponTypes.gloves },
         equipSlot: equipSlots.head,
     },
     pendent: {
         name: "pendent",
-        raritys: raritys.basic,
+        rarity: raritys.basic,
         weight: 1,
         weaponData: { weaponType: weaponTypes.slapstick },
         equipSlot: equipSlots.necklace,
     },
     pants: {
         name: "pants",
-        raritys: raritys.basic,
+        rarity: raritys.basic,
         weight: 1,
         weaponData: { weaponType: weaponTypes.hammer },
         equipSlot: equipSlots.pants,
     },
     shirt: {
         name: "shirt",
-        raritys: raritys.basic,
+        rarity: raritys.basic,
         weight: 1,
         weaponData: { weaponType: weaponTypes.shield },
         equipSlot: equipSlots.body,
     },
     gloves: {
         name: "gloves",
-        raritys: raritys.basic,
+        rarity: raritys.basic,
         weight: 1,
         weaponData: { weaponType: weaponTypes.gloves },
         equipSlot: equipSlots.hands,
     },
     boots: {
         name: "boots",
-        raritys: raritys.basic,
+        rarity: raritys.basic,
         weight: 1,
         weaponData: { weaponType: weaponTypes.pickaxe },
         equipSlot: equipSlots.feet,
     },
     belt: {
         name: "belt",
-        raritys: raritys.basic,
+        rarity: raritys.basic,
         weight: 1,
         weaponData: { weaponType: weaponTypes.whip },
         equipSlot: equipSlots.belt,
     },
     backPack: {
         name: "backPack",
-        raritys: raritys.basic,
+        rarity: raritys.basic,
         weight: 1,
         weaponData: { weaponType: weaponTypes.bluntObject },
         equipSlot: equipSlots.storage,
     },
     axe: {
         name: "axe",
-        raritys: raritys.basic,
+        rarity: raritys.basic,
         weight: 1,
         weaponData: { weaponType: weaponTypes.axe },
         equipSlot: equipSlots.mainHand,
