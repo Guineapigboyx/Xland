@@ -102,6 +102,10 @@ button {
     pointer-events: none;
 }
 
+.top {
+    z-index: 1000 !important;
+}
+
 /* pointer styles ------------------------------------------------------------------------------------------------------------ */
 .pointer {
     cursor: pointer;
@@ -120,16 +124,20 @@ button {
 }
 
 /* color classes ------------------------------------------------------------------------------------------------------------ */
+.deselect {
+    filter: brightness(0.75);
+}
+
 .good {
-    background-color: var(--good);
+    background-color: var(--good) !important;
 }
 
 .mid {
-    background-color: var(--mid);
+    background-color: var(--mid) !important;
 }
 
 .bad {
-    background-color: var(--bad);
+    background-color: var(--bad) !important;
 }
 
 .good-text {
@@ -144,12 +152,17 @@ button {
     color: var(--bad-text) !important;
 }
 
-.deselect {
-    filter: brightness(0.75);
+/* Come on guys its been 6 years! When will we get current(background-color) */
+.dark-bubble.good-mix {
+    background-color: color-mix(in oklab, var(--dark-bubble-color) 65%, var(--good)) !important;
 }
 
-.top {
-    z-index: 1000 !important;
+.dark-bubble.mid-mix {
+    background-color: color-mix(in oklab, var(--dark-bubble-color) 65%, var(--mid)) !important;
+}
+
+.dark-bubble.bad-mix {
+    background-color: color-mix(in oklab, var(--dark-bubble-color) 65%, var(--bad)) !important;
 }
 
 /* hover effects ------------------------------------------------------------------------------------------------------------ */
