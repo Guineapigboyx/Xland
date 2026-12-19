@@ -55,6 +55,10 @@ function inspectItem(itemData) {
 
     document.body.appendChild(inspector);
     makeDraggable(inspector, inspector.querySelector(".drag-bar"));
+
+    // Put the new inspector on the top
+    darkenOthers(".grab", inspector);
+    inspector.onmousedown = (event) => darkenOthers(".grab", event.currentTarget);
 }
 
 // Sections ------------------------------------------------------------------------------------------------------------

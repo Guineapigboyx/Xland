@@ -235,3 +235,13 @@ function makeElement(tag, className, text) {
 function makeHighlight(text) {
     return makeElement("span", "mid-text header-text", text);
 }
+
+function darkenOthers(selector, clickedEl) {
+    // dakren others
+    modifyClass(selector, "deselect", "add");
+    modifyClass(clickedEl, "deselect", "remove");
+
+    // Put the clickedEl ontop
+    modifyClass(selector, "top", "remove");
+    modifyClass(clickedEl, "top", "add");
+}
