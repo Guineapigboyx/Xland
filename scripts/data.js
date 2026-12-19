@@ -286,7 +286,25 @@ function getInspectData(inventoryItem) {
 
 // Inventory actions --------------------------------------------------------------------------------------------------
 
-function unEquip(person, item) {
+function unEquip(person, htmlSlot) {
+    const slot = person.equiped.findIndex((x) => x.slot.htmlSlot === htmlSlot);
+    if (slot < 0) return console.warn("Could not find slot");
+
+    if (person.equiped[slot].item.blocked) {
+        playSound(sounds.basic_sounds.error.invalidSelect);
+        spawnTextBox([event.clientX, event.clientY], "Can't remove item", 2000);
+        return;
+    }
+
+    // add item to inventory and remove the equiped item
+    addItemToInventory(person.equiped[slot].item, person.inventory);
+    person.equiped.splice(slot, 1);
+    playSound(sounds.interations.menu.unequip);
+
+    updateStatusScreen();
+}
+
+function equip(person, item) {
     const slot = person.equiped.find((x) => x.item.item === item.item);
     const slotIndex = person.equiped.findIndex((x) => x.item.item === item.item);
     if (slotIndex < 0 || !slot) return console.warn("Invalid person:", person);
@@ -296,12 +314,4 @@ function unEquip(person, item) {
         spawnTextBox([event.clientX, event.clientY], "Can't remove item", 2000);
         return;
     }
-
-    // add item to inventory and remove the equiped item
-    addItemToInventory(person.equiped[slotIndex].item, person.inventory);
-    person.equiped.splice(slotIndex, 1);
-
-    updateStatusScreen();
 }
-
-function equip(person, item) {}

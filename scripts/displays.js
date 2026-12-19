@@ -1,36 +1,58 @@
-function createCtxtOptions(optionsFor, type, type2) {
+/**
+ * Create the options for context menus
+ *
+ * @param {string} optionsFor - which kind of context menues are being made
+ * @param {Object} data - uses the below arrays
+ *
+ * ----------------------
+ * context options data
+ * @optionsFor eqipmentSlot
+ * @property {inventoryItem} - the item in the slot
+ * @property {gameState.persons.person} - the person you clicked
+ * @property {equipSlots.slot.htmlSlot} - the equip slot
+ *
+ * ----------------------
+ * @optionsFor inventorySlot
+ * @property {HTMLElement} - the slot you clicked on
+ * @property {gameState.persons.person} - the person you clicked
+ *
+ *
+ */
+function createCtxtOptions(optionsFor, data) {
     switch (optionsFor) {
         case "eqipmentSlot":
-            if (!type) return;
-
+            if (!data[0]) return;
             return [
                 {
-                    label: `uneqip ${getInspectData(type).name}`,
-                    action: () => unEquip(type2, type),
+                    label: `uneqip ${getInspectData(data[0]).name}`,
+                    action: () => unEquip(data[1], data[2]),
                 },
                 {
-                    label: `inspect ${getInspectData(type).name}`,
-                    action: () => inspectItem(getInspectData(type)),
+                    label: `inspect ${getInspectData(data[0]).name}`,
+                    action: () => inspectItem(getInspectData(data[0])),
                 },
             ];
         case "inventorySlot":
-            if (!type) return;
+            if (!data[0]) return;
 
             // get the item
-            const item = gameState.persons[type2.personData.id].inventory[type.dataset.slot];
+            const item = gameState.persons[data[1].personData.id].inventory[data[0].dataset.slot];
 
-            console.log(item);
-
-            return [
+            let options = [
                 {
                     label: `inspect ${getInspectData(item).name}`,
                     action: () => inspectItem(getInspectData(item)),
                 },
-                {
-                    label: `equip ${getInspectData(item).name}`,
-                    action: () => equip(type2, item),
-                },
             ];
+
+            if (items[item.item].equipSlot) {
+                options.push({
+                    label: `equip ${getInspectData(item).name}`,
+                    action: () => equip(data[1], item),
+                });
+            }
+
+            return options;
         default:
             return [
                 {
@@ -304,7 +326,7 @@ function fillInventory(selector, inventory, owner) {
             showContextMenu(
                 e.pageX,
                 e.pageY,
-                createCtxtOptions("inventorySlot", e.target.closest(".inventory-item"), owner),
+                createCtxtOptions("inventorySlot", [e.target.closest(".inventory-item"), owner]),
             );
         };
     }

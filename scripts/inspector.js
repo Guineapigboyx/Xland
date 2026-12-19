@@ -353,7 +353,6 @@ function makeEffect(effect) {
     effectBox.appendChild(makeHighlight(effect.effectGiven?.name ?? "???"));
 
     const time = effect.effectTime;
-    const time = effect.effectTime;
     if (time !== undefined) {
         effectBox.append(" for ", makeHighlight(time), ` ${getTurnWord(time)}`);
     }

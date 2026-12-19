@@ -24,7 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
             item = item.item;
 
             // Define context menu options
-            const options = createCtxtOptions("eqipmentSlot", item, person);
+            const options = createCtxtOptions("eqipmentSlot", [item, person, slot]);
 
             // Show the context menu at cursor position
             if (options.length > 0) {

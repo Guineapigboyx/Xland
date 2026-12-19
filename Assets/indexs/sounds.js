@@ -46,6 +46,11 @@ const sounds = {
             scroll: "basic sounds/other/scroll.wav",
         },
     },
+    interations: {
+        menu: {
+            unequip: "interations/menu/unequip.wav",
+        },
+    },
 };
 
 preloadAllSounds();
