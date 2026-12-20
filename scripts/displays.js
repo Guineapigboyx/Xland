@@ -9,11 +9,11 @@
  * @optionsFor eqipmentSlot
  * @property {inventoryItem} - the item in the slot
  * @property {gameState.persons.person} - the person you clicked
- * @property {equipSlots.slot.htmlSlot} - the equip slot
+ * @property {equipSlots.slot.htmlSlot} - the slot you clicked on
  *
  * ----------------------
  * @optionsFor inventorySlot
- * @property {HTMLElement} - the slot you clicked on
+ * @property {inventoryItem} - the item in the slot
  * @property {gameState.persons.person} - the person you clicked
  *
  *
@@ -43,12 +43,23 @@ function createCtxtOptions(optionsFor, data) {
                     label: `inspect ${getInspectData(item).name}`,
                     action: () => inspectItem(getInspectData(item)),
                 },
+                {
+                    label: `equip ${getInspectData(item).name} to Main Hand`,
+                    action: () => equip(data[1], item, equipSlots.mainHand.htmlSlot),
+                },
+                {
+                    label: `equip ${getInspectData(item).name} to Off Hand`,
+                    action: () => equip(data[1], item, equipSlots.offHand.htmlSlot),
+                },
             ];
 
-            if (items[item.item].equipSlot) {
+            // get equip options
+            if (!item.equipSlot) return options; // if there are none
+
+            for (let i = 0; i < item.equipSlot.length; i++) {
                 options.push({
-                    label: `equip ${getInspectData(item).name}`,
-                    action: () => equip(data[1], item),
+                    label: `equip ${getInspectData(item).name} to ${equipSlot.name}`,
+                    action: () => equip(data[1], item, equipSlot.htmlSlot),
                 });
             }
 

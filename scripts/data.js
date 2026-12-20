@@ -93,6 +93,51 @@ function addItemToInventory(item, inventory, noCombine) {
     }
 }
 
+/**
+ * Remove a item from a inventory
+ *
+ * @param {inventoryItem|number} item - the item or inventory index
+ * @param {gameState.persons.person.inventory} inventory - the inventory to remove the item from
+ * @param {Number|undefined} count - how many will be removed, defaults to 1
+ */
+function removeItemFromInventory(item, inventory, count) {
+    if (!Array.isArray(inventory)) {
+        console.warn("could not get inventory to remove item from", inventory);
+        return false;
+    }
+
+    if (typeof count !== "number" || count < 1) count = 1;
+
+    // Find the slot the item is in
+    let slot = -1;
+    if (typeof item === "number") {
+        slot = item;
+    } else if (item && typeof item === "object") {
+        slot = inventory.indexOf(item);
+
+        // if there are multiple of the same item in the inventory
+        if (slot === -1) {
+            slot = inventory.findIndex(
+                (invenItem) =>
+                    invenItem.item === item.item && invenItem.craftedItemID === item.craftedItemID,
+            );
+        }
+    }
+
+    if (!inventory[slot]) {
+        console.warn("Item not found in inventory", item);
+        return false;
+    }
+
+    // Take from the stack, and clear the slot when it is empty
+    inventory[slot].count -= count;
+    if (inventory[slot].count <= 0) {
+        inventory.splice(slot, 1);
+    }
+
+    return true;
+}
+
 function getActiveTeamates() {
     const teamates = Object.fromEntries(
         Object.entries(gameState.persons).filter(([id, person]) => person.inActiveTeam),
@@ -291,9 +336,9 @@ function getInspectData(inventoryItem) {
  *
  * @param {persons.person} person
  * @param {equipSlots.slot.htmlSlot} htmlSlot - the slot beign unequiped
- * @returns
+ * @param {boolean} quiet - it does not refresh the play the sound
  */
-function unEquip(person, htmlSlot) {
+function unEquip(person, htmlSlot, quiet) {
     const item = person.equiped[htmlSlot];
     if (!item) return console.warn("Nothing equiped in slot", htmlSlot);
 
@@ -306,9 +351,10 @@ function unEquip(person, htmlSlot) {
     // add item to inventory and remove the equiped item
     addItemToInventory(item, person.inventory);
     delete person.equiped[htmlSlot];
-    playSound(sounds.interations.menu.unequip);
+    if (!quiet) playSound(sounds.interations.menu.unequip);
 
-    updateStatusScreen();
+    // if the status screen is open refresh it
+    if (!hasClass(".status-screen", "hide")) updateStatusScreen();
 }
 
 /**
@@ -317,13 +363,35 @@ function unEquip(person, htmlSlot) {
  * @param {persons.person} person
  * @param {inventoryItem} item - the item being equiped
  * @param {equipSlots.slot.htmlSlot} htmlSlot - the slot beign unequiped
+ * @param {boolean} quiet - it does not refresh the play the sound
  */
-function equip(person, item, htmlSlot) {
-    // get the stuff in the person inventory
+function equip(person, item, htmlSlot, quiet) {
+    // Get the item currently equiped in that slot
+    const equipSlot = person.equiped[htmlSlot];
 
-    if (item.blocked) {
-        playSound(sounds.basic_sounds.error.invalidSelect);
-        spawnTextBox([event.clientX, event.clientY], "Can't remove item", 2000);
-        return;
+    if (equipSlot) {
+        if (equipSlot.blocked) {
+            playSound(sounds.basic_sounds.error.invalidSelect);
+            spawnTextBox(
+                [event.clientX, event.clientY],
+                `Can't remove item from ${htmlSlot}`,
+                2000,
+            );
+            return;
+        }
+
+        unEquip(person, htmlSlot);
     }
+
+    // Add item to equip slot then remove item from inventory
+    // Copy the item so the I can modify the equiped one with out changeing the inventorys version
+    const equipItem = structuredClone(item);
+    delete equipItem.count;
+    person.equiped[htmlSlot] = equipItem;
+
+    if (!quiet) playSound(sounds.interations.menu.equip);
+    removeItemFromInventory(item, person.inventory, 1);
+
+    // if the status screen is open refresh it
+    if (!hasClass(".status-screen", "hide")) updateStatusScreen();
 }

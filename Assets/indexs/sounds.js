@@ -49,6 +49,7 @@ const sounds = {
     interations: {
         menu: {
             unequip: "interations/menu/unequip.wav",
+            equip: "interations/menu/equip.wav",
         },
     },
 };
