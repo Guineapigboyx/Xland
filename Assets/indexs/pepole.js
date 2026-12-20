@@ -11,13 +11,11 @@
  * @property {statusEffects.effect[]|undefined} ability - This is a status effect that this person always has active.
  * @property {attacks.attack[]|undefined} speicalMove - Array of special moves they have
  * @property {npcs.npc} npcData - mainly for the personality and background of the character
- * @property {equiped[]} equiped - the items they currently have equiped
+ * @property {equiped} equiped - the items they currently have equiped
  *
  * ----
- * @typedef {Object} equiped
- * @property {equipSlots.slot} slot - the slot
- * @property {iventoryItem} item - item
- * @property {Boolean|undefined} blocked - Can the player equip something in this slot.
+ * @typedef {Object} equiped - keyed by equipSlots.slot.htmlSlot, empty slots are left out
+ * @property {iventoryItem} [htmlSlot] - the item in that slot (item.blocked stops it being unequiped)
  *
  * ----
  * @typedef {Object} stat - base stat ranges
@@ -64,25 +62,19 @@ const basePepole = {
         },
         ability: [statusEffects.shellDefence],
         //todo npcData: npcs.koopa
-        equiped: [
-            {
-                // koopas underwear
-                slot: equipSlots.pants,
-                item: {
-                    item: "pants",
-                    craftedItemID: 1,
-                },
+        equiped: {
+            // koopas underwear
+            pants: {
+                item: "pants",
+                craftedItemID: 1,
             },
-            {
-                // koopas shell
-                slot: equipSlots.body,
-                item: {
-                    item: "shirt",
-                    craftedItemID: 2,
-                    blocked: true,
-                },
+            // koopas shell
+            body: {
+                item: "shirt",
+                craftedItemID: 2,
+                blocked: true,
             },
-        ],
+        },
     },
     locario: {
         id: "locario",
@@ -122,16 +114,13 @@ const basePepole = {
         ability: [statusEffects.angerIssues],
         //todo speicalMove: attacks.mineingSmash
         //todo npcData: npcs.locario
-        equiped: [
-            {
-                // locarios pants
-                slot: equipSlots.pants,
-                item: {
-                    item: "pants",
-                    craftedItemID: 3,
-                },
+        equiped: {
+            // locarios pants
+            pants: {
+                item: "pants",
+                craftedItemID: 3,
             },
-        ],
+        },
     },
     luigi: {
         id: "luigi",
@@ -170,32 +159,23 @@ const basePepole = {
         },
         ability: [statusEffects.spontaneousFear],
         //todo npcData: npcs.luigi
-        equiped: [
-            {
-                // plumbers overalls
-                slot: equipSlots.pants,
-                item: {
-                    item: "pants",
-                    craftedItemID: 4,
-                },
+        equiped: {
+            // plumbers overalls
+            pants: {
+                item: "pants",
+                craftedItemID: 4,
             },
-            {
-                // luigis shirt
-                slot: equipSlots.body,
-                item: {
-                    item: "shirt",
-                    craftedItemID: 7,
-                },
+            // luigis shirt
+            body: {
+                item: "shirt",
+                craftedItemID: 7,
             },
-            {
-                // plumbers shoes
-                slot: equipSlots.feet,
-                item: {
-                    item: "boots",
-                    craftedItemID: 5,
-                },
+            // plumbers shoes
+            feet: {
+                item: "boots",
+                craftedItemID: 5,
             },
-        ],
+        },
     },
     mario: {
         id: "mario",
@@ -235,32 +215,23 @@ const basePepole = {
         ability: [statusEffects.bellyArmor],
         //todo speicalMove: attacks.stomp
         //todo npcData: npcs.mario
-        equiped: [
-            {
-                // plumbers overalls
-                slot: equipSlots.pants,
-                item: {
-                    item: "pants",
-                    craftedItemID: 4,
-                },
+        equiped: {
+            // plumbers overalls
+            pants: {
+                item: "pants",
+                craftedItemID: 4,
             },
-            {
-                // marios shirt
-                slot: equipSlots.body,
-                item: {
-                    item: "shirt",
-                    craftedItemID: 6,
-                },
+            // marios shirt
+            body: {
+                item: "shirt",
+                craftedItemID: 6,
             },
-            {
-                // plumbers shoes
-                slot: equipSlots.feet,
-                item: {
-                    item: "boots",
-                    craftedItemID: 5,
-                },
+            // plumbers shoes
+            feet: {
+                item: "boots",
+                craftedItemID: 5,
             },
-        ],
+        },
     },
     monferno: {
         id: "monferno",
@@ -300,16 +271,13 @@ const basePepole = {
         ability: [statusEffects.fireAspect],
         //todo speicalMove: attacks.flameingTailWhip
         //todo npcData: npcs.monferno
-        equiped: [
-            {
-                // ripped pants
-                slot: equipSlots.pants,
-                item: {
-                    item: "pants",
-                    craftedItemID: 3,
-                },
+        equiped: {
+            // ripped pants
+            pants: {
+                item: "pants",
+                craftedItemID: 3,
             },
-        ],
+        },
     },
     kirby: {
         id: "kirby",
@@ -386,24 +354,18 @@ const basePepole = {
         },
         //todo speicalMove: attacks.freeSwing
         //todo npcData: npcs.link
-        equiped: [
-            {
-                // basic underwear
-                slot: equipSlots.pants,
-                item: {
-                    item: "pants",
-                    craftedItemID: 8,
-                },
+        equiped: {
+            // basic underwear
+            pants: {
+                item: "pants",
+                craftedItemID: 8,
             },
-            {
-                // basic tunic
-                slot: equipSlots.body,
-                item: {
-                    item: "shirt",
-                    craftedItemID: 9,
-                },
+            // basic tunic
+            body: {
+                item: "shirt",
+                craftedItemID: 9,
             },
-        ],
+        },
     },
     sonic: {
         id: "sonic",
@@ -479,23 +441,17 @@ const basePepole = {
         },
         //todo speicalMove: attacks.freeSwing
         //todo npcData: npcs.toonLink
-        equiped: [
-            {
-                // basic underwear
-                slot: equipSlots.pants,
-                item: {
-                    item: "pants",
-                    craftedItemID: 8,
-                },
+        equiped: {
+            // basic underwear
+            pants: {
+                item: "pants",
+                craftedItemID: 8,
             },
-            {
-                // basic tunic
-                slot: equipSlots.body,
-                item: {
-                    item: "shirt",
-                    craftedItemID: 9,
-                },
+            // basic tunic
+            body: {
+                item: "shirt",
+                craftedItemID: 9,
             },
-        ],
+        },
     },
 };

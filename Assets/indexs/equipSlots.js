@@ -33,9 +33,9 @@ const equipSlots = {
         weaponType: weaponTypes.shield,
         icon: ["item-fabric-leftSleeve", "item-fabric-rightSleeve", "item-fabric-shirtBody"],
     },
-    hands: {
+    glove: {
         name: "Gloves",
-        htmlSlot: "hands",
+        htmlSlot: "glove",
         weaponType: weaponTypes.gloves,
         icon: ["item-basicGlove"],
     },
@@ -57,12 +57,14 @@ const equipSlots = {
         weaponType: weaponTypes.bluntObject,
         icon: ["item-apple"], //todo add icon
     },
+    // Items that can only be in mainHand should use this
     mainHand: {
         name: "Main Hand",
         htmlSlot: "mainHand",
         weaponType: weaponTypes.gloves, // unarmed is gloves
         icon: ["item-basicBlade", "item-basicHandle"],
     },
+    // Items that can only be in offhand should use this
     offHand: {
         name: "Off Hand",
         htmlSlot: "offHand",

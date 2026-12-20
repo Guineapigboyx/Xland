@@ -19,9 +19,8 @@ document.addEventListener("DOMContentLoaded", () => {
             if (!gameState.activeTeam[person]) return;
             person = gameState.persons[gameState.activeTeam[person]];
 
-            let item = person.equiped.find((x) => x.slot.htmlSlot === slot);
+            const item = person.equiped[slot];
             if (!item) return;
-            item = item.item;
 
             // Define context menu options
             const options = createCtxtOptions("eqipmentSlot", [item, person, slot]);

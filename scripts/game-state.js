@@ -33,8 +33,7 @@
  *
  * ----
  * @typedef {Object} equiped
- * @property {equipSlots.slot} slot - the slot
- * @property {iventoryItem} item - item
+ * @property {iventoryItem} [htmlSlot] - the item in that slot
  *
  * ----
  * @typedef {Object} unlocked
@@ -71,7 +70,8 @@ function addNewTeamate(basePerson) {
         personData: basePerson,
         inventory: [],
         stats: [],
-        equiped: basePerson.equiped,
+        // copy so unequiping doesn't delete from the base person too
+        equiped: { ...basePerson.equiped },
         level: 1,
         values: {
             ep: basePerson.stats.find((stat) => stat.stat === statTypes.endurance).amount,

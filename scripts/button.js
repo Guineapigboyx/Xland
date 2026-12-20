@@ -69,11 +69,11 @@ function updateStatusScreen() {
             equipSlot = playerOverview.querySelector(`*[data-equipment="${slots[x]}"]`);
             if (!equipSlot) continue;
 
-            equipedInSlot = person.equiped.find((z) => z.slot.htmlSlot === slots[x]);
+            equipedInSlot = person.equiped[slots[x]];
 
             let icon = [];
             if (equipedInSlot) {
-                icon = getIcon(equipedInSlot.item);
+                icon = getIcon(equipedInSlot);
             }
 
             if (!equipedInSlot) {
