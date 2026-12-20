@@ -1084,7 +1084,7 @@ let items = {
             foodData: {
                 foodType: foodTypes.grain,
                 maxUses: 1,
-                hpChange: -1,
+                hpChange: 1,
                 prefix: foodPrefixes.earthy,
                 effect: [
                     {
@@ -1379,7 +1379,7 @@ let items = {
         foodData: {
             foodType: foodTypes.herbs,
             maxUses: 1,
-            hpChange: -15,
+            hpChange: 15,
             prefix: foodPrefixes.starchy,
         },
     },
@@ -1416,7 +1416,7 @@ let items = {
         foodData: {
             foodType: foodTypes.mushrooms,
             maxUses: 1,
-            hpChange: -5,
+            hpChange: 15,
             prefix: foodPrefixes.earthy,
             effect: [
                 {
@@ -1454,7 +1454,7 @@ let items = {
         foodData: {
             foodType: foodTypes.pikmin,
             maxUses: 1,
-            hpChange: -5,
+            hpChange: 5,
             prefix: foodPrefixes.sweet, // pik carrots are sweet in pikmin
             effect: [
                 {
@@ -1473,7 +1473,7 @@ let items = {
         foodData: {
             foodType: foodTypes.grains,
             maxUses: 1,
-            hpChange: -15,
+            hpChange: 15,
             prefix: foodPrefixes.starchy,
             effect: [
                 {
@@ -1566,7 +1566,7 @@ let items = {
         foodData: {
             foodType: foodTypes.liquid,
             maxUses: 1,
-            hpChange: -30,
+            hpChange: 10,
             prefix: foodPrefixes.wet,
             effect: [
                 {
@@ -1595,7 +1595,7 @@ let items = {
         foodData: {
             foodType: foodTypes.berries,
             maxUses: 1,
-            hpChange: -15,
+            hpChange: 15,
             prefix: foodPrefixes.sweet,
         },
     },
@@ -1607,7 +1607,7 @@ let items = {
         foodData: {
             foodType: foodTypes.berries,
             maxUses: 1,
-            hpChange: -15,
+            hpChange: 15,
             prefix: foodPrefixes.salty,
         },
     },
@@ -1637,7 +1637,7 @@ let items = {
         foodData: {
             foodType: foodTypes.mystic,
             maxUses: 1,
-            hpChange: -500,
+            hpChange: 500,
             prefix: foodPrefixes.mystic,
         },
     },
@@ -1667,7 +1667,7 @@ let items = {
         foodData: {
             foodType: foodTypes.mystic,
             maxUses: 1,
-            hpChange: -15,
+            hpChange: 15,
             prefix: foodPrefixes.mystic,
         },
     },
@@ -1801,7 +1801,7 @@ let items = {
         foodData: {
             foodType: foodTypes.fruit,
             maxUses: 1,
-            hpChange: 25,
+            hpChange: -25,
             prefix: foodPrefixes.sweet,
             effect: [
                 {
@@ -1848,7 +1848,7 @@ let items = {
         foodData: {
             foodType: foodTypes.flowerrs,
             maxUses: 1,
-            hpChange: 15,
+            hpChange: -15,
             prefix: foodPrefixes.cold,
             effect: [
                 {
@@ -1931,7 +1931,7 @@ let items = {
         foodData: {
             foodType: foodTypes.crystal,
             maxUses: 1,
-            hpChange: 50,
+            hpChange: -50,
             prefix: foodPrefixes.hardened,
             effect: [
                 {
@@ -1966,7 +1966,7 @@ let items = {
         foodData: {
             foodType: foodTypes.crystal,
             maxUses: 1,
-            hpChange: 5,
+            hpChange: -5,
             prefix: foodPrefixes.hardened,
             effect: [
                 {
@@ -2046,7 +2046,7 @@ let items = {
         foodData: {
             foodType: foodTypes.fruit,
             maxUses: 1,
-            hpChange: -35,
+            hpChange: 35,
             prefix: foodPrefixes.disguesting,
             effect: [
                 {
@@ -2144,7 +2144,7 @@ let items = {
         foodData: {
             foodType: foodTypes.peppers,
             maxUses: 1,
-            hpChange: 30,
+            hpChange: -30,
             prefix: foodPrefixes.superSpicy,
             effect: [
                 {
@@ -2226,7 +2226,7 @@ let items = {
         foodData: {
             foodType: foodTypes.mushrooms,
             maxUses: 1,
-            hpChange: -15,
+            hpChange: 15,
             prefix: foodPrefixes.strange,
             effect: [
                 {
@@ -2266,7 +2266,7 @@ let items = {
         name: "Slurpshroom",
         rarity: raritys.rare,
         weight: 0.22,
-        hpChange: -17,
+        hpChange: 17,
         epAmount: 3,
         weaponData: { weaponType: weaponTypes.gloves },
         foodData: { foodType: foodTypes.mushrooms, maxUses: 1, prefix: foodPrefixes.strange },
@@ -2320,7 +2320,7 @@ let items = {
         foodData: {
             foodType: foodTypes.fruit,
             maxUses: 1,
-            hpChange: -10,
+            hpChange: 10,
             prefix: foodPrefixes.sweet,
         },
     },
@@ -2517,7 +2517,7 @@ let items = {
         foodData: {
             foodType: foodTypes.energizing,
             maxUses: 1,
-            hpChange: -35,
+            hpChange: 35,
             prefix: foodPrefixes.shocking,
             socketData: {
                 prefix: "Dragon Blood",
@@ -2638,7 +2638,7 @@ let items = {
         foodData: {
             foodType: foodTypes.liquid,
             maxUses: 1,
-            hpChange: -35,
+            hpChange: 35,
             prefix: foodPrefixes.earthy,
         },
         effect: [
@@ -2657,7 +2657,7 @@ let items = {
         foodData: {
             foodType: foodTypes.meat,
             maxUses: 1,
-            hpChange: -10,
+            hpChange: 10,
             prefix: foodPrefixes.strange,
             effect: [
                 {
@@ -2676,7 +2676,7 @@ let items = {
         foodData: {
             foodType: foodTypes.meat,
             maxUses: 1,
-            hpChange: -20,
+            hpChange: 20,
             prefix: foodPrefixes.salty,
         },
     },
@@ -2688,7 +2688,7 @@ let items = {
         foodData: {
             foodType: foodTypes.meat,
             maxUses: 1,
-            hpChange: -15,
+            hpChange: 15,
             prefix: foodPrefixes.sweet,
             effect: [
                 {
@@ -2707,7 +2707,7 @@ let items = {
         foodData: {
             foodType: foodTypes.meat,
             maxUses: 1,
-            hpChange: -20,
+            hpChange: 20,
             prefix: foodPrefixes.earthy,
             effect: [
                 {
@@ -2731,7 +2731,7 @@ let items = {
         foodData: {
             foodType: foodTypes.meat,
             maxUses: 1,
-            hpChange: -50,
+            hpChange: 50,
             prefix: foodPrefixes.salty,
         },
     },
@@ -2743,7 +2743,7 @@ let items = {
         foodData: {
             foodType: foodTypes.meat,
             maxUses: 1,
-            hpChange: -10,
+            hpChange: 10,
             prefix: foodPrefixes.wet,
             effect: [
                 {
@@ -2767,7 +2767,7 @@ let items = {
         foodData: {
             foodType: foodTypes.meat,
             maxUses: 1,
-            hpChange: -20,
+            hpChange: 20,
             prefix: foodPrefixes.salty,
             effect: [
                 {
@@ -2791,7 +2791,7 @@ let items = {
         foodData: {
             foodType: foodTypes.meat,
             maxUses: 1,
-            hpChange: -20,
+            hpChange: 20,
             prefix: foodPrefixes.disguesting,
             effect: [
                 {
@@ -2810,7 +2810,7 @@ let items = {
         foodData: {
             foodType: foodTypes.meat,
             maxUses: 1,
-            hpChange: -20,
+            hpChange: 20,
             prefix: foodPrefixes.salty,
             effect: [
                 {
@@ -2829,7 +2829,7 @@ let items = {
         foodData: {
             foodType: foodTypes.meat,
             maxUses: 1,
-            hpChange: -5,
+            hpChange: 5,
             prefix: foodPrefixes.starchy, // was going to make one called disapointing
         },
     },
@@ -2841,7 +2841,7 @@ let items = {
         foodData: {
             foodType: foodTypes.meat,
             maxUses: 1,
-            hpChange: -20,
+            hpChange: 20,
             prefix: foodPrefixes.salty, // fallback if you get not cooked, cooked meat
             effect: [
                 {
@@ -2860,7 +2860,7 @@ let items = {
         foodData: {
             foodType: foodTypes.meat,
             maxUses: 1,
-            hpChange: -20,
+            hpChange: 20,
             prefix: foodPrefixes.salty,
             effect: [
                 {
@@ -2879,7 +2879,7 @@ let items = {
         foodData: {
             foodType: foodTypes.meat,
             maxUses: 1,
-            hpChange: -35,
+            hpChange: 35,
             prefix: foodPrefixes.earthy,
             effect: [
                 {
@@ -3038,105 +3038,90 @@ let items = {
         rarity: raritys.basic,
         weight: 1,
         weaponData: { weaponType: weaponTypes.pickaxe },
-        equipSlot: equipSlots.mainHand,
     },
     hammer: {
         name: "hammer",
         rarity: raritys.basic,
         weight: 1,
         weaponData: { weaponType: weaponTypes.hammer },
-        equipSlot: equipSlots.mainHand,
     },
     guardingHammer: {
         name: "guardingHammer",
         rarity: raritys.basic,
         weight: 1,
         weaponData: { weaponType: weaponTypes.guardingHammer },
-        equipSlot: equipSlots.mainHand,
     },
     drill: {
         name: "drill",
         rarity: raritys.basic,
         weight: 1,
         weaponData: { weaponType: weaponTypes.drill },
-        equipSlot: equipSlots.mainHand,
     },
     shield: {
         name: "shield",
         rarity: raritys.basic,
         weight: 1,
         weaponData: { weaponType: weaponTypes.shield },
-        equipSlot: equipSlots.mainHand,
     },
     knife: {
         name: "knife",
         rarity: raritys.basic,
         weight: 1,
         weaponData: { weaponType: weaponTypes.knife },
-        equipSlot: equipSlots.mainHand,
     },
     sword: {
         name: "sword",
         rarity: raritys.basic,
         weight: 1,
         weaponData: { weaponType: weaponTypes.sword },
-        equipSlot: equipSlots.mainHand,
     },
     guardingSword: {
         name: "guardingSword",
         rarity: raritys.basic,
         weight: 1,
         weaponData: { weaponType: weaponTypes.guardingSword },
-        equipSlot: equipSlots.mainHand,
     },
     slapstick: {
         name: "slapstick",
         rarity: raritys.basic,
         weight: 1,
         weaponData: { weaponType: weaponTypes.slapstick },
-        equipSlot: equipSlots.mainHand,
     },
     gunFast: {
         name: "gunFast",
         rarity: raritys.basic,
         weight: 1,
         weaponData: { weaponType: weaponTypes.gunFast },
-        equipSlot: equipSlots.mainHand,
     },
     gunSlow: {
         name: "gunSlow",
         rarity: raritys.basic,
         weight: 1,
         weaponData: { weaponType: weaponTypes.gunSlow },
-        equipSlot: equipSlots.mainHand,
     },
     bow: {
         name: "bow",
         rarity: raritys.basic,
         weight: 1,
         weaponData: { weaponType: weaponTypes.bow },
-        equipSlot: equipSlots.mainHand,
     },
     spear: {
         name: "spear",
         rarity: raritys.basic,
         weight: 1,
         weaponData: { weaponType: weaponTypes.spear },
-        equipSlot: equipSlots.mainHand,
     },
     club: {
         name: "club",
         rarity: raritys.basic,
         weight: 1,
         weaponData: { weaponType: weaponTypes.club },
-        equipSlot: equipSlots.mainHand,
     },
     whip: {
         name: "whip",
         rarity: raritys.basic,
         weight: 1,
         weaponData: { weaponType: weaponTypes.whip },
-        equipSlot: equipSlots.mainHand,
     },
     helmet: {
         name: "helmet",
@@ -3171,7 +3156,7 @@ let items = {
         rarity: raritys.basic,
         weight: 1,
         weaponData: { weaponType: weaponTypes.gloves },
-        equipSlot: equipSlots.hands,
+        equipSlot: equipSlots.glove,
     },
     boots: {
         name: "boots",
@@ -3199,6 +3184,5 @@ let items = {
         rarity: raritys.basic,
         weight: 1,
         weaponData: { weaponType: weaponTypes.axe },
-        equipSlot: equipSlots.mainHand,
     },
 };

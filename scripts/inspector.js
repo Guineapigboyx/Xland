@@ -206,12 +206,12 @@ function fillEquipData(section, itemData) {
 function fillFoodData(section, data) {
     if (!data) return section.remove();
 
-    // todo these look backwards, a negative change is green and a positive one is red
-    let hpColor = "--bad";
-    if (data.hpChange < 0) hpColor = "--good";
+    // color hp and ep
+    let hpColor = "--good";
+    if (data.hpChange < 0) hpColor = "--bad";
 
-    let epColor = "--bad";
-    if (data.epAmount < 0) epColor = "--good";
+    let epColor = "--good";
+    if (data.epAmount < 0) epColor = "--bad";
 
     const rows = [
         ["Food type", data.foodType?.name, data.foodType?.CssColor],
@@ -250,7 +250,6 @@ function fillComponents(section, components) {
         // Materials are stored once per unit used, so count the repeats
         const materialCounts = new Map();
         for (let x = 0; x < materials.length; x++) {
-            // Hand written templates can be a plain string
             let entry = materials[x];
             if (typeof entry === "string") entry = { item: entry };
 
@@ -298,7 +297,7 @@ function findSlot(parent, slotName) {
  */
 function setDataColor(element, cssColor) {
     element.classList.add("data-color");
-    element.style.setProperty("--data-color", cssColor);
+    element.style.color = cssColor;
 }
 
 /** Fill the <span> of a "Label:<span></span>" line, or remove the line */
