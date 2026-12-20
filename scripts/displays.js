@@ -24,12 +24,12 @@ function createCtxtOptions(optionsFor, data) {
             if (!data[0]) return;
             return [
                 {
-                    label: `uneqip ${getInspectData(data[0]).name}`,
+                    label: `uneqip ${getItemData(data[0]).name}`,
                     action: () => unEquip(data[1], data[2]),
                 },
                 {
-                    label: `inspect ${getInspectData(data[0]).name}`,
-                    action: () => inspectItem(getInspectData(data[0])),
+                    label: `inspect ${getItemData(data[0]).name}`,
+                    action: () => inspectItem(getItemData(data[0])),
                 },
             ];
         case "inventorySlot":
@@ -40,28 +40,29 @@ function createCtxtOptions(optionsFor, data) {
 
             let options = [
                 {
-                    label: `inspect ${getInspectData(item).name}`,
-                    action: () => inspectItem(getInspectData(item)),
+                    label: `inspect ${getItemData(item).name}`,
+                    action: () => inspectItem(getItemData(item)),
                 },
                 {
-                    label: `equip ${getInspectData(item).name} to Main Hand`,
+                    label: `equip ${getItemData(item).name} to Main Hand`,
                     action: () => equip(data[1], item, equipSlots.mainHand.htmlSlot),
                 },
                 {
-                    label: `equip ${getInspectData(item).name} to Off Hand`,
+                    label: `equip ${getItemData(item).name} to Off Hand`,
                     action: () => equip(data[1], item, equipSlots.offHand.htmlSlot),
                 },
             ];
 
-            // get equip options
-            if (!item.equipSlot) return options; // if there are none
+            const itemData = getItemData(item);
+            if (!itemData) return options;
 
-            for (let i = 0; i < item.equipSlot.length; i++) {
-                options.push({
-                    label: `equip ${getInspectData(item).name} to ${equipSlot.name}`,
-                    action: () => equip(data[1], item, equipSlot.htmlSlot),
-                });
-            }
+            // If this item spesfiys a equip slot add it
+            if (!itemData.equipSlot) return options; // if there are none
+
+            options.push({
+                label: `equip ${getItemData(item).name} to ${itemData.equipSlot.name}`,
+                action: () => equip(data[1], item, itemData.equipSlot.htmlSlot),
+            });
 
             return options;
         default:

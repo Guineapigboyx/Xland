@@ -10,7 +10,7 @@ const placementNames = { 1: "small", 2: "normal", 3: "large", 4: "huge", 5: "col
 /**
  * Opens a new inspector window
  *
- * @param {items.item} itemData - from getCraftedItem() or getInspectData()
+ * @param {items.item} itemData - from getCraftedItem() or getItemData()
  */
 function inspectItem(itemData) {
     if (typeof itemData !== "object" || !itemData) {
@@ -267,7 +267,7 @@ function fillComponents(section, components) {
 
             // Templates can name an item that doesn't exist, it still gets a row
             let materialData;
-            if (items[entry.item]) materialData = getInspectData(entry);
+            if (items[entry.item]) materialData = getItemData(entry);
 
             const iconData = materialData && getIcon(materialData);
             if (iconData) createItemIcon(iconData, icons);

@@ -150,6 +150,62 @@ function getActiveTeamates() {
     return teamates;
 }
 
+/**
+ * Get all unlocked modules compatible with a specific schematic.
+ *
+ * @param {schematics.schematic|string} schematic - Schematic object or its .name
+ * @param {Boolean|undefined} giveFull - give the full modules.module or just the names
+ * @param {string|string[]|undefined} parts - Specific schematic parts to get modules for
+ */
+function getUnlockedModules(schematic, giveFull, parts) {
+    if (typeof schematic === "object" && schematic !== null) {
+        schematic = schematic.name;
+    }
+
+    if (!schematics[schematic]?.parts) {
+        console.log("Could not find schematic:", schematic);
+        return [];
+    }
+
+    let validParts = Object.keys(schematics[schematic].parts);
+
+    if (parts) {
+        parts = Array.isArray(parts) ? parts : [parts];
+        validParts = validParts.filter((part) => parts.includes(part));
+    }
+
+    if (!validParts.length) return [];
+
+    let validModules = Object.fromEntries(
+        Object.entries(modules).filter(
+            ([id, module]) =>
+                gameState.unlocked.module.includes(id) &&
+                mapObject(module.part, "name").some((part) => validParts.includes(part)),
+        ),
+    );
+
+    if (giveFull) {
+        return validModules;
+    } else return mapObject(validModules, "name");
+}
+
+// Item data helpers --------------------------------------------------------------------------------------------------
+
+/**
+ * Item data for any inventoryItem, crafted or not.
+ *
+ * @param {iventoryItem} inventoryItem
+ * @returns {items.item|undefined}
+ */
+function getItemData(inventoryItem) {
+    if (inventoryItem?.craftedItemID) return getCraftedItem(inventoryItem);
+
+    const baseItem = items[inventoryItem?.item];
+    if (!baseItem) return console.warn("Can't inspect", inventoryItem);
+
+    return { ...baseItem, ...inventoryItem };
+}
+
 function getCraftedItem(inventoryItem) {
     if (typeof inventoryItem !== "object") {
         console.warn("not a inventoryItem, can't get crafted data", inventoryItem);
@@ -273,60 +329,6 @@ function getCraftedStats(modules, materialData) {
     }
 
     return weaponData;
-}
-
-/**
- * Get all unlocked modules compatible with a specific schematic.
- *
- * @param {schematics.schematic|string} schematic - Schematic object or its .name
- * @param {Boolean|undefined} giveFull - give the full modules.module or just the names
- * @param {string|string[]|undefined} parts - Specific schematic parts to get modules for
- */
-function getUnlockedModules(schematic, giveFull, parts) {
-    if (typeof schematic === "object" && schematic !== null) {
-        schematic = schematic.name;
-    }
-
-    if (!schematics[schematic]?.parts) {
-        console.log("Could not find schematic:", schematic);
-        return [];
-    }
-
-    let validParts = Object.keys(schematics[schematic].parts);
-
-    if (parts) {
-        parts = Array.isArray(parts) ? parts : [parts];
-        validParts = validParts.filter((part) => parts.includes(part));
-    }
-
-    if (!validParts.length) return [];
-
-    let validModules = Object.fromEntries(
-        Object.entries(modules).filter(
-            ([id, module]) =>
-                gameState.unlocked.module.includes(id) &&
-                mapObject(module.part, "name").some((part) => validParts.includes(part)),
-        ),
-    );
-
-    if (giveFull) {
-        return validModules;
-    } else return mapObject(validModules, "name");
-}
-
-/**
- * Item data for any inventoryItem, crafted or not.
- *
- * @param {iventoryItem} inventoryItem
- * @returns {items.item|undefined}
- */
-function getInspectData(inventoryItem) {
-    if (inventoryItem?.craftedItemID) return getCraftedItem(inventoryItem);
-
-    const baseItem = items[inventoryItem?.item];
-    if (!baseItem) return console.warn("Can't inspect", inventoryItem);
-
-    return { ...baseItem, ...inventoryItem };
 }
 
 // Inventory actions --------------------------------------------------------------------------------------------------
