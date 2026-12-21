@@ -151,7 +151,7 @@ const schematics = {
         modularItem: items.boots,
         parts: {
             toe: { name: "toe", partName: "Toe", layer: 3, optional: true },
-            shaft: { name: "bootShaft", partName: "Shaft", layer: 2, optional: true }, // the part your ankle goes in
+            bootShaft: { name: "bootShaft", partName: "Shaft", layer: 2, optional: true }, // the part your ankle goes in
             bootBody: { name: "bootBody", partName: "Body", layer: 1 },
         },
         iconID: 21,
@@ -203,7 +203,7 @@ const schematics = {
  * @property {Number|undefined} crit
  * @property {Number|undefined} actionSurge - how much ep does it cost to action surge with this item (default = 3)
  * @property {1|2|3|4|5|6|7|8|undefined} range - overides the weapon types with this range
- * @property {Number} speed - starts at 5; every module only subtracts speed
+ * @property {Number} speed - starts at 0; every module only subtracts speed, so closer to 0 is faster
  *
  * --- from item.js
  * @typedef {object} materialData - data about a material if

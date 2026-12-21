@@ -143,7 +143,7 @@ function getActiveTeamates() {
         Object.entries(gameState.persons).filter(([id, person]) => person.inActiveTeam),
     );
     // Also check if there are too many teamates in the party
-    if (teamates.length > 3) {
+    if (Object.keys(teamates).length > 3) {
         console.log("There are more than 3 teamates in the party");
     }
 
@@ -296,10 +296,10 @@ function getCraftedStats(modules, materialData) {
         actionSurge: 0,
         attack: 0,
         defense: 0,
-        accuracy: 3,
+        accuracy: 0,
         crit: 0,
         durablity: 0,
-        speed: 5,
+        speed: 0,
         range: 0,
     };
     for (let i = 0; i < materialData.length; i++) {

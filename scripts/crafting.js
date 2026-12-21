@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
         button.className = "button-icon fit-img large-text hover-light hide";
 
         // get the icon for the schematic Picker
-        iconData = getIcon({
+        const iconData = getIcon({
             item: currentSchematic.modularItem.name,
             craftedItemID: currentSchematic.iconID,
         });
@@ -380,10 +380,11 @@ function selectMaterialSelector(event) {
     // Check if the material is allowed.
     const allowedMaterials = requirement.allowedMaterials.flat(Infinity);
 
+    // Items like a hammer have no materialData, they can only be allowed by name
     // prettier-ignore
     if (!(
-            requirement.allowedMaterials.includes(item.name) ||
-            requirement.allowedMaterials.includes(item.materialData.materialType)   
+            allowedMaterials.includes(item.name) ||
+            allowedMaterials.includes(item.materialData?.materialType)
     )) {
         playSound(sounds.basic_sounds.error.invalidSelect);
         spawnTextBox(clickedSlot,"Invalid material",2000)
@@ -547,7 +548,8 @@ function updateCraftValues() {
         );
         if (!statPreview) continue;
 
-        if (weaponData[weaponKeys[i]] <= 0) continue;
+        // Only hide stats that are 0, negatives matter (speed is never above 0)
+        if (weaponData[weaponKeys[i]] === 0) continue;
         statPreview.textContent = weaponData[weaponKeys[i]];
         modifyClass(statPreview.parentElement, "hide", "remove");
     }

@@ -479,17 +479,6 @@ function getIcon(icon, materialOveride) {
                 layer: craftedModule.part.layer,
             };
 
-            // If the material is a valid item switch the material to the items name
-            if (items[currentIcon.material.item]) {
-                if (items[currentIcon.material.item].material) {
-                    currentIcon.material = items[currentIcon.material.item].material;
-                } else {
-                    currentIcon.material = currentIcon.material.item;
-                }
-            }
-
-            if (currentIcon.material2) currentIcon.material2 = currentIcon.material2.item;
-
             iconData.push(currentIcon);
 
             // if the schmatic has a common SVG apply it

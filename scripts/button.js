@@ -15,7 +15,7 @@ function toggleScreen(buttonClicked) {
 
     // switch off of all screens
     for (let i = 0; i < Object.keys(navButton).length; i++) {
-        section = navButton[Object.keys(navButton)[i]];
+        const section = navButton[Object.keys(navButton)[i]];
         updateTextContent(section.id, section.buttonText);
         modifyClass(section.sectionClass, "hide", "add");
     }
@@ -59,17 +59,17 @@ function updateStatusScreen() {
 
             epDisplay.textContent = "N/A";
             hpDisplay.textContent = "N/A";
-            return;
+            continue;
         }
 
         // fill in equip slots
         const slots = mapObject(equipSlots, "htmlSlot");
 
         for (let x = 0; x < slots.length; x++) {
-            equipSlot = playerOverview.querySelector(`*[data-equipment="${slots[x]}"]`);
+            const equipSlot = playerOverview.querySelector(`*[data-equipment="${slots[x]}"]`);
             if (!equipSlot) continue;
 
-            equipedInSlot = person.equiped[slots[x]];
+            const equipedInSlot = person.equiped[slots[x]];
 
             let icon = [];
             if (equipedInSlot) {
@@ -78,7 +78,7 @@ function updateStatusScreen() {
 
             if (!equipedInSlot) {
                 for (let z = 0; z < equipSlots[slots[x]].icon.length; z++) {
-                    iconData = getIcon(equipSlots[slots[x]].icon[z], "schematic5");
+                    const iconData = getIcon(equipSlots[slots[x]].icon[z], "schematic5");
 
                     if (!iconData) continue;
 
@@ -86,6 +86,7 @@ function updateStatusScreen() {
                 }
             }
 
+            clearDiv(equipSlot);
             createItemIcon(icon, equipSlot);
         }
 

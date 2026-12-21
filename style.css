@@ -478,6 +478,12 @@ item-icon::part(path) {
     padding-left: 5%;
 }
 
+/* options that failed createOptions' requirements */
+.dropdown > section > option.disabled-click {
+    filter: brightness(0.75);
+    text-decoration: line-through;
+}
+
 .dropdown::after {
     content: "";
     display: inline-block;

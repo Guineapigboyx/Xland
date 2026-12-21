@@ -76,30 +76,6 @@ function createCtxtOptions(optionsFor, data) {
     }
 }
 
-function createTeamCtx(selector, reset) {
-    let options = [];
-
-    if (Object.keys(gameState.activeTeam).length <= 0) {
-        // get rid of options if there are none
-        options.push({
-            label: "Nobody in team :(",
-            action: () => false,
-        });
-    } else {
-        for (let i = 0; i < Object.keys(gameState.activeTeam).length; i++) {
-            // convert i into a list a person
-            const person = gameState.activeTeam[Object.keys(gameState.activeTeam)[i]];
-
-            options.push({
-                label: person.personData.name,
-                action: () => dropdownSelect(person.personData.name),
-            });
-        }
-    }
-
-    return options;
-}
-
 // Drop downs
 
 /**
@@ -136,12 +112,24 @@ function clickDropDown(selector, options, clicked) {
             let option = document.createElement("option");
             option.textContent = options[i].label;
             option.value = options[i].label;
-            option.className = "hover";
+
+            // createOptions marks options that failed its requirements
+            if (options[i].invalid) {
+                option.className = "disabled-click bad-text";
+            } else {
+                option.className = "hover";
+            }
+
             dropdownOptionsEL.appendChild(option);
         }
     } else {
         // hide dropdown-----------------------------------------------
         const option = clicked.target.closest("option");
+
+        if (hasClass(option, "disabled-click")) {
+            playSound(sounds.basic_sounds.error.invalidSelect);
+            return;
+        }
 
         if (option && dropdownOptionsEL.contains(option)) {
             const oldValue = dropdownEL.getAttribute("value");
@@ -332,16 +320,17 @@ function fillInventory(selector, inventory, owner) {
         }
 
         inventoryEl.appendChild(icon);
-
-        inventoryEl.oncontextmenu = (e) => {
-            e.preventDefault();
-            showContextMenu(
-                e.pageX,
-                e.pageY,
-                createCtxtOptions("inventorySlot", [e.target.closest(".inventory-item"), owner]),
-            );
-        };
     }
+
+    inventoryEl.oncontextmenu = (e) => {
+        e.preventDefault();
+
+        // Right clicking the empty space between items has no menu
+        const clickedItem = e.target.closest(".inventory-item");
+        if (!clickedItem) return;
+
+        showContextMenu(e.pageX, e.pageY, createCtxtOptions("inventorySlot", [clickedItem, owner]));
+    };
 }
 
 /**
