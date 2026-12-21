@@ -61,10 +61,15 @@
         />
     </head>
     <body>
-        <header></header>
         <main class="main-content">
             <div class="toolbar">
-                <button class="border-normal button huge-text header-text pointer"></button>
+                <button
+                    id="battle-button"
+                    class="border-normal button huge-text header-text pointer hover"
+                    onclick="toggleScreen('battle')"
+                >
+                    battle
+                </button>
                 <button
                     id="interact-button"
                     class="border-normal button huge-text header-text pointer hover"
@@ -287,6 +292,136 @@
                         <hr class="divide" />
                         <div class="inventory person-inventory"></div>
                     </div>
+                </section>
+                <section class="battle-screen fit-div hide">
+                    <section id="turn-timeline" class="dark-bubble square-bubble">
+                        <item-group class="turn green-bubble center-text fit-svg-H"></item-group>
+                        <item-group class="turn blue-bubble center-text fit-svg-H"></item-group>
+                    </section>
+                    <section
+                        id="enemy-battle-toolbar"
+                        class="dark-bubble square-bubble flex"
+                        onwheel="
+                            this.scrollLeft += event.deltaY // up/down scroll -> left/right scroll
+                        "
+                    >
+                        <div class="enemy-data blue-bubble flex">
+                            <!-- prettier-ignore -->
+                            <div class="flex-down large-text" >
+                                <span data-slot="hp" class="bad-text"
+                                    >Hp:<span data-slot="current">2</span>/<span data-slot="max">12</span>
+                                </span>
+                                <span data-slot="ep" class="mid-text"
+                                    >Ep:<span data-slot="current">2</span>/<span data-slot="max">3</span>
+                                </span>
+                                <div data-slot="effects" class="flex">
+                                    <item-icon class="item-effect-waningVitality" onmouseenter="spawnRepeatingTextBox(event.currentTarget,'1 stack of waningVitality for 3 turns')"></item-icon>
+                                    <item-icon class="item-effect-radiated" onmouseenter="spawnRepeatingTextBox(event.currentTarget,'4 stack of radiated for 1 turns')"></item-icon>
+                                </div>
+                            </div>
+                            <item-icon class="item-enemy-rat fit-svg-H"></item-icon>
+                        </div>
+                    </section>
+                    <section id="battle-stage" class="center-text">
+                        <item-icon class="item-enemy-rat fit-svg-H"></item-icon>
+                    </section>
+                    <section id="battle-log" class="large-text bubble">
+                        <img
+                            src="Assets/other/Battle Log.svg"
+                            class="fit-svg-H pointer svg-hover"
+                            onclick="openBattleLog()"
+                        />
+                        <span>Rat: used bite on koopa => delt 2000HP</span>
+                    </section>
+                    <section id="player-battle-toolbar" class="dark-bubble square-bubble">
+                        <div class="battle-selection green-bubble" data-slot="1">
+                            <section data-slot="person" class="flex">
+                                <!-- prettier-ignore -->
+                                <span data-slot="hp" class="good-text"
+                                    >Hp:<span data-slot="current">100</span>/<span data-slot="max">100</span>
+                                </span>
+                                <!-- prettier-ignore -->
+                                <span data-slot="ep" class="mid-text"
+                                    >Ep:<span data-slot="current">2</span>/<span data-slot="max">5</span>
+                                </span>
+                                <label class="right-text mid-text header-text large-text"
+                                    >KOOPA</label
+                                >
+                            </section>
+                            <hr class="divide" />
+                            <!-- prettier-ignore -->
+                            <section data-slot="nav" class="flex-down">
+                                <button class="border-super-thin button large-text header-text pointer hover selected">
+                                    Attack
+                                </button>
+                                <button class="border-super-thin button large-text header-text pointer hover">
+                                    Items
+                                </button>
+                                <button class="border-super-thin button large-text header-text pointer hover">
+                                    ???
+                                </button>
+                                <button class="border-super-thin button large-text header-text pointer hover">
+                                    Inspect
+                                </button>
+                            </section>
+                            <section data-slot="options" class="flex-down">
+                                <details
+                                    data-slot="mainHand"
+                                    class="micro-text flex-down blue-bubble"
+                                >
+                                    <!-- prettier-ignore -->
+                                    <summary class="flex medium-text">
+                                        Main hand
+                                        <item-group>
+                                            <item-icon class="item-jagidBlade" data-material="bone"></item-icon>
+                                            <item-icon class="item-basicHandle" data-material="shell"></item-icon>
+                                        </item-group>
+                                    </summary>
+
+                                    <div data-inslot="basicJab" class="very-hover-light pointer">
+                                        <span data-slot="cost" class="bubble border-ultra-thin"
+                                            >EP:1</span
+                                        >
+                                        <span data-slot="name">Basic Jab</span>
+                                    </div>
+                                    <div
+                                        data-inslot="verticalSlash"
+                                        class="very-hover-light pointer"
+                                    >
+                                        <span data-slot="cost" class="bubble border-ultra-thin">
+                                            EP:2</span
+                                        >
+                                        <span data-slot="name">Vertical Jab</span>
+                                    </div>
+                                    <div
+                                        data-inslot="horizontalSlash"
+                                        class="very-hover-light pointer"
+                                    >
+                                        <span data-slot="cost" class="bubble border-ultra-thin">
+                                            EP:2</span
+                                        >
+                                        <span data-slot="name">Horizontal Slash</span>
+                                    </div>
+                                    <div data-inslot="spinSlash" class="very-hover-light pointer">
+                                        <span data-slot="cost" class="bubble border-ultra-thin bad">
+                                            EP:4</span
+                                        >
+                                        <span data-slot="name">Spin Slash</span>
+                                    </div>
+                                </details>
+                            </section>
+                        </div>
+                        <div class="battle-selection green-bubble" data-slot="2"></div>
+                        <div class="battle-selection green-bubble" data-slot="3"></div>
+                    </section>
+                    <!-- just for testing so you can get out of a battle -->
+                    <button
+                        id="battle-exit"
+                        class="border-normal button large-text header-text pointer hover"
+                        onclick="toggleScreen('battle')"
+                    >
+                        exit
+                    </button>
                 </section>
             </div>
         </main>

@@ -62,7 +62,7 @@ crafting:
 
 UI:
     [] all status screen
-    [-] battle
+    [] battle
     [-] full inventory
     [-] interaction
     [-] conversation

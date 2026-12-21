@@ -21,6 +21,12 @@ const navButton = {
         sectionClass: ".craft-screen",
         buttonText: "crafting",
     },
+    // battle is a button just for testing
+    battle: {
+        id: "#battle-button",
+        sectionClass: ".battle-screen",
+        buttonText: "battle",
+    },
 };
 
 /**

@@ -742,7 +742,7 @@ const attacks = {
         speed: 4,
     },
     doubleVerticalSlash: {
-        name: "DoubleVertical Slash",
+        name: "Double Vertical Slash",
         attackFor: [weaponTypes.sword],
         level: 6,
         epCost: 3,

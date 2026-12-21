@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="23.95410000 4.04592000 132.65400000 159.55100000" fill="none" stroke="none" stroke-linecap="square" stroke-miterlimit="10">
+  <clipPath id="p.0">
+    <path d="m0 0l172.3202 0l0 166.78477l-172.3202 0l0 -166.78477z" clip-rule="nonzero"/>
+  </clipPath>
+  <g clip-path="url(#p.0)">
+    <path fill="#000000" fill-opacity="0.0" d="m0 0l172.3202 0l0 166.78477l-172.3202 0z" fill-rule="evenodd"/>
+    <path fill="#ffffff" d="m24.45407 4.545932l131.65353 0l0 136.60849l-21.942688 21.942688l-109.710846 0z" fill-rule="evenodd"/>
+    <path fill="#cbcbcb" d="m134.16492 163.0971l4.3885345 -17.554153l17.554153 -4.3885345z" fill-rule="evenodd"/>
+    <path fill="#000000" fill-opacity="0.0" d="m134.16492 163.0971l4.3885345 -17.554153l17.554153 -4.3885345l-21.942688 21.942688l-109.710846 0l0 -158.55118l131.65353 0l0 136.60849" fill-rule="evenodd"/>
+    <path stroke="#000000" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="butt" d="m134.16492 163.0971l4.3885345 -17.554153l17.554153 -4.3885345l-21.942688 21.942688l-109.710846 0l0 -158.55118l131.65353 0l0 136.60849" fill-rule="evenodd"/>
+    <path fill="#000000" fill-opacity="0.0" d="m32.280838 59.236496l116.0 0" fill-rule="evenodd"/>
+    <path stroke="#000000" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="4.0,3.0" d="m32.280838 59.236496l116.0 0" fill-rule="evenodd"/>
+    <path fill="#000000" fill-opacity="0.0" d="m33.181103 45.884792l116.0 0" fill-rule="evenodd"/>
+    <path stroke="#000000" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="4.0,3.0" d="m33.181103 45.884792l116.0 0" fill-rule="evenodd"/>
+    <path fill="#000000" fill-opacity="0.0" d="m33.181103 33.271534l116.0 0" fill-rule="evenodd"/>
+    <path stroke="#000000" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="4.0,3.0" d="m33.181103 33.271534l116.0 0" fill-rule="evenodd"/>
+    <path fill="#783f04" d="m74.86734 105.52011l-39.030663 32.349472l-3.9023914 20.932343l16.72674 -0.6343384l15.054832 -6.3434753l25.091072 -34.252518z" fill-rule="evenodd"/>
+    <defs>
+      <linearGradient id="p.1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(9.088575708872543 0.0 0.0 9.088575708872543 0.0 0.0)" spreadMethod="pad" x1="6.766550699125784" y1="5.510334029526706" x2="6.766517420817113" y2="14.598909738338323">
+        <stop offset="0.0" stop-color="#f48208"/>
+        <stop offset="1.0" stop-color="#703e08"/>
+      </linearGradient>
+    </defs>
+    <path fill="url(#p.1)" d="m63.222538 114.81568c7.007946 -12.875259 50.76688 -54.353054 64.53844 -62.09445c13.771553 -7.741398 25.098839 2.7708054 18.090889 15.646065c-7.00795 12.875259 -46.367027 53.86409 -60.138588 61.605484c-13.771553 7.741394 -29.498692 -2.2818375 -22.490742 -15.157097z" fill-rule="evenodd"/>
+    <path fill="#ffffff" d="m63.78478 90.31759l15.65617 4.7978973l9.131233 -3.0551224l2.1732254 -6.5433044l6.958008 0l4.784775 -11.341209l10.0 -4.800522l3.7769012 -9.406826l-4.0629883 0.24934387l-8.36483 1.687664z" fill-rule="evenodd"/>
+    <path fill="#e69138" d="m133.13295 50.278202l12.712265 -6.3565598l0.43585205 15.314751z" fill-rule="evenodd"/>
+    <defs>
+      <linearGradient id="p.2" gradientUnits="userSpaceOnUse" gradientTransform="matrix(-0.24506451979455748 -6.537261650804131 6.537261650804131 -0.24506451979455748 0.0 0.0)" spreadMethod="pad" x1="-15.157033441782193" y1="13.694331022995431" x2="-15.159577064928092" y2="7.157069867048267">
+        <stop offset="0.0" stop-color="#999999"/>
+        <stop offset="0.61" stop-color="#595959"/>
+        <stop offset="1.0" stop-color="#b7b7b7"/>
+      </linearGradient>
+    </defs>
+    <path fill="url(#p.2)" d="m85.95185 148.1915c-6.8195496 -4.0583496 -29.276829 -30.150665 -33.597363 -38.46483c-4.3205338 -8.314163 0.8546066 -15.478485 7.674156 -11.4201355c6.8195457 4.0583496 28.922604 27.456085 33.243137 35.77025c4.3205414 8.314163 -0.50038147 18.173065 -7.319931 14.114716z" fill-rule="evenodd"/>
+    <path fill="#000000" fill-opacity="0.0" d="m33.181103 17.63517l116.0 0" fill-rule="evenodd"/>
+    <path stroke="#000000" stroke-width="1.0" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="4.0,3.0" d="m33.181103 17.63517l116.0 0" fill-rule="evenodd"/>
+  </g>
+</svg>
