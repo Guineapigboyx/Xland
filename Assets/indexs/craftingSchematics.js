@@ -183,6 +183,8 @@ const schematics = {
  * @property {equipSlots.slot|undefined} equipSlot - can items with this type be equiped (if a item has multiple it can be in any of those slots)
  * @property {weaponTypes.weaponType|undefined} weaponType - if a item is made with this module it will use this instead of the schematics
  * if you try to craft a item with multiple modules with diffrent weaponTypes it will say they are incompatible
+ *
+ * @property {boolean|undefined} noUnlock - If true this module will not be unlocked in anway but directly giveing it
  * ----
  * @typedef {Object} allowedMaterials
  * @property {(items.item|materialTypes|foodTypes)[]} material - every material or type that can be used here
@@ -3539,5 +3541,39 @@ const modules = {
 
             return weaponData;
         },
+    },
+    // sepcial modules
+    magicOrb: {
+        name: "Magic Orb",
+        part: [schematics.club.parts.clubHead],
+        materials: [
+            {
+                allowedMaterials: [
+                    materialTypes.metal,
+                    materialTypes.bone,
+                    materialTypes.rock,
+                    materialTypes.wood,
+                    materialTypes.gemStone,
+                    materialTypes.plants,
+                    materialTypes.liquid,
+                    materialTypes.meat,
+                    materialTypes.skin,
+                    materialTypes.sticky,
+                    materialTypes.wire,
+                    materialTypes.other,
+                ],
+                amount: 1,
+                same: true,
+            },
+            {
+                allowedMaterials: [materialTypes.gemStone, "glass"],
+                amount: 2,
+            },
+        ],
+        // It will be hard coded to the item
+        itemStats: (weaponData, materialData) => {
+            return weaponData;
+        },
+        noUnlock: true,
     },
 };

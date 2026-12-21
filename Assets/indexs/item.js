@@ -4,6 +4,7 @@
  *
  * @typedef {object} item - data about this item
  * @property {String} name - name of the item
+ * @property {String} description - Decription of the item
  * @property {Number} weight
  * @property {raritys.rarity} rarity - Hardcoded rarity of a item, if undifined it is determined from the materials
  * @property {Number|undefined} storageCapacity
@@ -3184,5 +3185,11 @@ let items = {
         rarity: raritys.basic,
         weight: 1,
         weaponData: { weaponType: weaponTypes.axe },
+    },
+    rod: {
+        name: "rod",
+        rarity: raritys.basic,
+        weight: 1,
+        weaponData: { weaponType: weaponTypes.club },
     },
 };

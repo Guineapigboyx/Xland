@@ -944,7 +944,7 @@ item-group {
     display: grid;
     grid-template-columns: 18% auto;
     column-gap: 2%;
-    grid-template-rows: auto auto;
+    grid-template-rows: min-content auto;
     height: calc(var(--scale) * 3.23);
     padding-bottom: 2%;
     text-wrap: nowrap;
@@ -952,6 +952,7 @@ item-group {
 }
 
 .inspector-name > p[data-slot="description"] {
+    text-wrap: wrap;
     overflow-y: scroll;
     overflow-x: hidden;
 }

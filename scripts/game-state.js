@@ -525,4 +525,37 @@ let craftedItemData = {
             ],
         },
     },
+    23: {
+        name: "Rat Wand",
+        description: "A Magical wand that can be used to create rats",
+        rarity: raritys.master,
+        weaponData: {
+            weaponType: weaponTypes.club,
+            damageType: damageTypes.magic,
+            durablity: 200,
+            attack: 5,
+            defense: 0,
+            accuracy: 3,
+            crit: 4,
+            actionSurge: 2,
+            range: 4,
+            speed: 10,
+            speicalAttack: () => console.warn("attacks.ratMultiply missing"), // todo add attacks.ratMultiply,
+        },
+        components: {
+            schematic: schematics.club,
+            craftedModules: [
+                {
+                    module: modules.curvedHandle,
+                    part: schematics.club.parts.handle,
+                    materials: [{ item: "bone" }, { item: "bone" }],
+                },
+                {
+                    module: modules.magicOrb,
+                    part: schematics.club.parts.clubHead,
+                    materials: [{ item: "rat" }, { item: "glass" }, { item: "glass" }],
+                },
+            ],
+        },
+    },
 };
