@@ -846,19 +846,19 @@ item-group {
 }
 
 /* diffrent postions around the target */
-.innertext.left.top {
+.innertext.left.top.mouse {
     transform: translateX(-100%) translateY(-50%);
 }
 
-.innertext.left.bottom {
+.innertext.left.bottom.mouse {
     transform: translateX(-100%) translateY(100%);
 }
 
-.innertext.right.top {
+.innertext.right.top.mouse {
     transform: translateX(100%) translateY(-50%);
 }
 
-.innertext.right.bottom {
+.innertext.right.bottom.mouse {
     transform: translateX(100%) translateY(100%);
 }
 
@@ -876,9 +876,14 @@ item-group {
 }
 
 /* horizontal postioning of Speach bubble */
-.textbox.left {
+.textbox.left.bottom {
     justify-self: right;
-    transform: translateX(-100%);
+    transform: translateX(-100%) translateY(150%);
+}
+
+.textbox.right.bottom {
+    justify-self: left;
+    transform: translateY(150%);
 }
 
 /* horizontal postioning of Speach bubble */
@@ -891,10 +896,6 @@ item-group {
 .textbox.right.top {
     justify-self: right;
     transform: translateY(-150%);
-}
-
-.textbox.right {
-    justify-self: left;
 }
 
 /* speach bubble arrow */
@@ -1007,4 +1008,19 @@ item-group {
 .inspector-material > item-group {
     width: calc(var(--scale) * 1.5);
     height: calc(var(--scale) * 1.5);
+}
+
+/* battle sceen ------------------------------------------------------------------------------------------------------------ */
+
+.battle-screen {
+    display: grid;
+    grid-template-rows: 17% 52.5% 31%;
+}
+
+#player-battle-toolbar {
+    display: grid;
+    grid-template-rows: auto;
+    grid-template-columns: repeat(3, 30.33333333%);
+    column-gap: 3%;
+    padding-left: 3%;
 }

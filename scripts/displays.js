@@ -474,7 +474,12 @@ async function spawnTextBox(targetSelector, text, time, waitForRemoval = false) 
 
     // Create the textbox
     const textbox = document.createElement("dialog");
+
+    // add classes
     modifyClass(textbox, `textbox ${verticalPos} ${horizontalPos}`, "add");
+    // mouse cornites have slightly diffrent postioning rules so it needs a new class
+    if (Array.isArray(targetSelector)) modifyClass(textbox, `mouse`, "add");
+
     if (horizontalPos === "right") {
         textbox.style.width = target.offsetLeft + target.offsetWidth + "px";
     }
@@ -509,4 +514,32 @@ async function spawnTextBox(targetSelector, text, time, waitForRemoval = false) 
 
     await new Promise((resolve) => setTimeout(resolve, time));
     removal();
+}
+
+function spawnRepeatingTextBox(element, text) {
+    // So then it does not make multiple text boxes for one instance
+    if (element.hasRepeatingTextBox) {
+        return;
+    }
+    element.hasRepeatingTextBox = true;
+
+    let mouseHovering = 0;
+
+    async function startRepeating() {
+        mouseHovering = mouseHovering + 1;
+        const thisTextBox = mouseHovering;
+
+        while (mouseHovering === thisTextBox && element.isConnected) {
+            await spawnTextBox(element, text, 100);
+        }
+    }
+
+    element.addEventListener("mouseenter", startRepeating);
+
+    element.addEventListener("mouseleave", function () {
+        mouseHovering = mouseHovering + 1;
+    });
+
+    // The mouseenter that called us already fired, so start the first loop manually
+    startRepeating();
 }
