@@ -132,14 +132,82 @@ gameplay:
     [-] rolls // the thing that genrates the roll you just did
 
 animals:
-    [-] level 1
+    [] level 1
+        [x] Rat
+        [-] Sea Rat
+        [-] Blue Pikmin
+        [-] Raccoon
+        [-] Seahorse
+        [-] Squid
+        [-] Yellow Pikmin
+        [-] Turtle
+        [-] Snake
+        [-] Small Pikachu
+        [-] Arrow Raider
+        [-] Spear Raider
     [-] level 2
+        [-] Seadra
+        [-] Rocket
+        [-] Red Pikmin
+        [-] Watersnake
+        [-] Poison Pikmin
+        [-] Seacoon
+        [-] Fake Tree
+        [-] Cow
+        [-] Flame Raider
+        [-] Plusle
+        [-] Storm Pikmin
+        [-] Boar
+        [-] Sword Raider
     [-] level 3
+        [-] Rock Pikmin
+        [-] Lock-on Missile
+        [-] Rotten Tree
+        [-] White Pikmin
+        [-] Poison Squid
+        [-] Yoshi
+        [-] Warthog
+        [-] Fox
+        [-] Gun Raider
+        [-] Baby Bear
+        [-] Pikachu
+        [-] Giant Turtle
+        [-] War Raider
     [-] level 4
+        [-] Shadow Fox
+        [-] Dire Boar
+        [-] Electric Raider
+        [-] Shieldon
+        [-] Commando Raider
+        [-] Firefox
+        [-] Mace Yoshi
+        [-] Opossum
+        [-] Black Mamba
+        [-] Sniper Raider
     [-] level 5
+        [-] Rocket Raider
+        [-] Electric Plane
+        [-] King Cobra
+        [-] Bastiodon
+        [-] Fire Plane
+        [-] Shark
+        [-] Bulborb
+        [-] Mammoth
     [-] level 6
-    [-] level MAX // strange lv MAX technicly is not MAX but thats how its always been so whatever
-
+        [-] Purple Pikmin
+        [-] Bokoblin
+        [-] Black Bokoblin
+        [-] Eagle
+        [-] Alligator
+        [-] Moose
+        [-] Ravenous Dolphins
+        [-] Little Lugia
+    [-] level MAX
+        [-] Zap Shark
+        [-] Bear
+        [-] Explosive Plane
+        [-] Ultimate Raider
+        [-] Giant Pikachu
     giga beasts:
         [=] newbilly king (Not a giga beast but treated as the giga beast of new billy) 
         [-] black mambo
