@@ -1161,7 +1161,7 @@ item-group {
     contain: strict;
 }
 
-.battle-selection > section[data-slot="options"] > details > summary > item-group {
+.attack-options > details > summary > item-group {
     height: calc(var(--scale) * 1.25);
     aspect-ratio: 1/1;
     contain: strict;
@@ -1171,11 +1171,11 @@ item-group {
     margin-right: 6%;
 }
 
-.battle-selection > section[data-slot="options"] > details > div {
+.attack-options > details > div {
     margin-top: 3%;
 }
 
-.battle-selection > section[data-slot="options"] > details {
+.attack-options > details {
     padding-top: calc(var(--scale) / 3);
     padding-bottom: calc(var(--scale) / 3);
     overflow-x: scroll;
@@ -1183,13 +1183,13 @@ item-group {
 }
 
 /* display: flex removes the summary's built-in arrow, so draw one */
-.battle-selection > section[data-slot="options"] > details > summary::before {
+.attack-options > details > summary::before {
     content: "▶";
     margin-right: 0.4em;
     font-size: 0.7em;
 }
 
 /* point the arrow down when open */
-.battle-selection > section[data-slot="options"] > details[open] > summary::before {
+.attack-options > details[open] > summary::before {
     rotate: 90deg;
 }

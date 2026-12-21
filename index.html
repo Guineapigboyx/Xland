@@ -365,12 +365,13 @@
                                 </button>
                             </section>
                             <section data-slot="options" class="flex-down">
-                                <details
-                                    data-slot="mainHand"
-                                    class="micro-text flex-down blue-bubble"
-                                >
-                                    <!-- prettier-ignore -->
-                                    <summary class="flex medium-text">
+                                <section class="attack-options">
+                                    <details
+                                        data-slot="mainHand"
+                                        class="micro-text flex-down blue-bubble"
+                                    >
+                                        <!-- prettier-ignore -->
+                                        <summary class="flex medium-text">
                                         Main hand
                                         <item-group>
                                             <item-icon class="item-jagidBlade" data-material="bone"></item-icon>
@@ -378,37 +379,47 @@
                                         </item-group>
                                     </summary>
 
-                                    <div data-inslot="basicJab" class="very-hover-light pointer">
-                                        <span data-slot="cost" class="bubble border-ultra-thin"
-                                            >EP:1</span
+                                        <div
+                                            data-inslot="basicJab"
+                                            class="very-hover-light pointer"
                                         >
-                                        <span data-slot="name">Basic Jab</span>
-                                    </div>
-                                    <div
-                                        data-inslot="verticalSlash"
-                                        class="very-hover-light pointer"
-                                    >
-                                        <span data-slot="cost" class="bubble border-ultra-thin">
-                                            EP:2</span
+                                            <span data-slot="cost" class="bubble border-ultra-thin"
+                                                >EP:1</span
+                                            >
+                                            <span data-slot="name">Basic Jab</span>
+                                        </div>
+                                        <div
+                                            data-inslot="verticalSlash"
+                                            class="very-hover-light pointer"
                                         >
-                                        <span data-slot="name">Vertical Jab</span>
-                                    </div>
-                                    <div
-                                        data-inslot="horizontalSlash"
-                                        class="very-hover-light pointer"
-                                    >
-                                        <span data-slot="cost" class="bubble border-ultra-thin">
-                                            EP:2</span
+                                            <span data-slot="cost" class="bubble border-ultra-thin">
+                                                EP:2</span
+                                            >
+                                            <span data-slot="name">Vertical Jab</span>
+                                        </div>
+                                        <div
+                                            data-inslot="horizontalSlash"
+                                            class="very-hover-light pointer"
                                         >
-                                        <span data-slot="name">Horizontal Slash</span>
-                                    </div>
-                                    <div data-inslot="spinSlash" class="very-hover-light pointer">
-                                        <span data-slot="cost" class="bubble border-ultra-thin bad">
-                                            EP:4</span
+                                            <span data-slot="cost" class="bubble border-ultra-thin">
+                                                EP:2</span
+                                            >
+                                            <span data-slot="name">Horizontal Slash</span>
+                                        </div>
+                                        <div
+                                            data-inslot="spinSlash"
+                                            class="very-hover-light pointer"
                                         >
-                                        <span data-slot="name">Spin Slash</span>
-                                    </div>
-                                </details>
+                                            <span
+                                                data-slot="cost"
+                                                class="bubble border-ultra-thin bad"
+                                            >
+                                                EP:4</span
+                                            >
+                                            <span data-slot="name">Spin Slash</span>
+                                        </div>
+                                    </details>
+                                </section>
                             </section>
                         </div>
                         <div class="battle-selection green-bubble" data-slot="2"></div>
