@@ -75,9 +75,14 @@ function scaleWindow() {
 }
 
 function hasClass(selector, classToCheck) {
-    if (document.querySelector(selector).classList.contains(classToCheck)) {
-        return true;
-    } else return false;
+    if (typeof selector === "string")
+        if (document.querySelector(selector).classList.contains(classToCheck)) return true;
+
+    // prettier-ignore
+    if (selector instanceof HTMLElement) 
+        if (selector.classList.contains(classToCheck)) return true;
+
+    return false;
 }
 
 /**
