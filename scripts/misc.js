@@ -5,7 +5,7 @@
  *
  * @param {String|HTMLElement|HTMLElement[]|NodeList} selector - CSS selector or HTML element(s)
  * @param {String} className - The class to modify
- * @param {"add"|"remove"|"toggle"} action - What to do with the class
+ * @param {"add"|"remove"|"toggle"|"set"} action - What to do with the class
  */
 function modifyClass(selector, className, action) {
     let elements = [];
@@ -20,6 +20,13 @@ function modifyClass(selector, className, action) {
         elements = Array.from(selector);
     } else {
         console.warn("Can't modify class since invalid:", selector);
+        return;
+    }
+
+    if (action === "set") {
+        elements.forEach((el) => {
+            el.className = className;
+        });
         return;
     }
 
