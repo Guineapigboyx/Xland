@@ -39,6 +39,8 @@
         <script src="scripts/helpers/event-listeners.js"></script>
         <script src="scripts/helpers/data.js"></script>
         <script src="scripts/inspector.js"></script>
+        <script src="scripts/Combat/battle.js"></script>
+        <script src="scripts/Combat/battle-display.js"></script>
         <script src="scripts/scrollbar.js"></script>
         <script src="scripts/helpers/update-loop.js"></script>
         <!-- Animals -->
@@ -67,7 +69,7 @@
                 <button
                     id="battle-button"
                     class="border-normal button huge-text header-text pointer hover"
-                    onclick="toggleScreen('battle')"
+                    onclick="startTestBattle()"
                 >
                     battle
                 </button>
@@ -295,134 +297,28 @@
                     </div>
                 </section>
                 <section class="battle-screen fit-div hide">
-                    <section id="turn-timeline" class="dark-bubble square-bubble">
-                        <item-group class="turn green-bubble center-text fit-svg-H"></item-group>
-                        <item-group class="turn blue-bubble center-text fit-svg-H"></item-group>
-                    </section>
+                    <!-- filled by renderTimeline in scripts/Combat/battle-display.js -->
+                    <section id="turn-timeline" class="dark-bubble square-bubble"></section>
+                    <!-- cards come from #enemy-data-template -->
                     <section
                         id="enemy-battle-toolbar"
                         class="dark-bubble square-bubble flex"
                         onwheel="
                             this.scrollLeft += event.deltaY // up/down scroll -> left/right scroll
                         "
-                    >
-                        <div class="enemy-data blue-bubble flex">
-                            <!-- prettier-ignore -->
-                            <div class="flex-down large-text" >
-                                <span data-slot="hp" class="bad-text"
-                                    >Hp:<span data-slot="current">2</span>/<span data-slot="max">12</span>
-                                </span>
-                                <span data-slot="ep" class="mid-text"
-                                    >Ep:<span data-slot="current">2</span>/<span data-slot="max">3</span>
-                                </span>
-                                <div data-slot="effects" class="flex">
-                                    <item-icon class="item-effect-waningVitality" onmouseenter="spawnRepeatingTextBox(event.currentTarget,'1 stack of waningVitality for 3 turns')"></item-icon>
-                                    <item-icon class="item-effect-radiated" onmouseenter="spawnRepeatingTextBox(event.currentTarget,'4 stack of radiated for 1 turns')"></item-icon>
-                                </div>
-                            </div>
-                            <item-icon class="item-enemy-rat fit-svg-H"></item-icon>
-                        </div>
-                    </section>
-                    <section id="battle-stage" class="center-text">
-                        <item-icon class="item-enemy-rat fit-svg-H"></item-icon>
-                    </section>
+                    ></section>
+                    <section id="battle-stage" class="center-text"></section>
                     <section id="battle-log" class="large-text bubble">
                         <img
                             src="Assets/other/Battle Log.svg"
                             class="fit-svg-H pointer svg-hover"
                             onclick="openBattleLog()"
                         />
-                        <span>Rat: used bite on koopa => delt 2000HP</span>
+                        <span></span>
                     </section>
+                    <!-- each card is filled from #battle-selection-template -->
                     <section id="player-battle-toolbar" class="dark-bubble square-bubble">
-                        <div class="battle-selection green-bubble" data-slot="1">
-                            <section data-slot="person" class="flex">
-                                <!-- prettier-ignore -->
-                                <span data-slot="hp" class="good-text"
-                                    >Hp:<span data-slot="current">100</span>/<span data-slot="max">100</span>
-                                </span>
-                                <!-- prettier-ignore -->
-                                <span data-slot="ep" class="mid-text"
-                                    >Ep:<span data-slot="current">2</span>/<span data-slot="max">5</span>
-                                </span>
-                                <label class="right-text mid-text header-text large-text"
-                                    >KOOPA</label
-                                >
-                            </section>
-                            <hr class="divide" />
-                            <!-- prettier-ignore -->
-                            <section data-slot="nav" class="flex-down">
-                                <button class="border-super-thin button large-text header-text pointer hover selected">
-                                    Attack
-                                </button>
-                                <button class="border-super-thin button large-text header-text pointer hover">
-                                    Items
-                                </button>
-                                <button class="border-super-thin button large-text header-text pointer hover">
-                                    ???
-                                </button>
-                                <button class="border-super-thin button large-text header-text pointer hover">
-                                    Inspect
-                                </button>
-                            </section>
-                            <section data-slot="options" class="flex-down">
-                                <section class="attack-options">
-                                    <details
-                                        data-slot="mainHand"
-                                        class="micro-text flex-down blue-bubble"
-                                    >
-                                        <!-- prettier-ignore -->
-                                        <summary class="flex medium-text">
-                                        Main hand
-                                        <item-group>
-                                            <item-icon class="item-jagidBlade" data-material="bone"></item-icon>
-                                            <item-icon class="item-basicHandle" data-material="shell"></item-icon>
-                                        </item-group>
-                                    </summary>
-
-                                        <div
-                                            data-inslot="basicJab"
-                                            class="very-hover-light pointer"
-                                        >
-                                            <span data-slot="cost" class="bubble border-ultra-thin"
-                                                >EP:1</span
-                                            >
-                                            <span data-slot="name">Basic Jab</span>
-                                        </div>
-                                        <div
-                                            data-inslot="verticalSlash"
-                                            class="very-hover-light pointer"
-                                        >
-                                            <span data-slot="cost" class="bubble border-ultra-thin">
-                                                EP:2</span
-                                            >
-                                            <span data-slot="name">Vertical Jab</span>
-                                        </div>
-                                        <div
-                                            data-inslot="horizontalSlash"
-                                            class="very-hover-light pointer"
-                                        >
-                                            <span data-slot="cost" class="bubble border-ultra-thin">
-                                                EP:2</span
-                                            >
-                                            <span data-slot="name">Horizontal Slash</span>
-                                        </div>
-                                        <div
-                                            data-inslot="spinSlash"
-                                            class="very-hover-light pointer"
-                                        >
-                                            <span
-                                                data-slot="cost"
-                                                class="bubble border-ultra-thin bad"
-                                            >
-                                                EP:4</span
-                                            >
-                                            <span data-slot="name">Spin Slash</span>
-                                        </div>
-                                    </details>
-                                </section>
-                            </section>
-                        </div>
+                        <div class="battle-selection green-bubble" data-slot="1"></div>
                         <div class="battle-selection green-bubble" data-slot="2"></div>
                         <div class="battle-selection green-bubble" data-slot="3"></div>
                     </section>
@@ -430,7 +326,10 @@
                     <button
                         id="battle-exit"
                         class="border-normal button large-text header-text pointer hover"
-                        onclick="toggleScreen('battle')"
+                        onclick="
+                            endBattle();
+                            toggleScreen('battle');
+                        "
                     >
                         exit
                     </button>
@@ -439,6 +338,100 @@
         </main>
     </body>
 </html>
+
+<!-- battle screen layouts, filled in by scripts/Combat/battle-display.js -->
+<template id="enemy-data-template">
+    <div class="enemy-data blue-bubble flex">
+        <!-- prettier-ignore -->
+        <div class="flex-down large-text">
+            <span data-slot="name" class="header-text small-text"></span>
+            <span data-slot="hp" class="bad-text"
+                >Hp:<span data-slot="current"></span>/<span data-slot="max"></span>
+            </span>
+            <span data-slot="ep" class="mid-text"
+                >Ep:<span data-slot="current"></span>/<span data-slot="max"></span>
+            </span>
+            <div data-slot="effects" class="flex"></div>
+        </div>
+        <item-icon class="fit-svg-H"></item-icon>
+    </div>
+</template>
+
+<template id="battle-selection-template">
+    <section data-slot="person" class="flex">
+        <!-- prettier-ignore -->
+        <span data-slot="hp" class="good-text"
+            >Hp:<span data-slot="current"></span>/<span data-slot="max"></span>
+        </span>
+        <!-- prettier-ignore -->
+        <span data-slot="ep" class="mid-text"
+            >Ep:<span data-slot="current"></span>/<span data-slot="max"></span>
+        </span>
+        <div data-slot="effects" class="flex"></div>
+        <label data-slot="name" class="right-text mid-text header-text large-text"></label>
+    </section>
+    <hr class="divide" />
+    <section data-slot="nav" class="flex-down">
+        <button
+            data-nav="attack"
+            class="border-super-thin button large-text header-text pointer hover selected"
+        >
+            Attack
+        </button>
+        <button
+            data-nav="items"
+            class="border-super-thin button large-text header-text pointer hover"
+        >
+            Items
+        </button>
+        <button
+            data-nav="guard"
+            class="border-super-thin button large-text header-text pointer hover"
+        >
+            Guard
+        </button>
+        <button
+            data-nav="inspect"
+            class="border-super-thin button large-text header-text pointer hover"
+        >
+            Inspect
+        </button>
+    </section>
+    <section data-slot="options" class="flex-down">
+        <section class="attack-options"></section>
+        <section class="battle-inventory inventory hide"></section>
+    </section>
+</template>
+
+<template id="attack-section-template">
+    <details class="micro-text flex-down blue-bubble">
+        <summary class="flex medium-text">
+            <span data-slot="hand"></span>
+            <item-group></item-group>
+        </summary>
+    </details>
+</template>
+
+<template id="attack-row-template">
+    <div class="very-hover-light pointer">
+        <span data-slot="cost" class="bubble border-ultra-thin"></span>
+        <span data-slot="name"></span>
+    </div>
+</template>
+
+<!-- draggable window for the battle log and the person/attack inspectors -->
+<template id="battle-window-template">
+    <dialog
+        open
+        class="hover-inspector green-bubble square-bubble border-thin flex-down battle-window"
+    >
+        <header class="drag-bar button center-text">
+            <option class="bad-text large-text super-header-text pointer">-x-</option>
+        </header>
+        <p data-slot="title" class="super-header-text huge-text"></p>
+        <div class="battle-window-body tiny-text"></div>
+    </dialog>
+</template>
 
 <!-- item inspector layout, filled in by scripts/inspector.js -->
 <template id="inspector-template">
