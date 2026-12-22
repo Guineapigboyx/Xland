@@ -52,6 +52,21 @@ const sounds = {
             equip: "interations/menu/equip.wav",
         },
     },
+    attacks: {
+        arrow: "attacks/arrow.wav",
+        lightBlunt: "attacks/light blunt.wav",
+        heavyBlunt: "attacks/heavy blunt.wav",
+        heavySwing: "attacks/heavy swing.wav",
+        gunshot: "attacks/gunshot.wav",
+        lightSwing: "attacks/light swing.wav",
+        magicSlash: "attacks/magic slash.wav",
+        magicLaunch: "attacks/magic launch.wav",
+        stab: "attacks/stab.wav",
+        bash: "attacks/bash.wav",
+        grip: "attacks/grip.wav",
+        steadyAim: "attacks/steady aim.wav",
+        mutiArrow: "attacks/muti arrow.wav",
+    },
 };
 
 preloadAllSounds();
