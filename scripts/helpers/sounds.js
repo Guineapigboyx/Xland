@@ -56,21 +56,39 @@ const sounds = {
             unequip: ["interations/menu/unequip.wav"],
             equip: ["interations/menu/equip.wav"],
         },
+        newUnlock: ["interations/new unlock.wav"],
+        superLuckyFind: ["interations/super lucky find.wav"],
+        luckyFind: ["interations/lucky find.wav"],
+        jump: ["interations/jump.wav"],
     },
-    attacks: {
-        arrow: ["attacks/arrow.wav"],
-        lightBlunt: ["attacks/light blunt.wav"],
-        heavyBlunt: ["attacks/heavy blunt.wav"],
-        heavySwing: ["attacks/heavy swing.wav"],
-        gunshot: ["attacks/gunshot.wav"],
-        lightSwing: ["attacks/light swing.wav"],
-        magicSlash: ["attacks/magic slash.wav"],
-        magicLaunch: ["attacks/magic launch.wav"],
-        stab: ["attacks/stab.wav"],
-        bash: ["attacks/bash.wav"],
-        grip: ["attacks/grip.wav"],
-        steadyAim: ["attacks/steady aim.wav"],
-        mutiArrow: ["attacks/muti arrow.wav"],
+    combat: {
+        attacks: {
+            arrow: ["combat/attacks/arrow.wav"],
+            lightBlunt: ["combat/attacks/light blunt.wav"],
+            heavyBlunt: ["combat/attacks/heavy blunt.wav"],
+            heavySwing: ["combat/attacks/heavy swing.wav"],
+            gunshot: ["combat/attacks/gunshot.wav"],
+            lightSwing: ["combat/attacks/light swing.wav"],
+            magicSlash: ["combat/attacks/magic slash.wav"],
+            magicLaunch: ["combat/attacks/magic launch.wav"],
+            stab: ["combat/attacks/stab.wav"],
+            bash: ["combat/attacks/bash.wav"],
+            grip: ["combat/attacks/grip.wav"],
+            steadyAim: ["combat/attacks/steady aim.wav"],
+            mutiArrow: ["combat/attacks/muti arrow.wav"],
+            crunch: ["combat/attacks/crunch.wav"],
+            run: ["combat/attacks/run.wav"],
+            drillIdle: ["combat/attacks/drill idle.wav"],
+            motorRev: ["combat/attacks/motor rev.wav"],
+            superMotorRev: ["combat/attacks/super motor rev.wav"],
+            superHeavyBlunt: ["combat/attacks/super heavy blunt.wav"],
+            superVolly: ["combat/attacks/super volly.wav"],
+            spin: ["combat/attacks/spin.wav"],
+            superArrow: ["combat/attacks/super arrow.wav"],
+        },
+        status: {
+            lowHp: "combat/status/low hp.wav",
+        },
     },
 };
 
@@ -128,9 +146,9 @@ async function playSound(sound) {
 
     // set the real pitch: a random amount between max down and max up around the base pitch
     if (sound.variance) {
-        const maxUp = sound.variance[0];
-        const maxDown = sound.variance[1];
-        const randomChange = Math.random() * (maxUp + maxDown) - maxDown;
+        const maxDown = sound.variance[0];
+        const maxUp = sound.variance[1];
+        const randomChange = Math.random() * (maxDown + maxUp) - maxDown;
 
         sound.pitch = sound.pitch * (1 + randomChange);
     }
