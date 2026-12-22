@@ -1124,7 +1124,7 @@ item-group {
 
 .battle-screen {
     display: grid;
-    grid-template-rows: 10% 16% 42% 4.5% 26%;
+    grid-template-rows: 10% 16% 42% 4.5% 27.5%;
     position: relative; /* so the temporary exit button can be placed on top of the stage */
 }
 

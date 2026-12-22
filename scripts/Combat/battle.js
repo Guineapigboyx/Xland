@@ -136,7 +136,10 @@ function startBattle(enemyKeys) {
         let stats = {};
         for (let x = 0; x < animal.stats.length; x++) {
             const animalStat = animal.stats[x];
-            stats[getStatKey(animalStat.stat)] = randomInt(animalStat.range[0], animalStat.range[1]);
+            stats[getStatKey(animalStat.stat)] = randomInt(
+                animalStat.range[0],
+                animalStat.range[1],
+            );
         }
 
         const maxhp = randomInt(animal.maxHp[0], animal.maxHp[1]);
@@ -384,7 +387,6 @@ function chooseSurge(member) {
     battle.extraAttacks += 1;
 
     playSound(sounds.basic_sounds.select.select);
-    addBattleLog(`${member.name} action surged for ${cost}EP, ${battle.extraAttacks + 1} attacks left this turn`);
     renderBattle();
 }
 
@@ -404,7 +406,6 @@ function undoSurge(member) {
     battle.extraAttacks -= 1;
 
     playSound(sounds.basic_sounds.error.canceled);
-    addBattleLog(`${member.name} took back an action surge and got ${refund}EP back`);
     renderBattle();
 }
 
@@ -577,7 +578,10 @@ function useAttack(attacker, attack, target, hand) {
     const defense = getCombatStats(target).defense ?? 0;
 
     // armorDamageMult ignores a part of the defense, armorDamage ignores a flat amount
-    const armor = Math.max(0, defense * (1 - (attack.armorDamageMult ?? 0)) - (attack.armorDamage ?? 0));
+    const armor = Math.max(
+        0,
+        defense * (1 - (attack.armorDamageMult ?? 0)) - (attack.armorDamage ?? 0),
+    );
 
     let hitCount = 0;
     let totalDamage = 0;
@@ -633,7 +637,8 @@ function useAttack(attacker, attack, target, hand) {
     // The weapon used wears down
     if (attacker.side === "team" && hand !== "special") {
         const weaponItem = attacker.person.equiped[hand];
-        if (weaponItem) weaponItem.timesUsed = (weaponItem.timesUsed ?? 0) + (attack.durablity ?? 1);
+        if (weaponItem)
+            weaponItem.timesUsed = (weaponItem.timesUsed ?? 0) + (attack.durablity ?? 1);
     }
 
     renderBattle();
