@@ -41,6 +41,7 @@
         <script src="scripts/inspector.js"></script>
         <script src="scripts/Combat/battle.js"></script>
         <script src="scripts/Combat/battle-display.js"></script>
+        <script src="scripts/sound-test.js"></script>
         <script src="scripts/scrollbar.js"></script>
         <script src="scripts/helpers/update-loop.js"></script>
         <!-- Animals -->
@@ -99,7 +100,13 @@
                 >
                     crafting
                 </button>
-                <button class="border-normal button huge-text header-text pointer hover"></button>
+                <button
+                    id="sound-test-button"
+                    class="border-normal button huge-text header-text pointer hover"
+                    onclick="toggleScreen('soundTest')"
+                >
+                    sounds
+                </button>
                 <button
                     class="border-normal button huge-text header-text pointer hover"
                     onclick="testingFunction()"
@@ -110,6 +117,8 @@
             <div class="bottom-section">
                 <p id="bottom-null" class="fit-div gigantic-text center-text">Nothing to show</p>
                 <section class="interact-screen fit-div hide"></section>
+                <!-- filled by scripts/sound-test.js -->
+                <section class="sound-test-screen fit-div hide"></section>
                 <section class="craft-screen fit-div hide">
                     <div id="crafting-grid" class="border-super-thin">
                         <section

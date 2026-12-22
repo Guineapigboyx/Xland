@@ -27,6 +27,12 @@ const navButton = {
         sectionClass: ".battle-screen",
         buttonText: "battle",
     },
+    // sound test is a button just for testing too
+    soundTest: {
+        id: "#sound-test-button",
+        sectionClass: ".sound-test-screen",
+        buttonText: "sounds",
+    },
 };
 
 /**

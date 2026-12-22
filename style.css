@@ -1386,3 +1386,30 @@ item-group {
 .battle-log-line {
     border-bottom: var(--border-ultra-thin-width) dashed var(--border-Colors);
 }
+
+/* sound test screen (just for testing) ------------------------------------------------------------------------------------------------------------ */
+
+.sound-test-screen {
+    --sound-test-gap: calc(var(--scale) / 3);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--sound-test-gap);
+    padding: var(--sound-test-gap);
+    box-sizing: border-box;
+    overflow-y: scroll;
+    overflow-x: hidden;
+}
+
+.sound-test-row {
+    display: grid;
+    grid-template-columns: 30% auto 10%;
+    align-items: center;
+    gap: var(--sound-test-gap);
+    padding: var(--sound-test-gap) calc(var(--sound-test-gap) * 2);
+}
+
+.sound-test-row > button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
