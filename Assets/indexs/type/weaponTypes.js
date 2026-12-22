@@ -5,7 +5,6 @@
  * @typedef {Object} weaponType - this weapon types propertys
  * @property {string} name - name of the weapon type
  * @property {statTypes.statType} attackBonus - the stat to calculate the modifer for actions with this weapon
- * @property {"stab"|"slash"|"slam"|"boom"|"swoosh"|"mechnical"} sound - fallback for if a move does not spesfiy
  * @property {damageTypes.damageType} damageType - fallback damage type if a item does not have one
  *
  * @property {undefined|1|2|3} rockBreaker - gets a bonus if used for destorying rocky objects

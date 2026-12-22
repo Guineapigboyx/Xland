@@ -74,6 +74,9 @@ Tho for the most part battles are like DND just without bonus actions or spell s
  * @property {Function|undefined} speicalFunction - special function for the attack (use only if you have to)
  * @property {triggers[]|undefined} attackUsageType - only run speicalFunction if this UsageType happens also
  *
+ * @property {sounds.sound|soundData|undefined} sound - the sound that plays when you hit something with this attack
+ * for attacks you target your self (or are aoi) do it as soon as your turn ends
+ *
  * ----
  * @typedef {Object} effect
  * @property {statusEffects.effect} effectGiven - the effect given
@@ -96,6 +99,7 @@ const attacks = {
         weaponSize: "small",
         epCost: 1,
         level: 0,
+        sound: { sound: sounds.combat.attacks.lightBlunt, variance: [0.05, 0.05] },
     },
     heavySlash: {
         name: "Heavy swing",
@@ -115,6 +119,11 @@ const attacks = {
         weaponSize: "large",
         epCost: 2,
         level: 0,
+        // prettier-ignore
+        sound: [
+            { sound: sounds.combat.attacks.lightSwing, pitch:0.8 },
+            { sound: sounds.combat.attacks.lightSwing, delay:10, offset:10, pitch:1.1, volume:0.8, },
+        ],
     },
     heavyJab: {
         name: "Heavy jab",
@@ -131,6 +140,7 @@ const attacks = {
                 onSelf: true,
             },
         ],
+        sound: { sound: sounds.combat.attacks.lightBlunt, variance: [0.05, 0.05] },
     },
     basicSwing: {
         name: "Basic swing",
@@ -145,18 +155,21 @@ const attacks = {
         weaponSize: "small",
         epCost: 1,
         level: 0,
+        sound: { sound: sounds.combat.attacks.lightSwing, variance: [0.05, 0.05] },
     },
     shootGun: {
         name: "shoot",
         attackFor: [weaponTypes.boatWeapon, weaponTypes.gunFast, weaponTypes.gunSlow],
         level: 0,
         epCost: 0,
+        sound: { sound: sounds.combat.attacks.gunshot, variance: [0.05, 0.05] },
     },
     shootBow: {
         name: "shoot",
         attackFor: [weaponTypes.bow],
         epCost: 1,
         level: 0,
+        sound: { sound: sounds.combat.attacks.arrow, variance: [0.05, 0.05] },
     },
     // shields ---------------------------------------------------
     guard: {
@@ -176,6 +189,7 @@ const attacks = {
         speicalFunction: () => {
             console.warn("guardingWith var not set");
         },
+        sound: { sound: sounds.interations.menu.equip },
     },
     shieldBash: {
         name: "Shield bash",
@@ -185,6 +199,7 @@ const attacks = {
         damageMult: 0.4,
         damageType: [damageTypes.pushing],
         rollFor: statTypes.strength,
+        sound: { sound: sounds.combat.attacks.bash, variance: [0.05, 0.05] },
     },
     shieldJump: {
         name: "Shield jump",
@@ -220,6 +235,7 @@ const attacks = {
             },
         ],
         rollFor: statTypes.strength,
+        sound: { sound: sounds.interations.jump, variance: [0.05, 0.05] },
     },
     sturdyGuard: {
         name: "Sturdy guard",
@@ -247,6 +263,10 @@ const attacks = {
         speicalFunction: () => {
             console.warn("guardingWith var not set");
         },
+        sound: [
+            { sound: sounds.combat.attacks.grip, variance: [0.05, 0.05] },
+            { sound: sounds.interations.menu.equip, delay: 300 },
+        ],
     },
     protect: {
         name: "Protect",
@@ -272,6 +292,10 @@ const attacks = {
         speicalFunction: () => {
             console.warn("guardingWith var not set");
         },
+        sound: [
+            { sound: sounds.combat.attacks.grip, variance: [0.05, 0.05] },
+            { sound: sounds.interations.menu.equip, delay: 300 },
+        ],
     },
     parry: {
         name: "Parry",
@@ -286,6 +310,10 @@ const attacks = {
         },
         attackUsageType: triggers.afterRoll,
         rollFor: statTypes.intelligence,
+        sound: [
+            { sound: sounds.combat.attacks.grip, variance: [0.05, 0.05] },
+            { sound: sounds.interations.menu.equip, delay: 300 },
+        ],
     },
     counter: {
         name: "counter",
@@ -306,6 +334,10 @@ const attacks = {
         speicalFunction: () => {
             console.warn("guardingWith var not set", "attackWith var not set");
         },
+        sound: [
+            { sound: sounds.combat.attacks.grip, variance: [0.05, 0.05] },
+            { sound: sounds.interations.menu.equip, delay: 300 },
+        ],
     },
     counterParry: {
         name: "counter Parry",
@@ -330,6 +362,10 @@ const attacks = {
                 "parry function missing",
             );
         },
+        sound: [
+            { sound: sounds.combat.attacks.grip, variance: [0.05, 0.05] },
+            { sound: sounds.interations.menu.equip, delay: 300 },
+        ],
     },
 
     // ranged shared ---------------------------------------------------
@@ -348,6 +384,7 @@ const attacks = {
                 onSelf: true,
             },
         ],
+        sound: { sound: sounds.combat.attacks.steadyAim, variance: [0.05, 0.05] },
     },
     legShot: {
         name: "leg Shot",
@@ -367,6 +404,7 @@ const attacks = {
                 effectTime: 5,
             },
         ],
+        sound: { sound: sounds.combat.attacks.gunshot, variance: [0.05, 0.05] },
     },
     headShot: {
         name: "Head Shot",
@@ -375,6 +413,7 @@ const attacks = {
         epCost: 5,
         level: 5,
         accuracy: -2,
+        sound: { sound: sounds.combat.attacks.gunshot, variance: [0.05, 0.05] },
     },
 
     // gun fast ---------------------------------------------------
@@ -386,6 +425,7 @@ const attacks = {
         hits: 3,
         epCost: 1,
         damageMult: 0.4,
+        sound: { sound: sounds.combat.attacks.gunshot, variance: [0.12, 0.12] },
     },
     // lv 3 leg shot
     fiveShot: {
@@ -395,6 +435,7 @@ const attacks = {
         hits: 5,
         epCost: 2,
         damageMult: 0.32,
+        sound: { sound: sounds.combat.attacks.gunshot, variance: [0.2, 0.2] },
     },
     // lv 5 head shot
     mutiShot: {
@@ -405,6 +446,7 @@ const attacks = {
         targets: 3,
         hits: 3,
         damageMult: 0.5,
+        sound: { sound: sounds.combat.attacks.gunshot, variance: [0.12, 0.12] },
     },
     eightShot: {
         name: "8x Shot",
@@ -414,6 +456,7 @@ const attacks = {
         hits: 8,
         accuracy: -1,
         damageMult: 0.2,
+        sound: { sound: sounds.combat.attacks.gunshot, variance: [0.25, 0.25] },
     },
 
     // gun slow ---------------------------------------------------
@@ -424,6 +467,7 @@ const attacks = {
         level: 2,
         epCost: 2,
         armorDamageMult: 0.3,
+        sound: { sound: sounds.combat.attacks.gunshot, pitch: 1.2, variance: [0.05, 0.05] },
     },
     // lv 3 leg shot
     largeTwoShot: {
@@ -434,6 +478,7 @@ const attacks = {
         targets: 2,
         epCost: 2,
         damageMult: 0.7,
+        sound: { sound: sounds.combat.attacks.gunshot, variance: [0.12, 0.12] },
     },
     // lv 5 head shot
     gunPrecisionShot: {
@@ -442,6 +487,7 @@ const attacks = {
         epCost: 3,
         level: 6,
         accuracy: 3,
+        sound: { sound: sounds.combat.attacks.gunshot, variance: [0.05, 0.05] },
     },
     largeThreeShot: {
         name: "3x Shot",
@@ -451,6 +497,7 @@ const attacks = {
         hits: 3,
         damageMult: 0.65,
         accuracy: -1,
+        sound: { sound: sounds.combat.attacks.gunshot, variance: [0.12, 0.12] },
     },
     // bow ---------------------------------------------------
     // lv 1 steady aim
@@ -461,6 +508,7 @@ const attacks = {
         epCost: 2,
         accuracy: -2,
         aoiSize: "small",
+        sound: { sound: sounds.combat.attacks.mutiArrow, variance: [0.12, 0.12] },
     },
     bowThreeShot: {
         name: "muti Shot",
@@ -470,6 +518,7 @@ const attacks = {
         hits: 3,
         damageMult: 0.37,
         accuracy: 2,
+        sound: { sound: sounds.combat.attacks.arrow, variance: [0.12, 0.12] },
     },
     largeVolly: {
         name: "Large volly",
@@ -478,6 +527,10 @@ const attacks = {
         epCost: 4,
         accuracy: -1,
         aoiSize: "mid",
+        sound: [
+            { sound: sounds.combat.attacks.mutiArrow, variance: [0.2, 0.2] },
+            { sound: sounds.combat.attacks.mutiArrow, delay: 400, variance: [0.2, 0.2] },
+        ],
     },
     bowPrecisionShot: {
         name: "Precision Arrow",
@@ -485,6 +538,7 @@ const attacks = {
         epCost: 3,
         level: 5,
         accuracy: 3,
+        sound: { sound: sounds.combat.attacks.superArrow, variance: [0.05, 0.05] },
     },
     debilitatingShot: {
         name: "Debilitating Shot",
@@ -509,6 +563,7 @@ const attacks = {
                 effectTime: 1,
             },
         ],
+        sound: { sound: sounds.combat.attacks.superArrow, variance: [0.05, 0.05] },
     },
     hugeVolly: {
         name: "huge volly",
@@ -517,6 +572,7 @@ const attacks = {
         epCost: 6,
         accuracy: -2,
         aoiSize: "large",
+        sound: { sound: sounds.combat.attacks.superVolly, variance: [0.1, 0.2] },
     },
     // slapsticks ---------------------------------------------------
     rapaSmack: {
@@ -526,6 +582,7 @@ const attacks = {
         epCost: 2,
         hits: 3,
         damageMult: 0.4,
+        sound: { sound: sounds.combat.attacks.lightBlunt, variance: [0.12, 0.12] },
     },
     dashSmack: {
         name: "Dash smack",
@@ -533,6 +590,10 @@ const attacks = {
         level: 2,
         epCost: 2,
         speed: 4,
+        sound: [
+            { sound: sounds.combat.attacks.run, variance: [0.05, 0.05] },
+            { sound: sounds.combat.attacks.lightBlunt, delay: 250, variance: [0.05, 0.05] },
+        ],
     },
     powerSmash: {
         name: "Power smack",
@@ -540,6 +601,11 @@ const attacks = {
         level: 3,
         epCost: 3,
         damageMult: 1.3,
+        sound: [
+            { sound: sounds.combat.attacks.spin, offset: 110, pitch: 0.9, variance: [0.1, 0.1] },
+            { sound: sounds.combat.attacks.spin, delay: 200, offset: 140, variance: [0.1, 0.1] },
+            { sound: sounds.combat.attacks.heavyBlunt, delay: 500, variance: [0.05, 0.05] },
+        ],
     },
     spin: {
         name: "Spin",
@@ -548,6 +614,7 @@ const attacks = {
         epCost: 1,
         damageMult: 0.5,
         endAfterMiss: true,
+        sound: { sound: sounds.combat.attacks.lightBlunt, variance: [0.2, 0.2] },
     },
     quintupleSmack: {
         name: "Quintuple smack",
@@ -557,6 +624,7 @@ const attacks = {
         hits: 5,
         damageMult: 0.35,
         accuracy: -1,
+        sound: { sound: sounds.combat.attacks.lightBlunt, variance: [0.2, 0.2] },
     },
     stunSmash: {
         name: "Stuning smash",
@@ -572,6 +640,15 @@ const attacks = {
                 effectTime: 3,
             },
         ],
+        sound: [
+            { sound: sounds.combat.attacks.spin, offset: 110, variance: [0.1, 0.1] },
+            {
+                sound: sounds.combat.attacks.heavyBlunt,
+                delay: 300,
+                pitch: 0.8,
+                variance: [0.5, 0.2],
+            },
+        ],
     },
     octoSmack: {
         name: "Octo smack",
@@ -581,6 +658,7 @@ const attacks = {
         hits: 8,
         damageMult: 0.29,
         accuracy: -1,
+        sound: { sound: sounds.combat.attacks.lightBlunt, variance: [0.25, 0.25] },
     },
     // drill ---------------------------------------------------
     bore: {
@@ -590,6 +668,12 @@ const attacks = {
         epCost: 3,
         hits: 5,
         damageMult: 0.15,
+        sound: [
+            { sound: sounds.combat.attacks.motorRev, variance: [0.05, 0.05] },
+            { sound: sounds.combat.attacks.crunch, pitch: 0.5, delay: 200, variance: [0.05, 0.05] },
+            { sound: sounds.combat.attacks.crunch, pitch: 0.5, delay: 300, variance: [0.05, 0.05] },
+            { sound: sounds.combat.attacks.crunch, pitch: 0.5, delay: 200, variance: [0.05, 0.05] },
+        ],
     },
     proneBore: {
         name: "Downwards bore",
@@ -602,6 +686,12 @@ const attacks = {
             console.warn("check for is prone missing");
         },
         rollFor: statTypes.strength,
+        sound: [
+            { sound: sounds.combat.attacks.motorRev, variance: [0.05, 0.05] },
+            { sound: sounds.combat.attacks.crunch, pitch: 0.5, delay: 200, variance: [0.05, 0.05] },
+            { sound: sounds.combat.attacks.crunch, pitch: 0.5, delay: 300, variance: [0.05, 0.05] },
+            { sound: sounds.combat.attacks.crunch, pitch: 0.5, delay: 200, variance: [0.05, 0.05] },
+        ],
     },
     dashDrill: {
         name: "Dash Drill",
@@ -609,6 +699,13 @@ const attacks = {
         level: 2,
         epCost: 2,
         speed: 3,
+        sound: [
+            { sound: sounds.combat.attacks.run, variance: [0.05, 0.05] },
+            { sound: sounds.combat.attacks.motorRev, delay: 250, variance: [0.05, 0.05] },
+            { sound: sounds.combat.attacks.crunch, pitch: 0.5, delay: 300, variance: [0.05, 0.05] },
+            { sound: sounds.combat.attacks.crunch, pitch: 0.5, delay: 200, variance: [0.05, 0.05] },
+            { sound: sounds.combat.attacks.crunch, pitch: 0.5, delay: 200, variance: [0.05, 0.05] },
+        ],
     },
     shred: {
         name: "Shred",
@@ -617,6 +714,12 @@ const attacks = {
         epCost: 2,
         damageMult: 0.5,
         armorDamageMult: 0.5,
+        sound: [
+            { sound: sounds.combat.attacks.motorRev, variance: [0.05, 0.05] },
+            { sound: sounds.combat.attacks.crunch, pitch: 0.5, delay: 300, variance: [0.05, 0.05] },
+            { sound: sounds.combat.attacks.crunch, pitch: 0.5, delay: 200, variance: [0.05, 0.05] },
+            { sound: sounds.combat.attacks.crunch, pitch: 0.5, delay: 200, variance: [0.05, 0.05] },
+        ],
     },
     drillGuard: {
         name: "Drill Guard",
@@ -637,6 +740,10 @@ const attacks = {
         speicalFunction: () => {
             console.warn("guardingWith var not set", "attackWith not set to drill");
         },
+        sound: [
+            { sound: sounds.combat.attacks.drillIdle, variance: [0.05, 0.05] },
+            { sound: sounds.interations.menu.equip, delay: 300 },
+        ],
     },
     shredGuard: {
         name: "Shred Guard",
@@ -661,6 +768,12 @@ const attacks = {
             },
         ],
         rollFor: statTypes.intelligence,
+        sound: [
+            { sound: sounds.combat.attacks.superMotorRev, variance: [0.05, 0.05] },
+            { sound: sounds.combat.attacks.crunch, pitch: 0.5, delay: 400, variance: [0.05, 0.05] },
+            { sound: sounds.combat.attacks.crunch, pitch: 0.5, delay: 200, variance: [0.05, 0.05] },
+            { sound: sounds.combat.attacks.crunch, pitch: 0.5, delay: 200, variance: [0.05, 0.05] },
+        ],
     },
     overBore: {
         name: "Over Bore",
@@ -677,6 +790,14 @@ const attacks = {
             },
         ],
         durablity: 2,
+        // prettier-ignore
+        sound: [
+            { sound: sounds.combat.attacks.superMotorRev, variance: [0.05, 0.05] },
+            { sound: sounds.combat.attacks.crunch, pitch: 0.5, delay: 500, variance: [0.05, 0.05] },
+            { sound: sounds.combat.attacks.crunch, pitch: 0.5, delay: 200, variance: [0.1, 0.1] },
+            { sound: sounds.combat.attacks.crunch, pitch: 0.5, delay: 200, variance: [0.25, 0.025] },
+            { sound: sounds.combat.attacks.crunch, pitch: 0.5, delay: 200, variance: [0.025, 0.025] },
+        ],
     },
     pierceArmor: {
         name: "pierce armor",
@@ -684,6 +805,12 @@ const attacks = {
         level: 7,
         epCost: 4,
         armorDamageMult: 0.8,
+        sound: [
+            { sound: sounds.combat.attacks.motorRev, variance: [0.05, 0.05] },
+            { sound: sounds.combat.attacks.stab, delay: 400, variance: [0.05, 0.05] },
+            { sound: sounds.combat.attacks.crunch, pitch: 0.5, delay: 200, variance: [0.05, 0.05] },
+            { sound: sounds.combat.attacks.crunch, pitch: 0.5, delay: 200, variance: [0.05, 0.05] },
+        ],
     },
     // Sword ---------------------------------------------------
     verticalSlash: {
@@ -692,6 +819,7 @@ const attacks = {
         level: 1,
         epCost: 2,
         damageMult: 1.15,
+        sound: { sound: sounds.combat.attacks.lightSwing, variance: [0.05, 0.05] },
     },
     horizontalSlash: {
         name: "Horizontal Slash",
@@ -699,6 +827,7 @@ const attacks = {
         level: 1,
         epCost: 2,
         accuracy: 1,
+        sound: { sound: sounds.combat.attacks.lightSwing, variance: [0.05, 0.05] },
     },
     spinSlash: {
         name: "Spin Slash",
@@ -708,6 +837,10 @@ const attacks = {
         aoiSize: "small",
         accuracy: 1,
         durablity: 2,
+        sound: [
+            { sound: sounds.combat.attacks.spin, variance: [0.22, 0.22] },
+            { sound: sounds.combat.attacks.heavySwing, delay: 400, variance: [0.12, 0.12] },
+        ],
     },
     jumpSlash: {
         name: "Jump Slash",
@@ -716,6 +849,10 @@ const attacks = {
         epCost: 4,
         accuracy: 1,
         damageMult: 1.2,
+        sound: [
+            { sound: sounds.interations.jump, variance: [0.05, 0.05] },
+            { sound: sounds.combat.attacks.lightSwing, delay: 200, variance: [0.05, 0.05] },
+        ],
     },
     groundSmash: {
         name: "Ground Slash",
@@ -733,6 +870,10 @@ const attacks = {
                 onSelf: true,
             },
         ],
+        sound: [
+            { sound: sounds.combat.attacks.heavySwing, variance: [0.05, 0.05] },
+            { sound: sounds.combat.attacks.heavyBlunt, delay: 200, variance: [0.05, 0.05] },
+        ],
     },
     dashslash: {
         name: "Dash Slash",
@@ -740,6 +881,10 @@ const attacks = {
         level: 5,
         epCost: 2,
         speed: 4,
+        sound: [
+            { sound: sounds.combat.attacks.run, variance: [0.05, 0.05] },
+            { sound: sounds.combat.attacks.lightSwing, delay: 250, variance: [0.05, 0.05] },
+        ],
     },
     doubleVerticalSlash: {
         name: "Double Vertical Slash",
@@ -749,6 +894,7 @@ const attacks = {
         damageMult: 0.9,
         hits: 2,
         targets: 2,
+        sound: { sound: sounds.combat.attacks.lightSwing, variance: [0.12, 0.12] },
     },
     doubleHorizontalSlash: {
         name: "Double Horizontal Slash",
@@ -759,6 +905,7 @@ const attacks = {
         accuracy: 1,
         hits: 2,
         targets: 2,
+        sound: { sound: sounds.combat.attacks.lightSwing, variance: [0.12, 0.12] },
     },
     meteorSlash: {
         name: "Meteor Slash",
@@ -782,6 +929,10 @@ const attacks = {
                 onSelf: true,
             },
         ],
+        sound: [
+            { sound: sounds.combat.attacks.heavySwing, variance: [0.05, 0.05] },
+            { sound: sounds.combat.attacks.superHeavyBlunt, delay: 300, variance: [0.05, 0.05] },
+        ],
     },
     // Knife ---------------------------------------------------
     // lv 1 horizontalSlash and verticalSlash
@@ -791,5 +942,9 @@ const attacks = {
         level: 2,
         epCost: 2,
         speed: 5,
+        sound: [
+            { sound: sounds.combat.attacks.run, variance: [0.05, 0.05] },
+            { sound: sounds.combat.attacks.stab, delay: 250, variance: [0.05, 0.05] },
+        ],
     },
 };
