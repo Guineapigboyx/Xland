@@ -13,14 +13,12 @@ Rules that are not decided yet use stand-ins from battleRules, so they are easy 
  * @property {Number} epRegen - EP regained at the start of each of your turns
  * @property {Number} guardMult - damage multiplier while guarding
  * @property {Number} enemyTurnDelay - ms an enemy waits before acting, so you can see what happens
- * @property {Number} timelineLength - how many turns the timeline shows
  */
 const battleRules = {
     hitTarget: 5,
     epRegen: 1,
     guardMult: 0.5,
     enemyTurnDelay: 700,
-    timelineLength: 16,
 };
 
 /**

@@ -225,22 +225,22 @@ function fillEffectIcons(container, activeEffects) {
     }
 }
 
-/** Who acts next: the rest of this round, then the next rounds in the same order */
+/** Who acts next: one turn for everyone still standing, starting with whoever is acting now */
 function renderTimeline() {
     const timeline = document.querySelector("#turn-timeline");
     clearDiv(timeline);
     if (battle.over || !battle.current) return;
 
-    let upcoming = [battle.current];
+    const upcoming = [battle.current];
     for (let i = 0; i < battle.turnQueue.length; i++) {
         if (!battle.turnQueue[i].defeated) upcoming.push(battle.turnQueue[i]);
     }
 
+    // whoever already went this round goes again next round, in speed order
     const roundOrder = getTurnOrder();
-    while (upcoming.length < battleRules.timelineLength && roundOrder.length > 0) {
-        upcoming.push(roundOrder[(upcoming.length - 1) % roundOrder.length]);
+    for (let i = 0; i < roundOrder.length; i++) {
+        if (!upcoming.includes(roundOrder[i])) upcoming.push(roundOrder[i]);
     }
-    upcoming = upcoming.slice(0, battleRules.timelineLength);
 
     for (let i = 0; i < upcoming.length; i++) {
         const combatant = upcoming[i];
