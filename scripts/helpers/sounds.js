@@ -18,54 +18,59 @@ function preloadAllSounds(soundGroup = sounds) {
     }
 }
 
-/** @typedef {Object} sounds - Every sound in xland */
+/**
+ * @typedef {[Sting,[Number,Number]|undefined]} sounds -  Every sound in xland
+ * The first string at the start is the relitive path from Assets/sounds/
+ * Max pitch up and down it can go randomly in decinal precentage form (this can also be undifined)
+ *
+ */
 const sounds = {
     basic_sounds: {
         error: {
-            broken: "basic sounds/error/broken.wav",
-            canceled: "basic sounds/error/canceled.wav",
-            failure: "basic sounds/error/failure.wav",
-            invalidSelect: "basic sounds/error/invalid select.wav",
-            smallInvalid: "basic sounds/error/small invalid.wav",
-            invalid: "basic sounds/error/invalid.wav",
+            broken: ["basic sounds/error/broken.wav"],
+            canceled: ["basic sounds/error/canceled.wav"],
+            failure: ["basic sounds/error/failure.wav"],
+            invalidSelect: ["basic sounds/error/invalid select.wav"],
+            smallInvalid: ["basic sounds/error/small invalid.wav"],
+            invalid: ["basic sounds/error/invalid.wav"],
         },
         select: {
-            select: "basic sounds/select/Select.wav",
-            turnon1: "basic sounds/select/turn on.wav",
-            turnon2: "basic sounds/select/turn on 2.wav",
-            turnon3: "basic sounds/select/turn on 3.wav",
-            hoverSelect: "basic sounds/select/hover select.wav",
+            select: ["basic sounds/select/Select.wav"],
+            turnon1: ["basic sounds/select/turn on.wav"],
+            turnon2: ["basic sounds/select/turn on 2.wav"],
+            turnon3: ["basic sounds/select/turn on 3.wav"],
+            hoverSelect: ["basic sounds/select/hover select.wav"],
         },
         infomation: {
-            info: "basic sounds/infomation/info.wav",
-            question: "basic sounds/infomation/question.wav",
+            info: ["basic sounds/infomation/info.wav"],
+            question: ["basic sounds/infomation/question.wav"],
         },
         other: {
-            good: "basic sounds/other/good.wav",
-            veryGood: "basic sounds/other/very good.wav",
-            scroll: "basic sounds/other/scroll.wav",
+            good: ["basic sounds/other/good.wav"],
+            veryGood: ["basic sounds/other/very good.wav"],
+            scroll: ["basic sounds/other/scroll.wav"],
         },
     },
     interations: {
         menu: {
-            unequip: "interations/menu/unequip.wav",
-            equip: "interations/menu/equip.wav",
+            unequip: ["interations/menu/unequip.wav"],
+            equip: ["interations/menu/equip.wav"],
         },
     },
     attacks: {
-        arrow: "attacks/arrow.wav",
-        lightBlunt: "attacks/light blunt.wav",
-        heavyBlunt: "attacks/heavy blunt.wav",
-        heavySwing: "attacks/heavy swing.wav",
-        gunshot: "attacks/gunshot.wav",
-        lightSwing: "attacks/light swing.wav",
-        magicSlash: "attacks/magic slash.wav",
-        magicLaunch: "attacks/magic launch.wav",
-        stab: "attacks/stab.wav",
-        bash: "attacks/bash.wav",
-        grip: "attacks/grip.wav",
-        steadyAim: "attacks/steady aim.wav",
-        mutiArrow: "attacks/muti arrow.wav",
+        arrow: ["attacks/arrow.wav"],
+        lightBlunt: ["attacks/light blunt.wav"],
+        heavyBlunt: ["attacks/heavy blunt.wav"],
+        heavySwing: ["attacks/heavy swing.wav"],
+        gunshot: ["attacks/gunshot.wav"],
+        lightSwing: ["attacks/light swing.wav"],
+        magicSlash: ["attacks/magic slash.wav"],
+        magicLaunch: ["attacks/magic launch.wav"],
+        stab: ["attacks/stab.wav"],
+        bash: ["attacks/bash.wav"],
+        grip: ["attacks/grip.wav"],
+        steadyAim: ["attacks/steady aim.wav"],
+        mutiArrow: ["attacks/muti arrow.wav"],
     },
 };
 
@@ -74,31 +79,35 @@ preloadAllSounds();
 /**
  * Play a sound
  *
- * @param {HTMLAudioElement|Array} sound - A sound object from sounds, or a array of sounds(and delays) [[sounds.sound,delayInMs],[sounds.sound]]
+ * @param {soundData|soundData[]|sounds.sound} sound - A sound from sounds, a soundData, or a array of them [{sound: sounds.sound, delay: 200}, sounds.sound]
+ *
+ * @typedef {soundData} soundData - contains data about how to play the sound
+ * @param {sounds.sound} sound - the sound that is being played
+ * @param {Number} delay - how many milla seconds to wait before playing this sound (in a list: after the previous sound started)
  * @param {Number} volume - The volume of the sound (0-1)
- * @param {Number} offset - How many seconds in to start the sound
+ * @param {Number} offset - How many milla seconds in the sound does it start at
+ * @param {Number} pitch - the pitch this sound plays at (base before variance), 1 is normal
+ * @param {[Number,Number]} variance - [max up, max down] it can go randomly in decinal precentage form, [0.1, 0.2] is 10% up to 20% down (Overides the variance in sounds if present)
  */
-async function playSound(sound, volume = 1, offset = 0) {
+async function playSound(sound) {
+    // if sound is just a sounds.sound ([audio, variance]) just convert it.
+    if (isSoundsEntry(sound)) {
+        sound = { sound: sound };
+    }
+
+    // if there are multiple sounds
     if (Array.isArray(sound)) {
         const playingSounds = [];
 
         for (let i = 0; i < sound.length; i++) {
             const soundEntry = sound[i];
 
-            if (!Array.isArray(soundEntry)) {
-                console.warn("Invalid sound entry, expected [sound, delayInMs]", soundEntry);
-                continue;
-            }
-
-            const soundToPlay = soundEntry[0];
-            const delayInMs = soundEntry[1] || 0;
-
-            if (delayInMs > 0) {
-                await new Promise((resolve) => setTimeout(resolve, delayInMs));
+            if (soundEntry?.delay > 0) {
+                await new Promise((resolve) => setTimeout(resolve, soundEntry.delay));
             }
 
             // Not awaited, so the next delay starts counting right away
-            playingSounds.push(playSound(soundToPlay, volume, offset));
+            playingSounds.push(playSound(soundEntry));
         }
 
         // Resolves once every sound in the list has finished
@@ -106,19 +115,54 @@ async function playSound(sound, volume = 1, offset = 0) {
         return;
     }
 
-    if (!(sound instanceof HTMLAudioElement)) {
+    // check if its a valid sound
+    if (!isSoundsEntry(sound?.sound)) {
         console.warn("Invalid sound", sound);
         return;
     }
 
-    const audio = sound.cloneNode();
+    // Without this, playing the same object twice would stack the variance every time.
+    sound = { ...sound };
 
-    audio.volume = volume;
-    audio.currentTime = offset;
+    fillSoundData(sound);
+
+    // set the real pitch: a random amount between max down and max up around the base pitch
+    if (sound.variance) {
+        const maxUp = sound.variance[0];
+        const maxDown = sound.variance[1];
+        const randomChange = Math.random() * (maxUp + maxDown) - maxDown;
+
+        sound.pitch = sound.pitch * (1 + randomChange);
+    }
+
+    const audio = sound.sound[0].cloneNode();
+
+    audio.volume = sound.volume;
+    audio.currentTime = sound.offset / 1000; // divided by 1000 to get ms instead of seconds
+
+    // playbackRate changes the speed and pitch together (like speeding up a record).
+    // preservesPitch is on by default and would keep the pitch the same, so turn it off.
+    audio.preservesPitch = false;
+    audio.playbackRate = sound.pitch;
 
     await audio.play();
 
     return new Promise((resolve) => {
         audio.addEventListener("ended", resolve, { once: true });
     });
+
+    // if empty fill in sound options
+    function fillSoundData(sound) {
+        if (sound.volume === undefined) sound.volume = 1;
+        if (sound.pitch === undefined) sound.pitch = 1;
+        if (sound.offset === undefined) sound.offset = 0;
+        // no variance given so use the one from sounds (that one can be undefined too)
+        if (sound.variance === undefined) sound.variance = sound.sound[1];
+        return sound;
+    }
+
+    // a sounds.sound is a array with its preloaded audio first
+    function isSoundsEntry(value) {
+        return Array.isArray(value) && value[0] instanceof HTMLAudioElement;
+    }
 }
