@@ -320,8 +320,6 @@ function getCraftedStats(modules, materialData) {
 
     // todo add onhit
 
-    console.log(weaponData);
-
     for (let i = 0; i < weaponKeys.length; i++) {
         if (!isNaN(weaponData[weaponKeys[i]])) {
             weaponData[weaponKeys[i]] = round(weaponData[weaponKeys[i]], 2);
@@ -329,6 +327,124 @@ function getCraftedStats(modules, materialData) {
     }
 
     return weaponData;
+}
+
+/**
+ * The weaponData of any inventoryItem.
+ * Crafted items that never had their stats stored (like the pre-made ones in craftedItemData)
+ * get them calculated from their components, the same way craftButton does.
+ *
+ * @param {iventoryItem} inventoryItem
+ * @returns {Object|undefined} weaponData
+ */
+function getWeaponData(inventoryItem) {
+    const itemData = getItemData(inventoryItem);
+    if (!itemData) return;
+
+    const weaponData = { ...itemData.weaponData };
+
+    // getCraftedStats always sets actionSurge, so if it's missing the stats were never calculated
+    const craftedModules = itemData.components?.craftedModules;
+    if (!craftedModules || typeof weaponData.actionSurge === "number") return weaponData;
+
+    let moduleList = [];
+    let materialData = [];
+
+    for (let i = 0; i < craftedModules.length; i++) {
+        const craftedModule = craftedModules[i];
+        const requirements = craftedModule.module.materials;
+
+        // craftButton repeats each material by requirement.amount,
+        // so jump ahead by that amount to land on the next requirement's material
+        let materialIndex = 0;
+        for (let x = 0; x < requirements.length; x++) {
+            const material = craftedModule.materials[materialIndex];
+            if (!material) break;
+
+            moduleList.push(craftedModule.module);
+            materialData.push(getMaterialData(material));
+            materialIndex += requirements[x].amount;
+        }
+    }
+
+    const calculatedData = getCraftedStats(moduleList, materialData);
+
+    // Stored values win, like Koopas Shell's hand set durablity
+    return { ...calculatedData, ...weaponData };
+}
+
+/**
+ * Total stats for a person
+ *
+ * @param {gameState.persons.person} person
+ * @returns {{stats: Object, gear: Object, slots: Object, sum: Object}}
+ * - stats: base + permanent stat changes, keyed by statTypes key
+ * - gear: every number from every equipped item's weaponData added together (heavy gear gives negative speed)
+ * - slots: each equipped item's weaponData, keyed by htmlSlot (for picking the weapon in battle)
+ * - sum: stats and gear added together
+ */
+function getTotalStats(person) {
+    const statKeys = Object.keys(statTypes);
+    let stats = {};
+
+    // base stats and permanent changes share the { stat, amount } shape
+    const statChanges = [...person.personData.stats, ...person.stats];
+
+    for (let i = 0; i < statChanges.length; i++) {
+        const statChange = statChanges[i];
+        const statKey = statKeys.find((key) => statTypes[key] === statChange.stat);
+
+        if (!statKey) {
+            console.warn("Unknown stat", statChange);
+            continue;
+        }
+
+        stats[statKey] = (stats[statKey] ?? 0) + statChange.amount;
+    }
+
+    // todo add stat changes from activeEffects once status effects have statchanges
+
+    let gear = {};
+    let slots = {};
+    const equipedSlots = Object.keys(person.equiped);
+
+    for (let i = 0; i < equipedSlots.length; i++) {
+        const htmlSlot = equipedSlots[i];
+        const equipedItem = person.equiped[htmlSlot];
+        const weaponData = getWeaponData(equipedItem);
+        if (!weaponData) continue;
+
+        slots[htmlSlot] = weaponData;
+
+        // Broken items give nothing for now
+        // todo when durablity gets deeper, modules should break one at a time (weakest first)
+        const timesUsed = equipedItem.timesUsed ?? 0;
+        if (weaponData.durablity > 0 && timesUsed >= weaponData.durablity) continue;
+
+        const weaponKeys = Object.keys(weaponData);
+        for (let x = 0; x < weaponKeys.length; x++) {
+            const weaponKey = weaponKeys[x];
+            const value = weaponData[weaponKey];
+
+            // durablity and range belong to the item, they are not bonuses
+            if (weaponKey === "durablity" || weaponKey === "range") continue;
+            if (typeof value !== "number") continue;
+
+            gear[weaponKey] = (gear[weaponKey] ?? 0) + value;
+        }
+    }
+
+    // Add stats and gear together, then round so float math looks nice
+    let sum = { ...stats };
+    const gearKeys = Object.keys(gear);
+
+    for (let i = 0; i < gearKeys.length; i++) {
+        const gearKey = gearKeys[i];
+        gear[gearKey] = round(gear[gearKey], 2);
+        sum[gearKey] = round((sum[gearKey] ?? 0) + gear[gearKey], 2);
+    }
+
+    return { stats, gear, slots, sum };
 }
 
 // Inventory actions --------------------------------------------------------------------------------------------------
