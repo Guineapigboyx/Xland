@@ -368,7 +368,42 @@ function finishAction(member) {
         return;
     }
 
+    // the turn can end with surges left (battle won or knocked out), those never happened so pay them back
+    const refund = refundUnusedSurges(member);
+    if (refund > 0) addBattleLog(`${member.name} got ${refund}EP back from unused surges`);
+
     finishTurn();
+}
+
+/** The Pass button: end the turn now, paying back surges that were not used */
+function passTurn(member) {
+    if (!canAct(member)) return;
+
+    const refund = refundUnusedSurges(member);
+    let refundText = "";
+    if (refund > 0) refundText = ` and got ${refund}EP back from unused surges`;
+
+    playSound(sounds.basic_sounds.select.select);
+    addBattleLog(`${member.name} passed${refundText}`);
+    finishTurn();
+}
+
+/**
+ * Gives back the EP of every surge whose extra attack never happened
+ *
+ * @param {combatant} member
+ * @returns {Number} EP given back
+ */
+function refundUnusedSurges(member) {
+    let refund = 0;
+    // unused surges are always the last ones, since the attacks use them up in order
+    while (battle.extraAttacks > 0 && battle.surgeCosts.length > 0) {
+        refund += battle.surgeCosts.pop();
+        battle.extraAttacks -= 1;
+    }
+
+    member.values.ep += refund;
+    return refund;
 }
 
 /** The Surge button: pay EP now for one more attack this turn */

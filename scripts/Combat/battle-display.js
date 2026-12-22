@@ -472,12 +472,14 @@ document.addEventListener("DOMContentLoaded", () => {
         const card = event.target.closest(".battle-selection");
         const member = getCombatant(card?.dataset.combatant);
 
-        // Attack / Items / Surge / Inspect
+        // Attack / Items / Surge / Pass / Inspect
         const navButton = event.target.closest("[data-nav]");
         if (navButton && member) {
             const nav = navButton.dataset.nav;
             if (nav === "surge") {
                 chooseSurge(member);
+            } else if (nav === "pass") {
+                passTurn(member);
             } else if (nav === "inspect") {
                 inspectCombatant(member);
             } else {

@@ -1256,11 +1256,19 @@ item-group {
     border-right: var(--border-super-thin-width) solid var(--border-Colors);
 }
 
-/* the surge cost is small and on the same line, so the button stays the same size as the others */
-.battle-selection [data-nav="surge"] {
+/* the buttons share the height evenly and center their text, so all five fit */
+.battle-selection > section[data-slot="nav"] > button {
+    flex: 1 1 0;
+    min-height: 0;
     display: flex;
     align-items: center;
     justify-content: center;
+    padding-block: 0;
+    line-height: 1;
+}
+
+/* the surge cost is small and on the same line, so the button stays the same size as the others */
+.battle-selection [data-nav="surge"] {
     gap: 0.2em;
     white-space: nowrap;
 }
