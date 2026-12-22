@@ -1,20 +1,16 @@
 /*
     Firefox style overlay scrollbars.
 
-    style.css hides every native scrollbar (scrollbar-width: none), so they take up no space.
-    Instead ONE vertical and ONE horizontal track float above the page (position: fixed)
-    and jump to whichever scroll container the mouse is over, or that was just scrolled.
-    Sharing one pair means elements made later (inspector windows, battle lists) work with no setup.
+    This is mainly for chromium broswers since their scroll bars are ugly normally.
+    They also take valubile space in small elements which there are a lot of in xland.
 
-    JS only places the bars (through CSS variables) and handles dragging.
-    How they look, the thin -> wide hover and the fade are all in style.css (.overlay-scrollbar).
 */
 
 const OVERLAY_SCROLLBAR_HIDE_DELAY = 1000; // ms with no scrolling or mouse movement before the bar fades
 const OVERLAY_SCROLLBAR_MIN_THUMB = 24; // px, keeps the thumb grabbable on very long lists
 
 // Each axis keeps the property names it needs, so the code below works for both without if/else everywhere
-const overlayScrollbars = [
+const overlayScrollbarAxes = [
     {
         isVertical: true,
         scrollProperty: "scrollTop",
@@ -24,14 +20,6 @@ const overlayScrollbars = [
         pointerProperty: "clientY",
         startEdge: "top",
         axisClass: "vertical", // matches .overlay-scrollbar.vertical in style.css
-        track: null,
-        thumb: null,
-        container: null,
-        thumbLength: 0,
-        hideTimer: 0,
-        dragging: false,
-        dragStartPointer: 0,
-        dragStartScroll: 0,
     },
     {
         isVertical: false,
@@ -42,42 +30,171 @@ const overlayScrollbars = [
         pointerProperty: "clientX",
         startEdge: "left",
         axisClass: "horizontal",
-        track: null,
-        thumb: null,
-        container: null,
+    },
+];
+
+/*
+    List of currently active scroll bars and which element their data
+*/
+const activeOverlayScrollbars = [];
+
+/** Find which axis should a scroll bar be put on */
+function isOverlayScrollable(element, axis) {
+    // Get the overflow direction
+    const overflow = getComputedStyle(element)[axis.overflowProperty];
+    if (overflow !== "scroll" && overflow !== "auto") return false;
+
+    // +1 because zoomed pages can report a 1px difference on elements that don't really scroll
+    return element[axis.scrollSizeProperty] > element[axis.sizeProperty] + 1;
+}
+
+/** The bar already on this container for this axis, or null */
+function findOverlayScrollbar(container, axis) {
+    for (let i = 0; i < activeOverlayScrollbars.length; i++) {
+        const bar = activeOverlayScrollbars[i];
+        if (bar.container === container && bar.axis === axis) return bar;
+    }
+    return null;
+}
+
+/*
+    Watches every container that has a bar. Going display:none or being removed changes its size
+    to 0, so this catches screen switches no matter which code hid the element.
+    It also keeps bars lined up when their container resizes.
+*/
+const overlayScrollbarObserver = new ResizeObserver(function (entries) {
+    for (let i = 0; i < entries.length; i++) {
+        // Backwards, since updating can delete a bar from the list
+        for (let j = activeOverlayScrollbars.length - 1; j >= 0; j--) {
+            const bar = activeOverlayScrollbars[j];
+            if (bar.container === entries[i].target) updateOverlayScrollbar(bar);
+        }
+    }
+});
+
+/** Make a bar for this container + axis, with its drag, click and wheel handling */
+function createOverlayScrollbar(container, axis) {
+    const bar = {
+        axis: axis,
+        container: container,
+        track: makeElement("div", "overlay-scrollbar " + axis.axisClass),
+        thumb: makeElement("div", "overlay-scrollbar-thumb"),
         thumbLength: 0,
         hideTimer: 0,
         dragging: false,
         dragStartPointer: 0,
         dragStartScroll: 0,
-    },
-];
+    };
+    bar.track.append(bar.thumb);
 
-/** Can the user scroll this element along this bar's axis? */
-function isOverlayScrollable(element, bar) {
-    const overflow = getComputedStyle(element)[bar.overflowProperty];
-    if (overflow !== "scroll" && overflow !== "auto") return false;
+    // --- dragging the thumb
+    bar.thumb.addEventListener("pointerdown", function (event) {
+        if (event.button !== 0) return;
+        event.preventDefault(); // stops text from getting selected while dragging
+        event.stopPropagation(); // don't let the track treat this as a "jump a page" click
 
-    // +1 because zoomed pages can report a 1px difference on elements that don't really scroll
-    return element[bar.scrollSizeProperty] > element[bar.sizeProperty] + 1;
+        bar.dragging = true;
+        bar.dragStartPointer = event[axis.pointerProperty];
+        bar.dragStartScroll = container[axis.scrollProperty];
+        modifyClass(bar.track, "dragging", "add");
+        bar.thumb.setPointerCapture(event.pointerId); // keep getting moves even when the mouse leaves the bar
+    });
+
+    bar.thumb.addEventListener("pointermove", function (event) {
+        if (!bar.dragging) return;
+
+        // How far the thumb can travel vs how far the content can scroll
+        const visibleSize = container[axis.sizeProperty];
+        const scrollRange = container[axis.scrollSizeProperty] - visibleSize;
+        const thumbTravel = visibleSize - bar.thumbLength;
+        if (thumbTravel <= 0) return;
+
+        const pointerDelta = event[axis.pointerProperty] - bar.dragStartPointer;
+        container[axis.scrollProperty] =
+            bar.dragStartScroll + (pointerDelta * scrollRange) / thumbTravel;
+    });
+
+    function stopDragging() {
+        bar.dragging = false;
+        modifyClass(bar.track, "dragging", "remove");
+        showOverlayScrollbar(bar);
+    }
+    bar.thumb.addEventListener("pointerup", stopDragging);
+    bar.thumb.addEventListener("pointercancel", stopDragging);
+
+    // --- clicking the empty track jumps one page toward the click
+    bar.track.addEventListener("pointerdown", function (event) {
+        if (event.button !== 0) return;
+        event.preventDefault();
+
+        const thumbStart = bar.thumb.getBoundingClientRect()[axis.startEdge];
+        const pageSize = container[axis.sizeProperty];
+        if (event[axis.pointerProperty] < thumbStart) {
+            container[axis.scrollProperty] -= pageSize;
+        } else {
+            container[axis.scrollProperty] += pageSize;
+        }
+    });
+
+    // The bar floats above the container, so the wheel would scroll the wrong thing without this
+    bar.track.addEventListener(
+        "wheel",
+        function (event) {
+            event.preventDefault();
+            if (axis.isVertical) {
+                container.scrollTop += event.deltaY;
+            } else {
+                // Same as the onwheel handlers in index.html: up/down wheel -> left/right scroll
+                container.scrollLeft += event.deltaX + event.deltaY;
+            }
+        },
+        { passive: false },
+    );
+
+    // Delete the bar once its fade out finishes. The thumb's width transition bubbles up here too,
+    // so only the track's own opacity counts, and only if it wasn't shown again mid fade.
+    bar.track.addEventListener("transitionend", function (event) {
+        if (event.target !== bar.track || event.propertyName !== "opacity") return;
+        if (hasClass(bar.track, "fading")) removeOverlayScrollbar(bar);
+    });
+
+    document.body.append(bar.track);
+    activeOverlayScrollbars.push(bar);
+    overlayScrollbarObserver.observe(container);
+    return bar;
 }
 
-/** Move the track and thumb to match bar.container's position and scroll amount */
+/** Delete the bar right away and stop watching its container */
+function removeOverlayScrollbar(bar) {
+    clearTimeout(bar.hideTimer);
+    bar.track.remove();
+
+    const index = activeOverlayScrollbars.indexOf(bar);
+    if (index !== -1) activeOverlayScrollbars.splice(index, 1);
+
+    // The other axis's bar might still be on the same container
+    for (let i = 0; i < activeOverlayScrollbars.length; i++) {
+        if (activeOverlayScrollbars[i].container === bar.container) return;
+    }
+    overlayScrollbarObserver.unobserve(bar.container);
+}
+
+/** Move the track and thumb to match the container's position and scroll amount */
 function updateOverlayScrollbar(bar) {
     const container = bar.container;
+    const axis = bar.axis;
 
     // The container was hidden (screen switch, .hide) or removed (inspector closed).
-    // Skip the fade, otherwise the bar lingers over whatever screen replaced it.
-    if (container === null || !container.isConnected || !container.checkVisibility()) {
-        modifyClass(bar.track, "no-fade", "add");
-        modifyClass(bar.track, "visible", "remove");
+    // Delete instead of fading, otherwise the bar lingers over whatever screen replaced it.
+    if (!container.isConnected || !container.checkVisibility()) {
+        removeOverlayScrollbar(bar);
         return;
     }
 
-    const visibleSize = container[bar.sizeProperty];
-    const scrollRange = container[bar.scrollSizeProperty] - visibleSize;
+    const visibleSize = container[axis.sizeProperty];
+    const scrollRange = container[axis.scrollSizeProperty] - visibleSize;
     if (scrollRange <= 0) {
-        modifyClass(bar.track, "visible", "remove");
+        modifyClass(bar.track, "fading", "add"); // content shrank, nothing to scroll anymore
         return;
     }
 
@@ -85,7 +202,7 @@ function updateOverlayScrollbar(bar) {
     const rect = container.getBoundingClientRect();
     let trackX = rect.left + container.clientLeft;
     let trackY = rect.top + container.clientTop;
-    if (bar.isVertical) {
+    if (axis.isVertical) {
         trackX += container.clientWidth; // right edge, the CSS translate pulls it back inside
     } else {
         trackY += container.clientHeight; // bottom edge
@@ -93,9 +210,10 @@ function updateOverlayScrollbar(bar) {
 
     bar.thumbLength = Math.max(
         OVERLAY_SCROLLBAR_MIN_THUMB,
-        (visibleSize * visibleSize) / container[bar.scrollSizeProperty],
+        (visibleSize * visibleSize) / container[axis.scrollSizeProperty],
     );
-    const thumbOffset = ((visibleSize - bar.thumbLength) * container[bar.scrollProperty]) / scrollRange;
+    const thumbOffset =
+        ((visibleSize - bar.thumbLength) * container[axis.scrollProperty]) / scrollRange;
 
     bar.track.style.setProperty("--track-x", trackX + "px");
     bar.track.style.setProperty("--track-y", trackY + "px");
@@ -104,131 +222,28 @@ function updateOverlayScrollbar(bar) {
     bar.track.style.setProperty("--thumb-offset", thumbOffset + "px");
 }
 
-/*
-    Watches the container each bar is on. Going display:none or being removed changes its size to 0,
-    so this catches screen switches no matter which code hid the element.
-    It also keeps the bar lined up when the container resizes.
-*/
-const overlayScrollbarObserver = new ResizeObserver(function (entries) {
-    for (let i = 0; i < entries.length; i++) {
-        for (let j = 0; j < overlayScrollbars.length; j++) {
-            const bar = overlayScrollbars[j];
-            if (bar.container === entries[i].target) updateOverlayScrollbar(bar);
-        }
-    }
-});
-
-/** Move the bar onto a new container and start watching it instead of the old one */
-function setOverlayScrollbarContainer(bar, container) {
-    if (bar.container === container) return;
-
-    // Only stop watching the old one if the other bar isn't still on it
-    const oldContainer = bar.container;
-    bar.container = container;
-    if (oldContainer !== null) {
-        let stillUsed = false;
-        for (let i = 0; i < overlayScrollbars.length; i++) {
-            if (overlayScrollbars[i].container === oldContainer) stillUsed = true;
-        }
-        if (!stillUsed) overlayScrollbarObserver.unobserve(oldContainer);
-    }
-    overlayScrollbarObserver.observe(container);
-}
-
-/** Show the bar and (re)start its fade out timer */
+/** Show the bar (cancelling a fade in progress) and restart its fade out timer */
 function showOverlayScrollbar(bar) {
-    modifyClass(bar.track, "no-fade", "remove");
-    modifyClass(bar.track, "visible", "add");
+    modifyClass(bar.track, "fading", "remove");
     clearTimeout(bar.hideTimer);
     bar.hideTimer = setTimeout(function () {
-        hideOverlayScrollbarWhenIdle(bar);
+        // Like Firefox: stay visible while the mouse is on the bar or dragging it
+        if (bar.dragging || bar.track.matches(":hover")) {
+            showOverlayScrollbar(bar);
+            return;
+        }
+        modifyClass(bar.track, "fading", "add"); // transitionend deletes it after the fade
     }, OVERLAY_SCROLLBAR_HIDE_DELAY);
 }
 
-function hideOverlayScrollbarWhenIdle(bar) {
-    // Like Firefox: stay visible while the mouse is on the bar or dragging it
-    if (bar.dragging || bar.track.matches(":hover")) {
-        showOverlayScrollbar(bar);
-        return;
-    }
-    modifyClass(bar.track, "visible", "remove");
+/** Show the container's bar for this axis, making one if it doesn't have one yet */
+function showOverlayScrollbarFor(container, axis) {
+    let bar = findOverlayScrollbar(container, axis);
+    if (bar === null) bar = createOverlayScrollbar(container, axis);
+
+    updateOverlayScrollbar(bar);
+    if (activeOverlayScrollbars.includes(bar)) showOverlayScrollbar(bar); // update may have deleted it
 }
-
-document.addEventListener("DOMContentLoaded", function () {
-    for (let i = 0; i < overlayScrollbars.length; i++) {
-        const bar = overlayScrollbars[i];
-
-        bar.track = makeElement("div", "overlay-scrollbar " + bar.axisClass);
-        bar.thumb = makeElement("div", "overlay-scrollbar-thumb");
-        bar.track.append(bar.thumb);
-        document.body.append(bar.track);
-
-        // --- dragging the thumb
-        bar.thumb.addEventListener("pointerdown", function (event) {
-            if (event.button !== 0 || bar.container === null) return;
-            event.preventDefault(); // stops text from getting selected while dragging
-            event.stopPropagation(); // don't let the track treat this as a "jump a page" click
-
-            bar.dragging = true;
-            bar.dragStartPointer = event[bar.pointerProperty];
-            bar.dragStartScroll = bar.container[bar.scrollProperty];
-            modifyClass(bar.track, "dragging", "add");
-            bar.thumb.setPointerCapture(event.pointerId); // keep getting moves even when the mouse leaves the bar
-        });
-
-        bar.thumb.addEventListener("pointermove", function (event) {
-            if (!bar.dragging) return;
-
-            // How far the thumb can travel vs how far the content can scroll
-            const container = bar.container;
-            const visibleSize = container[bar.sizeProperty];
-            const scrollRange = container[bar.scrollSizeProperty] - visibleSize;
-            const thumbTravel = visibleSize - bar.thumbLength;
-            if (thumbTravel <= 0) return;
-
-            const pointerDelta = event[bar.pointerProperty] - bar.dragStartPointer;
-            container[bar.scrollProperty] = bar.dragStartScroll + (pointerDelta * scrollRange) / thumbTravel;
-        });
-
-        function stopDragging() {
-            bar.dragging = false;
-            modifyClass(bar.track, "dragging", "remove");
-            showOverlayScrollbar(bar);
-        }
-        bar.thumb.addEventListener("pointerup", stopDragging);
-        bar.thumb.addEventListener("pointercancel", stopDragging);
-
-        // --- clicking the empty track jumps one page toward the click
-        bar.track.addEventListener("pointerdown", function (event) {
-            if (event.button !== 0 || bar.container === null) return;
-            event.preventDefault();
-
-            const thumbStart = bar.thumb.getBoundingClientRect()[bar.startEdge];
-            const pageSize = bar.container[bar.sizeProperty];
-            if (event[bar.pointerProperty] < thumbStart) {
-                bar.container[bar.scrollProperty] -= pageSize;
-            } else {
-                bar.container[bar.scrollProperty] += pageSize;
-            }
-        });
-
-        // The bar floats above the container, so the wheel would scroll the wrong thing without this
-        bar.track.addEventListener(
-            "wheel",
-            function (event) {
-                if (bar.container === null) return;
-                event.preventDefault();
-                if (bar.isVertical) {
-                    bar.container.scrollTop += event.deltaY;
-                } else {
-                    // Same as the onwheel handlers in index.html: up/down wheel -> left/right scroll
-                    bar.container.scrollLeft += event.deltaX + event.deltaY;
-                }
-            },
-            { passive: false },
-        );
-    }
-});
 
 // "scroll" doesn't bubble, but capture (true) still sees it from every element on the page
 document.addEventListener(
@@ -237,14 +252,12 @@ document.addEventListener(
         const scrolled = event.target;
         if (!(scrolled instanceof Element)) return; // the document itself
 
-        for (let i = 0; i < overlayScrollbars.length; i++) {
-            const bar = overlayScrollbars[i];
-            if (bar.track === null) continue;
-            if (bar.container !== scrolled && !isOverlayScrollable(scrolled, bar)) continue;
+        for (let i = 0; i < overlayScrollbarAxes.length; i++) {
+            const axis = overlayScrollbarAxes[i];
+            const hasBar = findOverlayScrollbar(scrolled, axis) !== null;
+            if (!hasBar && !isOverlayScrollable(scrolled, axis)) continue;
 
-            setOverlayScrollbarContainer(bar, scrolled);
-            updateOverlayScrollbar(bar);
-            showOverlayScrollbar(bar);
+            showOverlayScrollbarFor(scrolled, axis);
         }
     },
     true,
@@ -253,21 +266,27 @@ document.addEventListener(
 // Moving the mouse over a scrollable area shows its bars, like Firefox
 document.addEventListener("pointermove", function (event) {
     if (!(event.target instanceof Element)) return;
-    if (event.target.closest(".overlay-scrollbar")) return; // on a bar already, keep its container
+    if (event.target.closest(".overlay-scrollbar")) return; // on a bar (or dragging one)
 
-    for (let i = 0; i < overlayScrollbars.length; i++) {
-        const bar = overlayScrollbars[i];
-        if (bar.track === null || bar.dragging) continue;
+    // Keep fading bars stuck to their container if it moved (dragged inspector window)
+    for (let i = activeOverlayScrollbars.length - 1; i >= 0; i--) {
+        updateOverlayScrollbar(activeOverlayScrollbars[i]);
+    }
+
+    for (let i = 0; i < overlayScrollbarAxes.length; i++) {
+        const axis = overlayScrollbarAxes[i];
 
         // Nearest scrollable parent, so nested lists win over the panel around them
         let element = event.target;
-        while (element !== null && element !== document.body && !isOverlayScrollable(element, bar)) {
+        while (
+            element !== null &&
+            element !== document.body &&
+            !isOverlayScrollable(element, axis)
+        ) {
             element = element.parentElement;
         }
         if (element === null || element === document.body) continue;
 
-        setOverlayScrollbarContainer(bar, element);
-        updateOverlayScrollbar(bar);
-        showOverlayScrollbar(bar);
+        showOverlayScrollbarFor(element, axis);
     }
 });

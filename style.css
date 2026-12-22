@@ -30,7 +30,9 @@
     --scrollbar-thumb-color: #666;
     --scrollbar-track-color: rgb(0 0 0 / 0.25); /* only shows while hovering the bar */
     --scrollbar-thin-size: calc(var(--scale) / 6);
-    --scrollbar-wide-size: calc(var(--scale) / 2.4); /* also the hover area, so the thin bar is easy to grab */
+    --scrollbar-wide-size: calc(
+        var(--scale) / 2.4
+    ); /* also the hover area, so the thin bar is easy to grab */
     --scrollbar-inset: 2px; /* gap between the bar and the container's edge */
 
     --good: lawngreen;
@@ -96,6 +98,91 @@
 button {
     font-family: var(--font) !important;
     cursor: pointer;
+}
+
+/* scrollBars */
+* {
+    scrollbar-width: none;
+}
+
+.overlay-scrollbar {
+    position: fixed;
+    left: var(--track-x);
+    top: var(--track-y);
+    z-index: 5000; /* above inspectors and the context menu */
+    border-radius: var(--scrollbar-wide-size);
+    background-color: transparent;
+    transition:
+        opacity 0.1s,
+        background-color 0.15s;
+}
+
+/* Bars are made right when they're needed, so fade in from nothing instead of popping in */
+@starting-style {
+    .overlay-scrollbar {
+        opacity: 0;
+    }
+}
+
+.overlay-scrollbar.vertical {
+    width: var(--scrollbar-wide-size);
+    height: var(--track-length);
+    translate: calc(-100% - var(--scrollbar-inset)) 0; /* --track-x is the right edge, pull it inside */
+}
+
+.overlay-scrollbar.horizontal {
+    width: var(--track-length);
+    height: var(--scrollbar-wide-size);
+    translate: 0 calc(-100% - var(--scrollbar-inset)); /* --track-y is the bottom edge */
+}
+
+.overlay-scrollbar.fading {
+    opacity: 0;
+    pointer-events: none; /* fading bars never block clicks */
+    transition-duration: 0.4s, 0.15s; /* fade in fast, fade out slow. JS deletes it after this */
+}
+
+.overlay-scrollbar:hover,
+.overlay-scrollbar.dragging {
+    background-color: var(--scrollbar-track-color);
+}
+
+.overlay-scrollbar-thumb {
+    position: absolute;
+    border-radius: inherit;
+    background-color: var(--scrollbar-thumb-color);
+    transition:
+        width 0.15s,
+        height 0.15s;
+}
+
+.overlay-scrollbar-thumb:hover {
+    filter: brightness(1.5);
+}
+
+/* The thumb hugs the outer edge, so growing from thin to wide pushes inward like Firefox */
+.overlay-scrollbar.vertical > .overlay-scrollbar-thumb {
+    top: 0;
+    right: 0;
+    width: var(--scrollbar-thin-size);
+    height: var(--thumb-length);
+    translate: 0 var(--thumb-offset);
+}
+
+.overlay-scrollbar.horizontal > .overlay-scrollbar-thumb {
+    bottom: 0;
+    left: 0;
+    width: var(--thumb-length);
+    height: var(--scrollbar-thin-size);
+    translate: var(--thumb-offset) 0;
+}
+
+.overlay-scrollbar.vertical:is(:hover, .dragging) > .overlay-scrollbar-thumb {
+    width: var(--scrollbar-wide-size);
+}
+
+.overlay-scrollbar.horizontal:is(:hover, .dragging) > .overlay-scrollbar-thumb {
+    height: var(--scrollbar-wide-size);
 }
 
 /* functional classes ------------------------------------------------------------------------------------------------------------ */
@@ -1201,86 +1288,81 @@ item-group {
     rotate: 90deg;
 }
 
-/* ---------- Overlay scrollbars ----------
-   Native scrollbars are hidden so they take no space.
-   scripts/scrollbar.js floats one vertical + one horizontal bar over whichever container is active.
-   (scrollbar-width is not inherited, so it has to go on every element.) */
-* {
-    scrollbar-width: none;
+/* battle highlights ------------------------------------------------------------------------------------------------------------ */
+
+/* hovering a fighter highlights their card, stage art and timeline turns */
+.battle-screen [data-combatant].hovered {
+    outline: var(--border-super-thin-width) solid var(--mid);
+    outline-offset: calc(var(--border-super-thin-width) * -1);
 }
 
-.overlay-scrollbar {
-    position: fixed;
-    left: var(--track-x);
-    top: var(--track-y);
-    z-index: 5000; /* above inspectors and the context menu */
-    border-radius: var(--scrollbar-wide-size);
-    background-color: transparent;
-    opacity: 0;
-    pointer-events: none; /* hidden bars never block clicks */
-    transition:
-        opacity 0.4s,
-        background-color 0.15s;
+/* whoever is acting right now */
+.battle-screen [data-combatant].acting:not(.turn) {
+    outline: var(--border-super-thin-width) solid var(--good);
+    outline-offset: calc(var(--border-super-thin-width) * -1);
 }
 
-.overlay-scrollbar.vertical {
-    width: var(--scrollbar-wide-size);
-    height: var(--track-length);
-    translate: calc(-100% - var(--scrollbar-inset)) 0; /* --track-x is the right edge, pull it inside */
+/* picking a target for an attack */
+.battle-screen.targeting [data-combatant^="enemy"]:not(.defeated) {
+    cursor: crosshair;
 }
 
-.overlay-scrollbar.horizontal {
-    width: var(--track-length);
-    height: var(--scrollbar-wide-size);
-    translate: 0 calc(-100% - var(--scrollbar-inset)); /* --track-y is the bottom edge */
+.battle-screen.targeting [data-combatant^="enemy"].hovered:not(.defeated) {
+    outline-color: var(--bad-text);
+    filter: brightness(1.2);
 }
 
-.overlay-scrollbar.visible {
-    opacity: 1;
-    pointer-events: auto;
-    transition-duration: 0.1s; /* fade in fast, fade out slow */
+.battle-screen [data-combatant].defeated {
+    opacity: 0.35;
+    filter: grayscale(1);
 }
 
-/* Its container disappeared, vanish right away instead of fading over the new screen */
-.overlay-scrollbar.no-fade {
-    transition: none;
+/* enemies are acting, so the team can't click anything */
+.battle-screen.battle-busy #player-battle-toolbar {
+    cursor: wait;
 }
 
-.overlay-scrollbar:hover,
-.overlay-scrollbar.dragging {
-    background-color: var(--scrollbar-track-color);
+/* the attack waiting for a target */
+.attack-options [data-attack].selected {
+    background-image: linear-gradient(rgb(255 255 255 / 40%), rgb(255 255 255 / 40%));
 }
 
-.overlay-scrollbar-thumb {
-    position: absolute;
-    border-radius: inherit;
-    background-color: var(--scrollbar-thumb-color);
-    transition:
-        width 0.15s,
-        height 0.15s;
+.battle-effect {
+    width: calc(var(--scale) * 0.9);
+    height: calc(var(--scale) * 0.9);
 }
 
-/* The thumb hugs the outer edge, so growing from thin to wide pushes inward like Firefox */
-.overlay-scrollbar.vertical > .overlay-scrollbar-thumb {
-    top: 0;
-    right: 0;
-    width: var(--scrollbar-thin-size);
-    height: var(--thumb-length);
-    translate: 0 var(--thumb-offset);
+/* effects have no art yet, so show the start of their name until they do */
+.battle-effect:not([data-loaded])::before {
+    content: attr(data-short);
+    font-size: calc(var(--font-scale) * 0.6);
 }
 
-.overlay-scrollbar.horizontal > .overlay-scrollbar-thumb {
-    bottom: 0;
-    left: 0;
-    width: var(--thumb-length);
-    height: var(--scrollbar-thin-size);
-    translate: var(--thumb-offset) 0;
+.battle-inventory {
+    contain: strict;
+    height: 100%;
 }
 
-.overlay-scrollbar.vertical:is(:hover, .dragging) > .overlay-scrollbar-thumb {
-    width: var(--scrollbar-wide-size);
+/* battle windows (log, person and attack inspectors) */
+.battle-window {
+    padding-bottom: 1%;
 }
 
-.overlay-scrollbar.horizontal:is(:hover, .dragging) > .overlay-scrollbar-thumb {
-    height: var(--scrollbar-wide-size);
+.battle-window > p[data-slot="title"] {
+    padding-left: 3%;
+}
+
+.battle-window-body {
+    max-height: 45vh;
+    overflow-y: auto;
+    padding-left: 3%;
+    padding-right: 3%;
+}
+
+.battle-stat-table {
+    width: 100%;
+}
+
+.battle-log-line {
+    border-bottom: var(--border-ultra-thin-width) dashed var(--border-Colors);
 }
