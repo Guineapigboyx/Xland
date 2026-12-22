@@ -1159,6 +1159,12 @@ item-group {
     border-color: var(--good);
 }
 
+/* surge turns: still the current person, so the same color but dashed */
+.turn.extra-turn {
+    border-color: var(--good);
+    border-style: dashed;
+}
+
 /* just for testing so you can get out of a battle */
 #battle-exit {
     position: absolute;

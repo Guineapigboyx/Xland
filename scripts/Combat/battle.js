@@ -54,7 +54,7 @@ let battle = {
     round: 0,
     log: [],
     pendingAction: undefined, // { attackKey, hand } waiting for a target to be clicked
-    surges: 0, // action surges done this turn, each one costs more
+    surgeCosts: [], // EP paid for each action surge this turn, so one can be taken back
     extraAttacks: 0, // attacks left over from surging
 };
 
@@ -94,7 +94,7 @@ function startBattle(enemyKeys) {
         round: 0,
         log: [],
         pendingAction: undefined,
-        surges: 0,
+        surgeCosts: [],
         extraAttacks: 0,
     };
 
@@ -226,7 +226,7 @@ async function nextTurn() {
 
     battle.current = next;
     battle.pendingAction = undefined;
-    battle.surges = 0;
+    battle.surgeCosts = [];
     battle.extraAttacks = 0;
 
     // Start of turn: regain EP and count down effects
@@ -380,11 +380,31 @@ function chooseSurge(member) {
     }
 
     member.values.ep -= cost;
-    battle.surges += 1;
+    battle.surgeCosts.push(cost);
     battle.extraAttacks += 1;
 
     playSound(sounds.basic_sounds.select.select);
     addBattleLog(`${member.name} action surged for ${cost}EP, ${battle.extraAttacks + 1} attacks left this turn`);
+    renderBattle();
+}
+
+/** Right clicking the Surge button: take back the last surge that has not been used and refund its EP */
+function undoSurge(member) {
+    if (!canAct(member)) return;
+
+    // a surge whose attack already happened can't be taken back
+    if (battle.extraAttacks === 0 || battle.surgeCosts.length === 0) {
+        playSound(sounds.basic_sounds.error.smallInvalid);
+        spawnTextBox([event.clientX, event.clientY], "No surge to take back", 1500);
+        return;
+    }
+
+    const refund = battle.surgeCosts.pop();
+    member.values.ep += refund;
+    battle.extraAttacks -= 1;
+
+    playSound(sounds.basic_sounds.error.canceled);
+    addBattleLog(`${member.name} took back an action surge and got ${refund}EP back`);
     renderBattle();
 }
 
@@ -404,7 +424,7 @@ function getSurgeCost(member) {
 
     // surges only add up during your own turn
     let surgesUsed = 0;
-    if (battle.current === member) surgesUsed = battle.surges;
+    if (battle.current === member) surgesUsed = battle.surgeCosts.length;
 
     // starting the "one before" at cost - 1 makes 2 grow into 3, 5, 8
     let previousCost = cost - 1;

@@ -243,6 +243,11 @@ function renderTimeline() {
     if (battle.over || !battle.current) return;
 
     const upcoming = [battle.current];
+    // each surge (or any other extra turn) shows as another turn right after this one
+    for (let i = 0; i < battle.extraAttacks; i++) {
+        upcoming.push(battle.current);
+    }
+
     for (let i = 0; i < battle.turnQueue.length; i++) {
         if (!battle.turnQueue[i].defeated) upcoming.push(battle.turnQueue[i]);
     }
@@ -267,7 +272,14 @@ function renderTimeline() {
             turn.textContent = combatant.name.slice(0, 2);
         }
 
-        turn.addEventListener("mouseenter", () => spawnRepeatingTextBox(turn, combatant.name));
+        // the cells right after the current turn are its surge turns
+        let tooltip = combatant.name;
+        if (i > 0 && i <= battle.extraAttacks) {
+            modifyClass(turn, "extra-turn", "add");
+            tooltip = `${combatant.name} (extra turn)`;
+        }
+
+        turn.addEventListener("mouseenter", () => spawnRepeatingTextBox(turn, tooltip));
         timeline.appendChild(turn);
     }
 }
@@ -495,6 +507,12 @@ document.addEventListener("DOMContentLoaded", () => {
         if (attackRow && member) {
             event.preventDefault();
             inspectAttack(member, attackRow.dataset.attack, attackRow.dataset.hand);
+            return;
+        }
+
+        if (event.target.closest('[data-nav="surge"]') && member) {
+            event.preventDefault();
+            undoSurge(member);
             return;
         }
 
