@@ -1250,6 +1250,20 @@ item-group {
     border-right: var(--border-super-thin-width) solid var(--border-Colors);
 }
 
+/* the surge cost is small and on the same line, so the button stays the same size as the others */
+.battle-selection [data-nav="surge"] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2em;
+    white-space: nowrap;
+}
+
+.battle-selection [data-nav="surge"] > [data-slot="surgeCost"] {
+    padding-inline: 0.2em;
+    font-size: 0.45em;
+}
+
 .battle-selection > section[data-slot="options"] {
     overflow: scroll;
     contain: strict;

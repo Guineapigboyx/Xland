@@ -2,7 +2,8 @@
 Battle logic. The display side lives in battle-display.js.
 
 Everyone (team and enemies) acts in speed order, highest first.
-Each turn: regain EP, effects count down, then pick an attack, guard, or (enemies) do a random move.
+Each turn: regain EP, effects count down, then pick an attack (Guard is a special attack) or (enemies) do a random move.
+Action surging pays EP for one more attack in the same turn.
 
 Rules that are not decided yet use stand-ins from battleRules, so they are easy to change later.
 */
@@ -13,12 +14,14 @@ Rules that are not decided yet use stand-ins from battleRules, so they are easy 
  * @property {Number} epRegen - EP regained at the start of each of your turns
  * @property {Number} guardMult - damage multiplier while guarding
  * @property {Number} enemyTurnDelay - ms an enemy waits before acting, so you can see what happens
+ * @property {Number} surgeCost - EP for the first action surge when the main hand has no actionSurge (item.js default)
  */
 const battleRules = {
     hitTarget: 5,
     epRegen: 1,
     guardMult: 0.5,
     enemyTurnDelay: 700,
+    surgeCost: 3,
 };
 
 /**
@@ -51,6 +54,8 @@ let battle = {
     round: 0,
     log: [],
     pendingAction: undefined, // { attackKey, hand } waiting for a target to be clicked
+    surges: 0, // action surges done this turn, each one costs more
+    extraAttacks: 0, // attacks left over from surging
 };
 
 // Starting and ending ------------------------------------------------------------------------------------------------
@@ -89,6 +94,8 @@ function startBattle(enemyKeys) {
         round: 0,
         log: [],
         pendingAction: undefined,
+        surges: 0,
+        extraAttacks: 0,
     };
 
     for (let i = 0; i < team.length; i++) {
@@ -219,6 +226,8 @@ async function nextTurn() {
 
     battle.current = next;
     battle.pendingAction = undefined;
+    battle.surges = 0;
+    battle.extraAttacks = 0;
 
     // Start of turn: regain EP and count down effects
     next.values.ep = Math.min(next.values.maxep, next.values.ep + battleRules.epRegen);
@@ -318,7 +327,7 @@ function chooseAttack(member, attackKey, hand) {
 
     if (attack.targetSelf) {
         useAttack(member, attack, member, hand);
-        finishTurn();
+        finishAction(member);
         return;
     }
 
@@ -334,8 +343,9 @@ function chooseTarget(target) {
     if (target.defeated || target.side !== "enemy") return;
 
     battle.pendingAction = undefined;
-    useAttack(battle.current, attacks[pending.attackKey], target, pending.hand);
-    finishTurn();
+    const attacker = battle.current;
+    useAttack(attacker, attacks[pending.attackKey], target, pending.hand);
+    finishAction(attacker);
 }
 
 function cancelTargeting() {
@@ -345,12 +355,66 @@ function cancelTargeting() {
     renderBattle();
 }
 
-/** The Guard button, it uses the guard attack so the rules stay in attacks.js */
-function chooseGuard(member) {
+/** After a team member attacks: keep their turn if a surge is ready, otherwise move on */
+function finishAction(member) {
+    const enemiesLeft = getSide("enemy").filter((enemy) => !enemy.defeated);
+
+    if (battle.extraAttacks > 0 && !member.defeated && enemiesLeft.length > 0) {
+        battle.extraAttacks -= 1;
+        renderBattle();
+        return;
+    }
+
+    finishTurn();
+}
+
+/** The Surge button: pay EP now for one more attack this turn */
+function chooseSurge(member) {
     if (!canAct(member)) return;
 
-    useAttack(member, attacks.guard, member, "special");
-    finishTurn();
+    const cost = getSurgeCost(member);
+    if (cost > member.values.ep) {
+        playSound(sounds.basic_sounds.error.smallInvalid);
+        spawnTextBox([event.clientX, event.clientY], "Not enough EP", 1500);
+        return;
+    }
+
+    member.values.ep -= cost;
+    battle.surges += 1;
+    battle.extraAttacks += 1;
+
+    playSound(sounds.basic_sounds.select.select);
+    addBattleLog(`${member.name} action surged for ${cost}EP, ${battle.extraAttacks + 1} attacks left this turn`);
+    renderBattle();
+}
+
+/**
+ * EP for this member's next action surge.
+ * The first costs the main hand's actionSurge, then each one adds the last two costs together (2, 3, 5, 8) like attacks.js says.
+ *
+ * @param {combatant} member
+ * @returns {Number}
+ */
+function getSurgeCost(member) {
+    // todo bloodLust makes surges free, but nothing gives it yet and it might need to be used up
+    if (getEffect(member, "bloodLust")) return 0;
+
+    let cost = getTotalStats(member.person).slots.mainHand?.actionSurge;
+    if (!(cost > 0)) cost = battleRules.surgeCost;
+
+    // surges only add up during your own turn
+    let surgesUsed = 0;
+    if (battle.current === member) surgesUsed = battle.surges;
+
+    // starting the "one before" at cost - 1 makes 2 grow into 3, 5, 8
+    let previousCost = cost - 1;
+    for (let i = 0; i < surgesUsed; i++) {
+        const nextCost = cost + previousCost;
+        previousCost = cost;
+        cost = nextCost;
+    }
+
+    return cost;
 }
 
 /** Can this team member do something right now? Shows why not if they can't */
@@ -379,8 +443,8 @@ function getAttackList(member, hand) {
     let list = [];
 
     if (hand === "special") {
-        // special moves from the person, their abilities and their gear
-        let specialAttacks = [...(person.personData.speicalMove ?? [])];
+        // everyone can guard, then special moves from the person, their abilities and their gear
+        let specialAttacks = [attacks.guard, ...(person.personData.speicalMove ?? [])];
 
         const abilities = person.personData.ability ?? [];
         for (let i = 0; i < abilities.length; i++) {

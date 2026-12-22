@@ -186,7 +186,18 @@ function renderBattle() {
         fillBattleValue(findSlot(card, "ep"), combatant.values.ep, combatant.values.maxep);
         fillEffectIcons(findSlot(card, "effects"), combatant.activeEffects);
 
-        if (combatant.side === "team" && card.dataset.panel === "attack") buildAttackOptions(card, combatant);
+        if (combatant.side !== "team") continue;
+
+        if (card.dataset.panel === "attack") buildAttackOptions(card, combatant);
+
+        const surgeCost = getSurgeCost(combatant);
+        const surgeCostElement = findSlot(card, "surgeCost");
+        surgeCostElement.textContent = `EP:${surgeCost}`;
+        if (surgeCost > combatant.values.ep) {
+            modifyClass(surgeCostElement, "bad", "add");
+        } else {
+            modifyClass(surgeCostElement, "bad", "remove");
+        }
     }
 
     renderTimeline();
@@ -449,12 +460,12 @@ document.addEventListener("DOMContentLoaded", () => {
         const card = event.target.closest(".battle-selection");
         const member = getCombatant(card?.dataset.combatant);
 
-        // Attack / Items / Guard / Inspect
+        // Attack / Items / Surge / Inspect
         const navButton = event.target.closest("[data-nav]");
         if (navButton && member) {
             const nav = navButton.dataset.nav;
-            if (nav === "guard") {
-                chooseGuard(member);
+            if (nav === "surge") {
+                chooseSurge(member);
             } else if (nav === "inspect") {
                 inspectCombatant(member);
             } else {
