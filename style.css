@@ -26,6 +26,13 @@
     --secondary-text-color: white; /* Nav button text */
     --out-of-bounds-color: slategray;
 
+    /* Overlay scrollbars (drawn by scripts/scrollbar.js) */
+    --scrollbar-thumb-color: #666;
+    --scrollbar-track-color: rgb(0 0 0 / 0.25); /* only shows while hovering the bar */
+    --scrollbar-thin-size: calc(var(--scale) / 6);
+    --scrollbar-wide-size: calc(var(--scale) / 2.4); /* also the hover area, so the thin bar is easy to grab */
+    --scrollbar-inset: 2px; /* gap between the bar and the container's edge */
+
     --good: lawngreen;
     --mid: Gold;
     --bad: Brown;
@@ -1192,4 +1199,88 @@ item-group {
 /* point the arrow down when open */
 .attack-options > details[open] > summary::before {
     rotate: 90deg;
+}
+
+/* ---------- Overlay scrollbars ----------
+   Native scrollbars are hidden so they take no space.
+   scripts/scrollbar.js floats one vertical + one horizontal bar over whichever container is active.
+   (scrollbar-width is not inherited, so it has to go on every element.) */
+* {
+    scrollbar-width: none;
+}
+
+.overlay-scrollbar {
+    position: fixed;
+    left: var(--track-x);
+    top: var(--track-y);
+    z-index: 5000; /* above inspectors and the context menu */
+    border-radius: var(--scrollbar-wide-size);
+    background-color: transparent;
+    opacity: 0;
+    pointer-events: none; /* hidden bars never block clicks */
+    transition:
+        opacity 0.4s,
+        background-color 0.15s;
+}
+
+.overlay-scrollbar.vertical {
+    width: var(--scrollbar-wide-size);
+    height: var(--track-length);
+    translate: calc(-100% - var(--scrollbar-inset)) 0; /* --track-x is the right edge, pull it inside */
+}
+
+.overlay-scrollbar.horizontal {
+    width: var(--track-length);
+    height: var(--scrollbar-wide-size);
+    translate: 0 calc(-100% - var(--scrollbar-inset)); /* --track-y is the bottom edge */
+}
+
+.overlay-scrollbar.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transition-duration: 0.1s; /* fade in fast, fade out slow */
+}
+
+/* Its container disappeared, vanish right away instead of fading over the new screen */
+.overlay-scrollbar.no-fade {
+    transition: none;
+}
+
+.overlay-scrollbar:hover,
+.overlay-scrollbar.dragging {
+    background-color: var(--scrollbar-track-color);
+}
+
+.overlay-scrollbar-thumb {
+    position: absolute;
+    border-radius: inherit;
+    background-color: var(--scrollbar-thumb-color);
+    transition:
+        width 0.15s,
+        height 0.15s;
+}
+
+/* The thumb hugs the outer edge, so growing from thin to wide pushes inward like Firefox */
+.overlay-scrollbar.vertical > .overlay-scrollbar-thumb {
+    top: 0;
+    right: 0;
+    width: var(--scrollbar-thin-size);
+    height: var(--thumb-length);
+    translate: 0 var(--thumb-offset);
+}
+
+.overlay-scrollbar.horizontal > .overlay-scrollbar-thumb {
+    bottom: 0;
+    left: 0;
+    width: var(--thumb-length);
+    height: var(--scrollbar-thin-size);
+    translate: var(--thumb-offset) 0;
+}
+
+.overlay-scrollbar.vertical:is(:hover, .dragging) > .overlay-scrollbar-thumb {
+    width: var(--scrollbar-wide-size);
+}
+
+.overlay-scrollbar.horizontal:is(:hover, .dragging) > .overlay-scrollbar-thumb {
+    height: var(--scrollbar-wide-size);
 }
