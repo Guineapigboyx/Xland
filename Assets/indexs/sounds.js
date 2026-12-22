@@ -18,7 +18,7 @@ function preloadAllSounds(soundGroup = sounds) {
     }
 }
 
-// Every sound from smash poker
+/** @typedef {Object} sounds - Every sound in xland */
 const sounds = {
     basic_sounds: {
         error: {
@@ -59,11 +59,38 @@ preloadAllSounds();
 /**
  * Play a sound
  *
- * @param {HTMLAudioElement} sound - A sound object from sounds
+ * @param {HTMLAudioElement|Array} sound - A sound object from sounds, or a array of sounds(and delays) [[sounds.sound,delayInMs],[sounds.sound]]
  * @param {Number} volume - The volume of the sound (0-1)
  * @param {Number} offset - How many seconds in to start the sound
  */
 async function playSound(sound, volume = 1, offset = 0) {
+    if (Array.isArray(sound)) {
+        const playingSounds = [];
+
+        for (let i = 0; i < sound.length; i++) {
+            const soundEntry = sound[i];
+
+            if (!Array.isArray(soundEntry)) {
+                console.warn("Invalid sound entry, expected [sound, delayInMs]", soundEntry);
+                continue;
+            }
+
+            const soundToPlay = soundEntry[0];
+            const delayInMs = soundEntry[1] || 0;
+
+            if (delayInMs > 0) {
+                await new Promise((resolve) => setTimeout(resolve, delayInMs));
+            }
+
+            // Not awaited, so the next delay starts counting right away
+            playingSounds.push(playSound(soundToPlay, volume, offset));
+        }
+
+        // Resolves once every sound in the list has finished
+        await Promise.all(playingSounds);
+        return;
+    }
+
     if (!(sound instanceof HTMLAudioElement)) {
         console.warn("Invalid sound", sound);
         return;
